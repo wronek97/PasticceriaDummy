@@ -1,0 +1,2041 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<script>
+/* Verifica tavolo immediata, prima di CSS/font/body: se il tavolo del QR
+   non esiste si passa subito al link base da asporto, senza mostrare il
+   menu del tavolo invalido. Se il database è lento, dopo 1,5 s la pagina
+   viene comunque mostrata (ordinazioni bloccate) e la verifica continua. */
+(function(){
+  var params=new URLSearchParams(window.location.search);
+  var raw=params.get("tavolo");
+  if(params.get("asporto")==="1"||!raw||!/^\d+$/.test(raw)) return;
+  var table=parseInt(raw,10);
+  if(!(table>=1)) return;
+  document.documentElement.style.visibility="hidden";
+  var check={table:table,settled:false,tableCount:null,invalid:false,error:false,consumed:false,promise:null};
+  window.__earlyTableCheck=check;
+  var revealed=false;
+  function reveal(){
+    if(revealed) return;
+    revealed=true;
+    document.documentElement.style.visibility="";
+  }
+  var timer=setTimeout(reveal,1500);
+  var controller=window.AbortController?new AbortController():null;
+  var abortTimer=controller?setTimeout(function(){ controller.abort(); },4000):null;
+  function finish(){
+    check.settled=true;
+    clearTimeout(timer);
+    if(abortTimer) clearTimeout(abortTimer);
+    if(check.invalid){
+      window.location.replace(window.location.pathname);
+      return check;
+    }
+    reveal();
+    return check;
+  }
+  try{
+    check.promise=fetch("https://twxwveqesbnxetzpnsbr.supabase.co/rest/v1/business_settings?select=table_count&id=eq.1",{
+      headers:{"apikey":"sb_publishable_PLnjT7m7qXh6_jcxLDEz4A_9yACLFeO","Authorization":"Bearer sb_publishable_PLnjT7m7qXh6_jcxLDEz4A_9yACLFeO"},
+      cache:"no-store",
+      priority:"high",
+      signal:controller?controller.signal:undefined
+    }).then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); })
+    .then(function(rows){
+      if(Array.isArray(rows)&&rows.length&&isFinite(+rows[0].table_count)){
+        check.tableCount=Math.max(0,Math.floor(+rows[0].table_count));
+        check.invalid=table>check.tableCount;
+      }
+      return finish();
+    }).catch(function(){
+      check.error=true;
+      return finish();
+    });
+  }catch(e){
+    check.error=true;
+    check.promise=Promise.resolve(finish());
+  }
+})();
+</script>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='11' r='6' fill='%23bd456d'/%3E%3Cpath d='M14 35 Q9 21 23 18 Q27 8 38 14 Q53 15 50 35 Z' fill='%23f6c3d2'/%3E%3Cpath d='M17 39 H47 L42 59 H22 Z' fill='%23d99a4e'/%3E%3Cpath d='M25 41 L27 57 M32 41 V57 M39 41 L37 57' stroke='%238a5638' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<title>Pasticceria Dummy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#fff8f1; --surface:#ffffff; --surface2:#fdeef2; --ink:#3b241c; --muted:#7a5a50;
+  --line:#efd3d7; --red:#bd456d; --red-dark:#a83a61; --red-soft:#fbe3ec; --red-ink:#ffffff;
+  --green:#4f7d58; --green-soft:#e7f0e3; --gold:#d99a4e; --gold-soft:#fdeed3;
+  --ok:#4f7d58; --warn:#96600f; --shadow:0 10px 30px rgba(122,55,75,.10);
+  --display:"Bricolage Grotesque",system-ui,sans-serif;
+  --body:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,monospace;
+}
+@media (prefers-color-scheme:dark){
+  :root{ --bg:#211419; --surface:#2d1b22; --surface2:#38232b; --ink:#fff1e8; --muted:#ddb8c2;
+    --line:#553641; --red:#cf5b84; --red-dark:#d95f88; --red-soft:#4a2634; --red-ink:#ffffff;
+    --green:#9ac7a4; --green-soft:#263d2c; --gold:#f0b27a; --gold-soft:#4a2c35;
+    --ok:#9ac7a4; --warn:#f0b27a; --shadow:0 10px 30px rgba(0,0,0,.35); }
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto} *{transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.5;
+  padding-bottom:calc(84px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 16px}
+@media(min-width:760px){.wrap{padding:0 24px}}
+
+/* Barra superiore */
+.topbar{position:sticky;top:0;z-index:30;background:var(--bg);border-bottom:1px solid var(--line)}
+.topbar .wrap{display:flex;align-items:center;gap:10px;padding-top:10px;padding-bottom:10px;flex-wrap:wrap}
+.brand{font-family:var(--display);font-weight:800;font-size:1.05rem;letter-spacing:.01em;display:flex;align-items:center;gap:9px;margin-right:auto}
+.brand .mark{display:grid;place-items:center;flex:none}
+.brand .mark svg{width:26px;height:26px;display:block}
+.manage-link{min-height:40px;padding:7px 14px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--muted);font-weight:600;font-size:.88rem;display:inline-flex;align-items:center;gap:7px;text-decoration:none;white-space:nowrap}
+.manage-link:hover{color:var(--ink);border-color:var(--muted)}
+.manage-link svg{width:14px;height:14px;flex:none}
+/* Tendina lingua come nei Savegame Tools: pulsante a pillola e menu
+   arrotondato, con la freccetta ben staccata dal lato destro. */
+.langwrap{position:relative;flex:none}
+.topbar .langwrap{order:999}
+.langbtn{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:7px 22px 7px 16px;
+  border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--muted);
+  font-weight:600;font-size:.88rem;line-height:1.2;cursor:pointer}
+.langbtn:hover{color:var(--ink);border-color:var(--muted)}
+.langlabel{display:grid}
+.langlabel>*{grid-area:1/1}
+.langsizer{visibility:hidden}
+.langbtn .chev{color:var(--muted);font-size:16px;width:16px;height:16px;line-height:16px;text-align:center;flex:none}
+.langmenu{position:absolute;right:0;top:calc(100% + 6px);z-index:40;min-width:196px;
+  background:var(--surface);border:1px solid var(--line);border-radius:14px;
+  box-shadow:0 10px 28px rgba(122,55,75,.20);padding:6px}
+.langmenu button{display:flex;align-items:center;gap:10px;width:100%;background:transparent;
+  border:0;border-radius:9px;padding:10px 12px;cursor:pointer;color:var(--ink);
+  font-weight:600;text-align:left;font-size:.92rem;line-height:1.2}
+.langmenu button:hover,.langmenu button:focus-visible{background:var(--surface2);outline:none}
+.langmenu button[aria-selected="true"]{background:var(--gold-soft)}
+.langmenu .check{margin-left:auto;color:var(--red);font-weight:700}
+/* Tendine personalizzate: stessa pillola tonda del selettore lingua. */
+.ddwrap{position:relative;width:100%;min-width:0}
+.ddbtn{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:48px;padding:10px 24px 10px 18px;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:999px;cursor:pointer;font:inherit;font-weight:700;text-align:left}
+.ddbtn:hover,.ddbtn[aria-expanded="true"]{border-color:var(--gold)}
+.ddbtn:disabled{opacity:.5;cursor:default}
+.ddbtn .ddlabel{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ddbtn .chev{color:var(--muted);font-size:15px;width:15px;height:15px;line-height:15px;text-align:center;flex:none}
+.ddmenu{position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:60;max-height:280px;overflow:auto;background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:0 10px 28px rgba(122,55,75,.20);padding:6px}
+.ddmenu button{display:flex;align-items:center;gap:10px;width:100%;min-height:44px;background:transparent;border:0;border-radius:9px;padding:10px 12px;cursor:pointer;color:var(--ink);font:inherit;font-weight:600;text-align:left}
+.ddmenu button:hover:not(:disabled),.ddmenu button:focus-visible{background:var(--surface2);outline:none}
+.ddmenu button[aria-selected="true"]{background:var(--gold-soft)}
+.ddmenu button:disabled{opacity:.38;cursor:default}
+.ddmenu .check{margin-left:auto;color:var(--red);font-weight:700}
+@media(max-width:560px){
+  .topbar .wrap{flex-wrap:nowrap;gap:6px}
+  .brand{font-size:.95rem;gap:6px;min-width:0}
+  .brand .mark svg{width:24px;height:24px}
+  .manage-link{padding:6px 10px;font-size:.8rem;gap:5px}
+  .langbtn{padding:6px 18px 6px 12px;font-size:.8rem}
+}
+/* Hero: l'illustrazione panoramica originale fa da sfondo all'intero
+   banner (vetrina dolci a destra, area crema vuota a sinistra) e il
+   testo sta sopra, nell'area crema. La foto è hero.jpg nel contenitore
+   pubblico menu-images di Supabase Storage, senza copie incorporate
+   e senza file nella repo GitHub. */
+.hero{margin-top:18px;border-radius:20px;overflow:hidden;position:relative;
+  border:1px solid var(--line);box-shadow:var(--shadow);
+  display:flex;align-items:center;min-height:360px;
+  background-color:#fdeedd;
+  background-image:url("https://twxwveqesbnxetzpnsbr.supabase.co/storage/v1/object/public/menu-images/hero.jpg");
+  background-size:cover;background-position:right center;
+  background-repeat:no-repeat}
+.hero::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(to right,rgba(253,238,221,.55) 0,rgba(253,238,221,0) 52%)}
+.hero-text{position:relative;z-index:1;padding:38px 24px 38px 40px;max-width:600px;color:#3b241c}
+.hero-text .kicker{font-family:var(--mono);font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:#a83a61;font-weight:600;margin:0 0 8px}
+.hero-text h1{font-family:var(--display);font-weight:800;font-size:clamp(2rem,6vw,3.4rem);line-height:1.02;margin:0 0 12px;letter-spacing:-.01em}
+.hero-text p{margin:0 0 18px;font-size:1.02rem;color:#6f4a3d;max-width:52ch}
+.hero-actions{display:flex;gap:10px;flex-wrap:wrap}
+@media(max-width:640px){
+  /* Su telefono lo sfondo resta intero: testo in alto su velo crema,
+     dolci visibili sotto. */
+  .hero{align-items:flex-start;min-height:540px;background-position:78% center}
+  .hero::before{background:linear-gradient(to bottom,rgba(253,238,221,.96) 0,rgba(253,238,221,.92) 46%,rgba(253,238,221,.25) 68%,rgba(253,238,221,0) 84%)}
+  .hero-text{padding:26px 22px;max-width:none}
+}
+.btn{min-height:46px;padding:10px 20px;border-radius:12px;border:1px solid var(--line);background:var(--surface);font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}
+.btn.primary{background:var(--red);border-color:var(--red);color:var(--red-ink)}
+.btn.primary:hover{background:var(--red-dark)}
+.btn.dark{background:#3b241c;border-color:#3b241c;color:#fff3e4}
+.btn.small{min-height:40px;padding:7px 14px;font-size:.92rem;border-radius:10px}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.btn.ghost-danger{color:var(--red);border-color:transparent;background:transparent;min-height:40px}
+
+/* Sections */
+section.view{padding:26px 0 10px}
+h2{font-family:var(--display);font-weight:800;font-size:clamp(1.5rem,4vw,2rem);margin:0 0 6px;line-height:1.1}
+.sub{color:var(--muted);margin:0 0 20px;max-width:68ch}
+
+/* Order layout */
+.order-grid{display:grid;gap:22px;align-items:start}
+@media(min-width:960px){.order-grid{grid-template-columns:minmax(0,1fr) 360px}}
+.menu-only-note{margin-bottom:0}
+.sim-note{margin-top:16px;background:var(--gold-soft);border:1px solid var(--gold);border-radius:12px;padding:10px 14px;font-size:.9rem;font-weight:600}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:var(--shadow)}
+.mode-toggle{display:grid;grid-template-columns:1fr 1fr;gap:8px;background:var(--surface2);border:1px solid var(--line);border-radius:14px;padding:6px;margin-bottom:16px}
+.mode-btn{min-height:52px;border:0;border-radius:10px;background:transparent;font-weight:700;font-size:1rem;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:6px}
+.mode-btn small{font-weight:500;font-size:.8rem;color:var(--muted)}
+.mode-btn[aria-pressed="true"]{background:var(--red);color:#fff;box-shadow:0 4px 14px rgba(189,69,109,.3)}
+.mode-btn[aria-pressed="true"] small{color:#f8cbd8}
+.fields{display:grid;gap:12px}
+@media(min-width:560px){.fields.cols2{grid-template-columns:1fr 1fr}}
+label.f{display:flex;flex-direction:column;gap:6px;font-weight:600;font-size:.92rem}
+label.f small{font-weight:400;color:var(--muted)}
+input[type="text"],input[type="tel"],input[type="url"],input[type="number"],textarea{
+  min-height:48px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);width:100%}
+textarea{min-height:64px;resize:vertical}
+.f{display:flex;flex-direction:column;gap:6px;font-weight:600;font-size:.92rem}
+.f small{font-weight:400;color:var(--muted)}
+/* Ritiro: un solo controllo tondo HH:MM; il pannello ha due colonne
+   (ore e minuti 00-59), come le tendine tonde degli orari in manage. */
+.pickup-time-wrap{position:relative;min-width:0}
+.pickup-time-btn{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:48px;padding:9px 24px 9px 18px;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:999px;cursor:pointer;font:inherit;font-weight:700;text-align:center}
+.pickup-time-btn:hover,.pickup-time-btn[aria-expanded="true"]{border-color:var(--muted)}
+.pickup-time-btn:disabled{opacity:.45;cursor:default}
+.pickup-time-btn .pickup-time-value{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pickup-time-btn .time-clock-icon{width:18px;height:18px;color:var(--muted);flex:none}
+.pickup-time-menu{position:absolute;left:0;top:calc(100% + 6px);z-index:70;width:min(248px,calc(100vw - 48px));background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:0 10px 28px rgba(122,55,75,.20);padding:6px}
+.pickup-time-cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px}
+.pickup-time-col{display:grid;align-content:start;gap:2px;min-width:0}
+.pickup-time-col-title{font-size:.8rem;font-weight:800;color:var(--muted);padding:4px 10px;text-transform:capitalize;text-align:center}
+.pickup-time-options{display:grid;gap:0;max-height:240px;overflow-y:auto;scrollbar-width:none;-ms-overflow-style:none}
+.pickup-time-options::-webkit-scrollbar{display:none;width:0;height:0}
+.pickup-time-options button{position:relative;display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:40px;background:transparent;border:0;border-radius:9px;padding:9px 10px;cursor:pointer;color:var(--ink);font:inherit;font-weight:600;text-align:center}
+.pickup-time-options button:hover:not(:disabled),.pickup-time-options button:focus-visible{background:var(--surface2);outline:none}
+.pickup-time-options button[aria-selected="true"]{background:var(--gold-soft)}
+.pickup-time-options button:disabled{opacity:.38;cursor:default}
+.pickup-time-options .check{position:absolute;right:10px;color:var(--red);font-weight:700}
+.hint{font-size:.88rem;color:var(--muted);margin:10px 0 0}
+.hint b{color:var(--ink)}
+.lock-note{display:flex;gap:10px;align-items:flex-start;background:var(--green-soft);border:1px solid var(--green);border-radius:12px;padding:12px 14px;margin-bottom:16px;font-weight:700}
+.lock-note small{display:block;font-weight:400;color:var(--muted);margin-top:2px}
+.lock-note.warn{background:var(--gold-soft);border-color:var(--gold)}
+.locked-table{display:flex;align-items:center;gap:12px;min-height:48px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface2)}
+.locked-table .num{font-family:var(--display);font-weight:800;font-size:1.25rem}
+.locked-table .lock{margin-left:auto;color:var(--muted);font-size:.85rem;font-weight:600;white-space:nowrap}
+.proto code{font-family:var(--mono);font-size:.88em;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:1px 6px;word-break:break-all}
+
+/* Menu */
+.menu-tools{display:flex;flex-direction:column;gap:12px;margin:22px 0 16px}
+.search{min-height:48px;padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface);width:100%}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{min-height:40px;padding:7px 16px;border-radius:999px;border:1px solid var(--line);background:var(--surface);font-weight:600;font-size:.92rem}
+.chip[aria-pressed="true"]{background:var(--green);border-color:var(--green);color:#fff}
+@media (prefers-color-scheme:dark){.chip[aria-pressed="true"]{color:#10240f}}
+.cat-title{font-family:var(--display);font-weight:700;font-size:1.25rem;margin:26px 0 12px;display:flex;align-items:baseline;gap:10px}
+.cat-title span{font-family:var(--mono);font-size:.8rem;color:var(--muted);font-weight:500}
+.menu-grid{display:grid;gap:12px}
+@media(min-width:640px){.menu-grid{grid-template-columns:1fr 1fr}}
+.item{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:0;overflow:hidden;display:flex;flex-direction:column}
+.item.in-cart{border-color:var(--red);box-shadow:0 0 0 1px var(--red)}
+.item-photo-btn{display:block;width:100%;padding:0;border:0;background:var(--surface2);cursor:zoom-in}
+.item-photo{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;display:block}
+.item-photo-placeholder,.item-photo-btn.photo-missing{aspect-ratio:16/10;display:grid;place-items:center;background:var(--surface2);color:var(--muted);font-size:2.2rem}
+.item-photo-placeholder span{filter:grayscale(1);opacity:.45}
+.item-photo-btn.photo-missing{cursor:default}
+.item-photo-btn.photo-missing::after{content:"🍕";filter:grayscale(1);opacity:.45}
+.item-body{padding:16px;display:flex;flex-direction:column;gap:8px;flex:1}
+.photo-dialog{border:0;border-radius:18px;padding:0;overflow:hidden;background:var(--surface);color:var(--ink);width:min(92vw,640px);max-height:92dvh;box-shadow:var(--shadow)}
+.photo-dialog::backdrop{background:rgba(43,20,28,.72)}
+.photo-dialog img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+.photo-dialog-body{padding:18px 20px 20px}
+.photo-dialog-body h3{font-family:var(--display);font-size:1.35rem;margin:0 0 4px}
+.photo-dialog-body p{color:var(--muted);margin:0 0 10px}
+.photo-dialog-close{position:absolute;top:12px;right:12px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(43,20,28,.65);color:#fff;font-size:1.4rem;line-height:1;display:grid;place-items:center}
+.item-top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.item h3{font-family:var(--display);font-size:1.12rem;font-weight:700;margin:0;line-height:1.2}
+.price{font-family:var(--mono);font-weight:600;font-size:1.02rem;white-space:nowrap;color:var(--red)}
+.ing{color:var(--muted);font-size:.92rem;margin:0;flex:1}
+.tags{display:flex;gap:6px;flex-wrap:wrap}
+.tag{font-size:.75rem;font-weight:700;letter-spacing:.03em;padding:2px 9px;border-radius:999px;background:var(--green-soft);color:var(--green)}
+.tag.hot{background:#fbe3ec;color:var(--red)}
+@media (prefers-color-scheme:dark){.tag.hot{background:#4a2634}}
+.tag.soldout{background:var(--red);color:#fff;text-transform:uppercase;letter-spacing:.06em}
+.item.sold-out .item-photo{filter:grayscale(1);opacity:.5}
+.item.sold-out h3,.item.sold-out .price,.item.sold-out .ing{opacity:.55}
+.item.sold-out .price{color:var(--muted)}
+.stepper{display:flex;align-items:center;gap:10px;margin-top:4px}
+.step-btn{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--surface2);font-size:1.25rem;font-weight:700;display:grid;place-items:center;line-height:1}
+.step-btn.plus{background:var(--red);border-color:var(--red);color:#fff}
+.step-btn[disabled]{opacity:.35;cursor:not-allowed}
+.qty{font-family:var(--mono);font-weight:600;font-size:1.05rem;min-width:2ch;text-align:center}
+.add-label{margin-left:auto;font-size:.88rem;color:var(--muted)}
+.empty-note{color:var(--muted);padding:22px;text-align:center;border:1px dashed var(--line);border-radius:16px}
+
+/* Cart */
+.cart{position:sticky;top:76px}
+.cart h3{font-family:var(--display);font-size:1.2rem;margin:0 0 4px}
+.cart .who{color:var(--muted);font-size:.92rem;margin:0 0 14px}
+.cart-lines{display:flex;flex-direction:column}
+.cart-line{display:flex;gap:10px;align-items:baseline;padding:9px 0;border-bottom:1px solid var(--line);font-size:.95rem}
+.cart-line .n{flex:1;min-width:0}
+.cart-line .q{font-family:var(--mono);color:var(--muted);font-size:.88rem}
+.cart-line .p{font-family:var(--mono);font-weight:600;white-space:nowrap}
+.cart-empty{color:var(--muted);font-size:.94rem;padding:10px 0}
+.total-row{display:flex;justify-content:space-between;align-items:baseline;padding:14px 0 4px;font-weight:700;font-size:1.08rem}
+.total-row .amt{font-family:var(--mono);font-size:1.3rem}
+.cart .btn.primary{width:100%;margin-top:14px;min-height:54px;font-size:1.05rem}
+.form-err{display:none;margin-top:12px;background:#fbe3ec;color:var(--red-dark);border-radius:10px;padding:10px 12px;font-size:.92rem;font-weight:600}
+@media (prefers-color-scheme:dark){.form-err{background:#4a2634;color:#f4a9bf}}
+.form-err.show{display:block}
+.success{display:none;margin-top:16px;background:var(--green-soft);border:1px solid var(--green);border-radius:14px;padding:16px}
+.success.show{display:block}
+.success h4{margin:0 0 6px;font-family:var(--display);font-size:1.1rem}
+.success p{margin:0 0 12px;font-size:.94rem}
+.success .code{font-family:var(--mono);font-weight:600;background:var(--surface);padding:2px 10px;border-radius:8px;border:1px solid var(--line)}
+
+/* Sticky mobile bar */
+.cartbar{position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--ink);color:var(--bg);
+  padding:12px 16px calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.cartbar .in{max-width:1180px;margin:0 auto;display:flex;align-items:center;gap:14px}
+.cartbar .info{flex:1;min-width:0;font-size:.92rem}
+.cartbar .info b{display:block;font-size:1.05rem;font-family:var(--mono)}
+.cartbar button{min-height:48px;padding:10px 20px;border-radius:12px;border:0;background:var(--red);color:#fff;font-weight:700}
+.cartbar button[disabled]{opacity:.45}
+@media(min-width:960px){.cartbar{display:none} body{padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}}
+
+.toast{position:fixed;left:50%;transform:translateX(-50%) translateY(20px);bottom:calc(96px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:12px;font-weight:600;font-size:.95rem;z-index:60;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;max-width:min(92vw,34rem);text-align:center}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+footer{margin-top:44px;border-top:1px solid var(--line);padding:22px 0 8px}
+@media print{.topbar,.cartbar,.toast{display:none!important}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap">
+    <div class="brand"><span class="mark" aria-hidden="true"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="11" r="6" fill="#bd456d"/><path d="M14 35 Q9 21 23 18 Q27 8 38 14 Q53 15 50 35 Z" fill="#f3b8c6"/><path d="M17 39 H47 L42 59 H22 Z" fill="#d98a3d"/><path d="M25 41 L27 57 M32 41 V57 M39 41 L37 57" stroke="#9c5a24" stroke-width="3" stroke-linecap="round"/></svg></span> Pasticceria Dummy</div>
+    <a class="manage-link" id="manageLink" href="admin.html?lang=it" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span id="manageLinkText">Area Riservata</span></a>
+    <div class="langwrap">
+      <button type="button" class="langbtn" id="langBtn" aria-haspopup="listbox" aria-expanded="false" aria-label="Lingua">
+        <span class="langlabel"><span id="langName">Italiano</span><span class="langsizer" aria-hidden="true">Italiano</span></span><span class="chev" aria-hidden="true">▾</span>
+      </button>
+      <div class="langmenu" id="langMenu" role="listbox" aria-label="Lingua" hidden>
+        <button type="button" role="option" data-lang="en" aria-selected="false"><span>English</span><span class="check" aria-hidden="true"></span></button>
+        <button type="button" role="option" data-lang="it" aria-selected="true"><span>Italiano</span><span class="check" aria-hidden="true">✓</span></button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="hero">
+    <div class="hero-text">
+      <p class="kicker" id="heroKicker">Ordina dal telefono</p>
+      <h1 id="heroTitle">Dolci e caffetteria si ordinano dal tavolo, o da asporto.</h1>
+      <p id="heroText">Scegli dal menu e invia: l'ordine arriva subito al banco, senza aspettare il cameriere.<br>Al tavolo inquadra il QR code; da asporto ordini direttamente da qui.</p>
+      <div class="hero-actions">
+        <button class="btn primary" id="heroOrder">Vai al menu</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ ORDINA ============ -->
+  <section class="view" id="view-ordina" aria-label="Ordina">
+    <h2 id="orderTitle">Ordina</h2>
+    <p class="sub" id="orderSub">Scegli se sei al tavolo o ordini da asporto, componi l'ordine dal menu e invialo al banco.</p>
+
+    <div class="order-grid" id="orderGrid">
+      <div>
+        <div class="lock-note warn menu-only-note" id="menuOnlyNote" hidden>
+          <span aria-hidden="true">🥡</span>
+          <div><span id="menuOnlyTitle">Stai ordinando da asporto</span><small id="menuOnlySub">Se sei al tavolo, inquadra il QR code sul tavolo.</small></div>
+        </div>
+
+        <div class="lock-note warn" id="businessNote" role="status" hidden>
+          <span aria-hidden="true">🕒</span>
+          <div><span id="businessNoteTitle"></span><small id="businessNoteSub"></small></div>
+        </div>
+
+        <div class="panel" id="orderPanel">
+          <div class="mode-toggle" id="modeToggle" role="group" aria-label="Tipo di ordine">
+            <button class="mode-btn" id="modeTavolo" aria-pressed="true"><span id="modeTavoloLabel">🪑 Al tavolo</span><small id="modeTavoloSub">servito al tuo tavolo</small></button>
+            <button class="mode-btn" id="modeAsporto" aria-pressed="false"><span id="modeAsportoLabel">🥡 Da asporto</span><small id="modeAsportoSub">ritiri tu in pasticceria</small></button>
+          </div>
+
+          <div class="lock-note" id="lockNote" hidden>
+            <span aria-hidden="true">🔒</span>
+            <div><span id="lockNoteTitle"></span><small id="lockNoteSub"></small></div>
+          </div>
+
+          <div class="fields cols2" id="fieldsTavolo">
+            <div class="f"><span id="tableLabel">Numero del tavolo</span>
+              <div class="ddwrap" id="tableSelect"></div>
+              <div class="locked-table" id="lockedTable" hidden>
+                <span class="num" id="lockedTableNum">Tavolo —</span>
+                <span class="lock" id="lockedTableLock">🔒 dal QR code</span>
+              </div>
+              <small id="tableHelp">Con il QR sul tavolo si imposta da solo e si blocca.</small>
+            </div>
+            <label class="f"><span id="tableNameLabel">Nome (facoltativo)</span>
+              <input type="text" id="tableName" placeholder="Il tuo nome" autocomplete="name">
+              <small id="tableNameHelp">Aiuta il banco a riconoscervi.</small>
+            </label>
+          </div>
+
+          <div class="fields cols2" id="fieldsAsporto" hidden>
+            <label class="f"><span id="pickupNameLabel">Nome per il ritiro *</span>
+              <input type="text" id="pickupName" placeholder="Il tuo nome" autocomplete="name">
+            </label>
+            <label class="f"><span id="pickupPhoneLabel">Telefono *</span>
+              <input type="tel" id="pickupPhone" placeholder="Numero di telefono" autocomplete="tel" required aria-required="true">
+            </label>
+            <div class="f"><span id="pickupTimeLabel">Orario di ritiro</span>
+              <div class="pickup-time-wrap" id="pickupTimeWrap">
+                <button type="button" class="pickup-time-btn" id="pickupTimeBtn" aria-haspopup="true" aria-expanded="false" aria-label="Orario di ritiro"><span class="pickup-time-value" id="pickupTimeValue">--:--</span><svg class="time-clock-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></button>
+                <div class="pickup-time-menu" id="pickupTimeMenu" role="group" aria-label="Orario di ritiro" hidden>
+                  <div class="pickup-time-cols">
+                    <div class="pickup-time-col"><span class="pickup-time-col-title" id="pickupHourTitle">Ora</span><div class="pickup-time-options" id="pickupHourOptions" role="listbox" aria-label="Ora di ritiro (0-23)"></div></div>
+                    <div class="pickup-time-col"><span class="pickup-time-col-title" id="pickupMinuteTitle">Minuti</span><div class="pickup-time-options" id="pickupMinuteOptions" role="listbox" aria-label="Minuti di ritiro"></div></div>
+                  </div>
+                </div>
+              </div>
+              <small id="pickupTimeHelp">Primo ritiro disponibile: --:-- (almeno 30 minuti da ora).</small>
+            </div>
+          </div>
+          <p class="hint" id="modeHint"></p>
+        </div>
+
+        <div class="sim-note" id="simNote" role="status" hidden></div>
+
+        <div class="menu-tools">
+          <input class="search" type="search" id="menuSearch" placeholder="Cerca un dolce o un ingrediente…" aria-label="Cerca nel menu">
+          <div class="chips" id="catChips" role="group" aria-label="Categorie del menu"></div>
+        </div>
+        <div id="menuRoot"></div>
+      </div>
+
+      <aside class="panel cart" id="cartPanel" aria-label="Riepilogo ordine">
+        <h3 id="cartTitle">Il tuo ordine</h3>
+        <p class="who" id="cartWho"></p>
+        <div class="cart-lines" id="cartLines"></div>
+        <label class="f" style="margin-top:14px"><span id="noteLabel">Note per il banco</span>
+          <textarea id="orderNote" placeholder="Allergie, cottura, ingredienti da togliere…"></textarea>
+        </label>
+        <div class="total-row"><span id="totalLabel">Totale</span><span class="amt" id="cartTotal">0,00 €</span></div>
+        <p class="hint" id="payHint"></p>
+        <button class="btn primary" id="sendOrder">Invia ordine al banco</button>
+        <div class="form-err" id="formErr" role="alert"></div>
+        <div class="success" id="orderSuccess" role="status"></div>
+      </aside>
+    </div>
+  </section>
+
+  <footer aria-hidden="true"></footer>
+</div>
+
+<div class="cartbar" id="cartBar">
+  <div class="in">
+    <div class="info"><span id="cartBarCount">Nessun articolo</span><b id="cartBarTotal">0,00 €</b></div>
+    <button id="cartBarBtn" disabled>Vedi riepilogo</button>
+  </div>
+</div>
+
+<dialog class="photo-dialog" id="photoDialog" aria-labelledby="photoDialogName">
+  <button class="photo-dialog-close" id="photoDialogClose" aria-label="Chiudi la foto">×</button>
+  <img id="photoDialogImg" alt="">
+  <div class="photo-dialog-body">
+    <h3 id="photoDialogName"></h3>
+    <p id="photoDialogIng"></p>
+    <span class="price" id="photoDialogPrice"></span>
+  </div>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+"use strict";
+
+/* ---------- Lingua (italiano / English) ----------
+   Meccanismo condiviso tra index, manage e qr: la lingua arriva da
+   ?lang=en|it se presente nell'indirizzo, altrimenti dalla scelta
+   salvata in localStorage (chiave "pasticceria-lang"), altrimenti italiano.
+   Al cambio si salva la scelta e si aggiorna ?lang= nell'indirizzo senza
+   ricaricare, preservando ?tavolo=N (e il vecchio ?asporto=1, se presente); il link all'area
+   manageriale porta sempre ?lang= corrente, così la pagina che si apre
+   eredita la lingua di partenza. */
+var STR = {
+  it: {
+    title:"Pasticceria Dummy", manage:"Area Riservata", language:"Lingua",
+    heroKicker:"Ordina dal telefono",
+    heroTitle:"Dolci e caffetteria si ordinano dal tavolo, o da asporto.",
+    heroText:"Scegli dal menu e invia: l'ordine arriva subito al banco, senza aspettare il cameriere.<br>Al tavolo inquadra il QR code; da asporto ordini direttamente da qui.",
+    heroBtn:"Vai al menu", order:"Ordina", menu:"Menu",
+    orderSubDefault:"Scegli se sei al tavolo o ordini da asporto, componi l'ordine dal menu e invialo al banco.",
+    menuOnlyTitle:"Stai ordinando da asporto",
+    menuOnlySub:"Se sei al tavolo, inquadra il QR code sul tavolo.",
+    modeGroup:"Tipo di ordine", atTable:"🪑 Al tavolo", atTableSub:"servito al tuo tavolo",
+    takeaway:"🥡 Da asporto", takeawaySub:"ritiri tu in pasticceria",
+    tableNumber:"Numero del tavolo", fromQr:"🔒 dal QR code",
+    tableHelpDefault:"Con il QR sul tavolo si imposta da solo e si blocca.",
+    tableHelpLocked:"Impostato dal QR code sul tavolo: non è modificabile.",
+    nameOptional:"Nome (facoltativo)", yourName:"Il tuo nome",
+    nameHelp:"Aiuta il banco a riconoscervi.",
+    pickupName:"Nome per il ritiro *", pickupPhone:"Telefono *", phonePlaceholder:"Numero di telefono",
+    pickupTime:"Orario di ritiro",
+    pickupTimeHelp:"Primo ritiro disponibile: {time} (almeno 30 minuti da ora).", nextDay:"giorno dopo", pickupTimeHelpNone:"Non ci sono più orari di ritiro disponibili prima della chiusura.", businessOpen:"Aperto ora", businessOpenSub:"Chiudiamo alle {time}.", businessClosed:"Siamo chiusi", businessClosedSub:"Prossima apertura: {when}. Puoi consultare il menu, ma non aggiungere prodotti né inviare ordini.", businessClosedNoNext:"Puoi consultare il menu, ma non aggiungere prodotti né inviare ordini.", businessClosedInfoSub:"Prossima apertura: {when}.", sendClosed:"Siamo chiusi", tableChecking:"Verifica tavolo…", errInvalidTable:"Questo tavolo non esiste: ti abbiamo portato all'asporto.", errBusinessClosed:"Siamo chiusi: gli ordini riprendono alla prossima apertura.", errPickupOutside:"L'orario di ritiro deve cadere entro l'orario di apertura.",
+    hourAria:"Ora di ritiro (0-23)", minuteAria:"Minuti di ritiro", hourLabel:"Ora", minuteLabel:"Minuti",
+    searchPlaceholder:"Cerca un dolce o un ingrediente…", searchAria:"Cerca nel menu",
+    catsAria:"Categorie del menu", cartTitle:"Il tuo ordine", cartAria:"Riepilogo ordine",
+    noteLabel:"Note per il banco", notePlaceholder:"Allergie, cottura, ingredienti da togliere…",
+    total:"Totale", viewSummary:"Vedi riepilogo", closePhoto:"Chiudi la foto",
+    table:"Tavolo",
+    lockTableTitle:"Ordine al tavolo · Tavolo {n}",
+    lockTableSub:"Tavolo e modalità arrivano dal QR code che hai inquadrato e non si possono cambiare. Se cambi tavolo, inquadra il QR del nuovo tavolo.",
+    orderSubTable:"Sei al Tavolo {n}: componi l'ordine dal menu e invialo al banco.",
+    lockTakeawayTitle:"Ordine da asporto",
+    lockTakeawaySub:"La modalità arriva dal QR code che hai inquadrato e non si può cambiare: compila nome, telefono e orario di ritiro.",
+    orderSubTakeaway:"Ordine da asporto: componi l'ordine dal menu, scegli l'orario di ritiro e invialo al banco.",
+    menuSub:"Puoi consultare dolci, torte e caffetteria. Per ordinare serve il QR code del tavolo oppure quello da asporto.",
+    modeHintTable:"Sei seduto in pasticceria: l'ordine arriva al banco con il numero del tavolo e ti viene portato lì.",
+    modeHintTakeaway:"Ordini da casa o per strada: il banco prepara e tu ritiri al banco all'orario scelto.",
+    payTable:"Paghi al tavolo o alla cassa, come preferisci.",
+    payTakeaway:"Paghi al ritiro, in contanti o con carta.",
+    all:"Tutte", itemsCount:"{n} voci",
+    emptySearch:"Nessuna voce trovata per “{q}”. Prova con un altro ingrediente.",
+    enlarge:"Ingrandisci la foto: {name}", removeOne:"Togli una {name}", addOne:"Aggiungi una {name}",
+    qty:"Quantità", inOrder:"nel tuo ordine", add:"aggiungi", soldOut:"Non disponibile",
+    whoMenuOnly:"Menu in sola consultazione: per ordinare inquadra un QR code.",
+    whoTable:"Al tavolo · Tavolo {n}", whoTakeaway:"Da asporto", pickupAt:"ritiro alle {time}",
+    cartEmpty:"Il carrello è vuoto: aggiungi qualcosa dal menu con il pulsante +.",
+    cartEmptyMenuOnly:"Per ordinare inquadra il QR code del tavolo oppure quello da asporto.",
+    cartRestored:"Carrello ripristinato.", cartAdjusted:"Carrello aggiornato: alcune voci non sono più disponibili o hanno cambiato prezzo.",
+    noItems:"Nessun articolo", oneItem:"1 articolo", manyItems:"{n} articoli",
+    takeawayShort:"Asporto",
+    sendOrder:"Invia ordine al banco", sendQrOnly:"Ordine disponibile solo con QR code",
+    sending:"Invio in corso…", sendLocked:"Ordine inviato — premi «Fai un altro ordine»",
+    errAddItem:"Aggiungi almeno una voce dal menu.",
+    errPickupName:"Per l'asporto serve il nome per il ritiro.",
+    errPickupPhone:"Per l'asporto serve il numero di telefono.",
+    errPickupTooSoon:"L'orario di ritiro deve essere almeno 30 minuti da ora: il primo disponibile è {time}.", errPickupNone:"Non ci sono più orari di ritiro disponibili prima della chiusura.",
+    toastQrOnly:"Per ordinare inquadra il QR code del tavolo oppure quello da asporto.",
+    toastLocked:"Ordine già inviato: premi «Fai un altro ordine» per ordinarne un altro.",
+    errNoId:"Ordine inviato, ma il database non ha restituito il numero d'ordine. Non reinviarlo: chiedi conferma in pasticceria.",
+    successTitle:"Ordine inviato al banco ✓", successIntro:"Il tuo numero d'ordine è",
+    etaTable:"Il tuo ordine arriva al tavolo tra circa 15–20 minuti.",
+    etaTakeaway:"Ti aspettiamo per il ritiro alle {time}.",
+    newOrder:"Fai un altro ordine", toastSent:"Ordine {code} inviato al banco",
+    errNotSent:"Ordine NON inviato: {why}. Controlla la connessione e riprova: il carrello non è stato svuotato.",
+    errNotSentPlain:"Ordine NON inviato: {why} Il carrello non è stato svuotato.",
+    errDbRefused:"il database ha rifiutato l'ordine ({detail})", errUnavailable:"Ordine NON inviato: {name} non è più disponibile, per cui è stato rimosso dall'ordine", errPriceChanged:"i prezzi del menù sono cambiati: controlla il carrello e riprova",
+    errDbPerms:"permessi del database non ancora configurati: manca il permesso di esecuzione della funzione create_order per il ruolo anon",
+    connFailed:"connessione non riuscita",
+    simDbOff:"Simulazione: database non raggiungibile, menu di riserva"
+  },
+  en: {
+    title:"Pasticceria Dummy", manage:"Reserved area", language:"Language",
+    heroKicker:"Order from your phone",
+    heroTitle:"Order pastries and coffee from your table, or for takeaway.",
+    heroText:"Choose from the menu and send: your order reaches the counter right away, with no waiting for the waiter.<br>At a table scan the QR code; for takeaway you can order right from here.",
+    heroBtn:"Go to the menu", order:"Order", menu:"Menu",
+    orderSubDefault:"Choose whether you are at a table or ordering takeaway, build your order from the menu and send it to the counter.",
+    menuOnlyTitle:"You're ordering takeaway",
+    menuOnlySub:"If you're at a table, scan the QR code on your table.",
+    modeGroup:"Order type", atTable:"🪑 At the table", atTableSub:"served at your table",
+    takeaway:"🥡 Takeaway", takeawaySub:"you collect it at the pasticceria",
+    tableNumber:"Table number", fromQr:"🔒 from the QR code",
+    tableHelpDefault:"With the QR code on the table it sets itself and locks.",
+    tableHelpLocked:"Set by the QR code on the table: it cannot be changed.",
+    nameOptional:"Name (optional)", yourName:"Your name",
+    nameHelp:"Helps the counter recognise you.",
+    pickupName:"Name for pickup *", pickupPhone:"Phone *", phonePlaceholder:"Phone number",
+    pickupTime:"Pickup time",
+    pickupTimeHelp:"First available pickup: {time} (at least 30 minutes from now).", nextDay:"next day", pickupTimeHelpNone:"No pickup times are left before closing.", businessOpen:"Open now", businessOpenSub:"We close at {time}.", businessClosed:"We are closed", businessClosedSub:"Next opening: {when}. You can browse the menu, but cannot add items or send orders.", businessClosedNoNext:"You can browse the menu, but cannot add items or send orders.", businessClosedInfoSub:"Next opening: {when}.", sendClosed:"We are closed", tableChecking:"Checking table…", errInvalidTable:"This table does not exist: we have taken you to takeaway.", errBusinessClosed:"We are closed: ordering resumes at the next opening.", errPickupOutside:"Pickup time must fall within opening hours.",
+    hourAria:"Pickup hour (0-23)", minuteAria:"Pickup minutes", hourLabel:"Hour", minuteLabel:"Minutes",
+    searchPlaceholder:"Search for a pastry or an ingredient…", searchAria:"Search the menu",
+    catsAria:"Menu categories", cartTitle:"Your order", cartAria:"Order summary",
+    noteLabel:"Notes for the counter", notePlaceholder:"Allergies, cooking preferences, ingredients to leave out…",
+    total:"Total", viewSummary:"View summary", closePhoto:"Close the photo",
+    table:"Table",
+    lockTableTitle:"Table order · Table {n}",
+    lockTableSub:"Table and mode come from the QR code you scanned and cannot be changed. If you move table, scan the new table's QR code.",
+    orderSubTable:"You are at Table {n}: build your order from the menu and send it to the counter.",
+    lockTakeawayTitle:"Takeaway order",
+    lockTakeawaySub:"The mode comes from the QR code you scanned and cannot be changed: fill in your name, phone number and pickup time.",
+    orderSubTakeaway:"Takeaway order: build your order from the menu, choose the pickup time and send it to the counter.",
+    menuSub:"You can browse pastries, cakes and coffee. To order you need the table QR code or the takeaway one.",
+    modeHintTable:"You are sitting in the pastry shop: your order reaches the counter with your table number and is brought to you there.",
+    modeHintTakeaway:"You order from home or on the go: the counter prepares it and you collect it at the counter at the chosen time.",
+    payTable:"Pay at the table or at the till, as you prefer.",
+    payTakeaway:"Pay when you collect, in cash or by card.",
+    all:"All", itemsCount:"{n} items",
+    emptySearch:"Nothing found for “{q}”. Try another ingredient.",
+    enlarge:"Enlarge the photo: {name}", removeOne:"Remove one {name}", addOne:"Add one {name}",
+    qty:"Quantity", inOrder:"in your order", add:"add", soldOut:"Not available",
+    whoMenuOnly:"Menu for browsing only: scan a QR code to order.",
+    whoTable:"At the table · Table {n}", whoTakeaway:"Takeaway", pickupAt:"pickup at {time}",
+    cartEmpty:"Your cart is empty: add something from the menu with the + button.",
+    cartEmptyMenuOnly:"To order, scan the table QR code or the takeaway one.",
+    cartRestored:"Cart restored.", cartAdjusted:"Cart updated: some items are no longer available or have changed price.",
+    noItems:"No items", oneItem:"1 item", manyItems:"{n} items",
+    takeawayShort:"Takeaway",
+    sendOrder:"Send order to the counter", sendQrOnly:"Ordering available only with a QR code",
+    sending:"Sending…", sendLocked:"Order sent — press “Place another order”",
+    errAddItem:"Add at least one item from the menu.",
+    errPickupName:"Takeaway orders need a name for pickup.",
+    errPickupPhone:"Takeaway orders need a phone number.",
+    errPickupTooSoon:"Pickup must be at least 30 minutes from now: the first available time is {time}.", errPickupNone:"No pickup times are left before closing.",
+    toastQrOnly:"To order, scan the table QR code or the takeaway one.",
+    toastLocked:"Order already sent: press “Place another order” to order again.",
+    errNoId:"Order sent, but the database did not return an order number. Do not send it again: please ask the pasticceria to confirm.",
+    successTitle:"Order sent to the counter ✓", successIntro:"Your order number is",
+    etaTable:"Your order will arrive at your table in about 15–20 minutes.",
+    etaTakeaway:"We look forward to seeing you for pickup at {time}.",
+    newOrder:"Place another order", toastSent:"Order {code} sent to the counter",
+    errNotSent:"Order NOT sent: {why}. Check your connection and try again: your cart has not been emptied.",
+    errNotSentPlain:"Order NOT sent: {why} Your cart has not been emptied.",
+    errDbRefused:"the database refused the order ({detail})", errUnavailable:"Order NOT sent: {name} is no longer available, so it has been removed from the order", errPriceChanged:"menu prices have changed: check your cart and try again",
+    errDbPerms:"database permissions not configured yet: the anon role is missing execute permission on the create_order function",
+    connFailed:"connection failed",
+    simDbOff:"Simulation: database unreachable, backup menu"
+  }
+};
+var currentLang = "it";
+(function(){
+  var q = new URLSearchParams(window.location.search).get("lang");
+  if(q === "en" || q === "it"){ currentLang = q; return; }
+  try{
+    var saved = window.localStorage.getItem("pasticceria-lang");
+    if(saved === "en" || saved === "it") currentLang = saved;
+  }catch(e){}
+})();
+function t(key, vars){
+  var str = (STR[currentLang] && STR[currentLang][key]) || STR.it[key] || key;
+  if(vars) Object.keys(vars).forEach(function(k){ str = str.split("{"+k+"}").join(vars[k]); });
+  return str;
+}
+
+/* Tutte le foto (piatti e immagine principale hero.jpg) stanno nel
+   contenitore pubblico menu-images di Supabase Storage, con nome
+   ricavato dal nome della voce (es. "Tiramisù classico" ->
+   tiramisu-classico.jpg). Nessuna foto nella repo GitHub: da manage
+   si carica la foto di ogni voce direttamente su Supabase. */
+var MENU_PHOTO_BASE = "https://twxwveqesbnxetzpnsbr.supabase.co/storage/v1/object/public/menu-images/";
+
+/* ---------- Menu incorporato di riserva ----------
+   Viene mostrato subito all'apertura e resta in uso se la tabella
+   menu_items su Supabase non risponde, è vuota o non è ancora stata
+   creata. Quando il database restituisce delle voci valide, il menu
+   qui sotto viene sostituito da quelle. */
+var FALLBACK_MENU = [
+  {cat:"Pasticceria classica", catEn:"Classic pastries", items:[
+    {id:"cornetto-vuoto", img:MENU_PHOTO_BASE+"cornetto-vuoto.jpg", name:"Cornetto vuoto", nameEn:"Plain croissant", ing:"Sfoglia al burro, leggermente dolce", ingEn:"Buttery, lightly sweet pastry", price:1.50, tags:[]},
+    {id:"cornetto-crema", img:MENU_PHOTO_BASE+"cornetto-alla-crema.jpg", name:"Cornetto alla crema", nameEn:"Custard croissant", ing:"Sfoglia al burro e crema pasticcera alla vaniglia", ingEn:"Buttery pastry with vanilla custard", price:1.80, tags:[]},
+    {id:"croissant-cioccolato", img:MENU_PHOTO_BASE+"croissant-al-cioccolato.jpg", name:"Croissant al cioccolato", nameEn:"Chocolate croissant", ing:"Sfoglia al burro con cuore di cioccolato fondente", ingEn:"Buttery pastry with a dark chocolate centre", price:1.90, tags:[]},
+    {id:"brioche-marmellata", img:MENU_PHOTO_BASE+"brioche-con-marmellata.jpg", name:"Brioche con marmellata", nameEn:"Brioche with jam", ing:"Brioche soffice con marmellata di albicocche", ingEn:"Soft brioche with apricot jam", price:1.80, tags:[]},
+    {id:"cannolo", img:MENU_PHOTO_BASE+"cannolo-siciliano.jpg", name:"Cannolo siciliano", nameEn:"Sicilian cannolo", ing:"Cialda croccante, ricotta dolce e scorza d’arancia", ingEn:"Crisp shell, sweet ricotta and orange zest", price:3.50, tags:[]},
+    {id:"sfogliatella", img:MENU_PHOTO_BASE+"sfogliatella-napoletana.jpg", name:"Sfogliatella napoletana", nameEn:"Neapolitan sfogliatella", ing:"Sfoglia croccante con ricotta, semolino e canditi", ingEn:"Crisp pastry with ricotta, semolina and candied fruit", price:2.80, tags:[]}
+  ]},
+  {cat:"Torte e specialità", catEn:"Cakes and specialties", items:[
+    {id:"torta-cioccolato", img:MENU_PHOTO_BASE+"torta-al-cioccolato.jpg", name:"Torta al cioccolato", nameEn:"Chocolate cake", ing:"Fetta di torta fondente al cioccolato", ingEn:"Slice of rich chocolate cake", price:4.50, tags:[]},
+    {id:"cheesecake", img:MENU_PHOTO_BASE+"cheesecake-ai-frutti-di-bosco.jpg", name:"Cheesecake ai frutti di bosco", nameEn:"Berry cheesecake", ing:"Crema al formaggio, base biscotto e frutti di bosco", ingEn:"Cheesecake with biscuit base and forest berries", price:4.80, tags:[]},
+    {id:"millefoglie", img:MENU_PHOTO_BASE+"millefoglie-alla-crema.jpg", name:"Millefoglie alla crema", nameEn:"Custard millefeuille", ing:"Sfoglia caramellata e crema chantilly", ingEn:"Caramelised puff pastry and Chantilly cream", price:4.50, tags:[]},
+    {id:"torta-mandorle", img:MENU_PHOTO_BASE+"torta-alle-mandorle.jpg", name:"Torta alle mandorle", nameEn:"Almond cake", ing:"Fetta di torta morbida alle mandorle", ingEn:"Slice of soft almond cake", price:4.20, tags:["Senza glutine"]}
+  ]},
+  {cat:"Caffetteria e bevande", catEn:"Coffee and drinks", items:[
+    {id:"caffe", img:MENU_PHOTO_BASE+"caffe-espresso.jpg", name:"Caffè espresso", nameEn:"Espresso coffee", ing:"Miscela arabica, servito al tavolo o da asporto", ingEn:"Arabica blend, served at the table or to take away", price:1.20, tags:[]},
+    {id:"cappuccino", img:MENU_PHOTO_BASE+"cappuccino.jpg", name:"Cappuccino", nameEn:"Cappuccino", ing:"Espresso e latte montato a crema", ingEn:"Espresso with steamed milk foam", price:1.80, tags:[]},
+    {id:"spremuta", img:MENU_PHOTO_BASE+"spremuta-d-arancia.jpg", name:"Spremuta d’arancia", nameEn:"Fresh orange juice", ing:"Arance spremute al momento", ingEn:"Oranges squeezed to order", price:3.50, tags:["Vegana"]}
+  ]},
+  {cat:"Dolci al cucchiaio", catEn:"Spoon desserts", items:[
+    {id:"tiramisu", img:MENU_PHOTO_BASE+"tiramisu-classico.jpg", name:"Tiramisù classico", nameEn:"Classic tiramisu", ing:"Mascarpone, savoiardi, caffè, cacao amaro", ingEn:"Mascarpone, ladyfingers, coffee, bitter cocoa", price:5.00, tags:[]},
+    {id:"panna-cotta", img:MENU_PHOTO_BASE+"panna-cotta-ai-frutti-di-bosco.jpg", name:"Panna cotta ai frutti di bosco", nameEn:"Panna cotta with forest berries", ing:"Panna fresca, coulis di frutti di bosco", ingEn:"Fresh cream, forest berry coulis", price:5.00, tags:[]}
+  ]}
+];
+var MENU = FALLBACK_MENU;
+var ITEMS = {};
+var cats = ["Tutte"];
+var EMBEDDED_BY_NAME = {};
+function normalizeMenuName(name){
+  return String(name || "")
+    .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+}
+function rebuildMenuIndex(){
+  ITEMS = {};
+  MENU.forEach(function(c){
+    c.items.forEach(function(i){ i.cat = c.cat; i.catEn = c.catEn; ITEMS[i.id] = i; });
+  });
+  cats = ["Tutte"].concat(MENU.map(function(c){ return c.cat; }));
+}
+rebuildMenuIndex();
+FALLBACK_MENU.forEach(function(c){
+  c.items.forEach(function(i){
+    [i.name, i.nameEn].forEach(function(name){
+      var key = normalizeMenuName(name);
+      if(key && !EMBEDDED_BY_NAME[key]) EMBEDDED_BY_NAME[key] = i;
+    });
+  });
+});
+function itemName(item){ return currentLang==="en" && item.nameEn ? item.nameEn : item.name; }
+function itemIng(item){ return currentLang==="en" && item.ingEn ? item.ingEn : item.ing; }
+var TAG_EN = {"Vegetariana":"Vegetarian", "Vegana":"Vegan", "Senza glutine":"Gluten-free"};
+function tagText(tag){ return currentLang==="en" && TAG_EN[tag] ? TAG_EN[tag] : tag; }
+function catText(cat){ if(cat==="Tutte") return t("all"); var c = MENU.filter(function(x){return x.cat===cat;})[0]; return c && currentLang==="en" ? c.catEn : cat; }
+
+/* Categorie della tabella menu_items (valori in inglese nel database)
+   e loro etichette nelle due lingue della pagina. */
+var MENU_CATEGORIES = {
+  classic:  {cat:"Pasticceria classica", catEn:"Classic pastries"},
+  special:  {cat:"Torte e specialità",  catEn:"Cakes and specialties"},
+  drinks:   {cat:"Caffetteria e bevande", catEn:"Coffee and drinks"},
+  desserts: {cat:"Dolci al cucchiaio", catEn:"Spoon desserts"}
+};
+
+/* Trasforma le righe di menu_items nella stessa struttura del menu
+   incorporato, raggruppate per categoria nell'ordine consueto e, dentro
+   ogni categoria, nell'ordine già dato da sort_order nella query.
+   Restituisce null se non c'è nessuna riga valida: in quel caso resta
+   il menu di riserva. La foto è sempre <slug>.jpg nel contenitore
+   pubblico menu-images di Supabase Storage, con slug ricavato dal nome
+   (le foto stanno online su Supabase, non dentro la pagina né su
+   GitHub); se il file manca, la scheda mostra un placeholder. Dalla voce di
+   riserva con lo stesso nome si recuperano nome
+   inglese ed etichette (vegetariana, piccante…), che la tabella non
+   contiene. */
+function menuFromDatabaseRows(rows){
+  if(!Array.isArray(rows) || !rows.length) return null;
+  var groups = {}, order = [], seenIds = {};
+  rows.forEach(function(row, index){
+    if(!row) return;
+    var name = String(row.name || "").trim();
+    var price = Number(row.price);
+    if(!name || !isFinite(price) || price < 0) return;
+    var rawCategory = String(row.category || "").trim();
+    var category = MENU_CATEGORIES[rawCategory.toLowerCase()] ||
+      (rawCategory ? {cat:rawCategory, catEn:rawCategory} : {cat:"Altro", catEn:"Other"});
+    var id = (row.id == null || row.id === "") ? "menu-item-" + index : row.id;
+    if(seenIds[String(id)]) id = String(id) + "-" + index;
+    seenIds[String(id)] = true;
+    var embedded = EMBEDDED_BY_NAME[normalizeMenuName(name)] || null;
+    var item = {
+      id: id,
+      img: MENU_PHOTO_BASE + normalizeMenuName(name).replace(/ /g, "-") + ".jpg",
+      name: name,
+      nameEn: embedded ? (embedded.nameEn || "") : "",
+      ing: String(row.description_it || row.description_en || ""),
+      ingEn: String(row.description_en || row.description_it || ""),
+      price: price,
+      available: row.available !== false,
+      tags: embedded && embedded.tags ? embedded.tags.slice() : []
+    };
+    if(!groups[category.cat]){
+      groups[category.cat] = {cat:category.cat, catEn:category.catEn, items:[]};
+      order.push(category.cat);
+    }
+    groups[category.cat].items.push(item);
+  });
+  if(!order.length) return null;
+  var knownOrder = ["Pasticceria classica", "Torte e specialità", "Caffetteria e bevande", "Dolci al cucchiaio"];
+  order.sort(function(a, b){
+    var ai = knownOrder.indexOf(a), bi = knownOrder.indexOf(b);
+    if(ai === -1 && bi === -1) return 0;
+    if(ai === -1) return 1;
+    if(bi === -1) return -1;
+    return ai - bi;
+  });
+  return order.map(function(cat){ return groups[cat]; });
+}
+
+/* ---------- Stato ---------- */
+var cart = {};            // id -> quantità
+var mode = null;          // "tavolo" | "asporto", solo con un QR code valido
+var lockedMode = null;    // modalità imposta dal QR code (?tavolo=N; vecchio ?asporto=1 ancora accettato): non modificabile
+var lockedTable = null;   // numero del tavolo arrivato dal QR code
+var tableCount = null;    // numero tavoli salvato nel database (business_settings)
+var tableValidationPending = false; // tavolo da QR in attesa di verifica contro il limite DB
+var canOrder = true;      // sempre ordinabile: senza QR valido si apre da asporto
+var activeCat = "Tutte";
+var sending = false;      // true mentre l'ordine viaggia verso Supabase: blocca i doppi invii
+var orderLocked = false;  // dopo un ordine riuscito il tasto resta bloccato finché non si preme "Fai un altro ordine"
+var orders = [];
+var defaultTakeaway = false; // true senza QR valido: asporto con avviso "se sei al tavolo…"
+var lastSuccess = null;      // ultima conferma, per ritradurla al cambio lingua
+var dialogItem = null;       // voce mostrata nella foto ingrandita          // ordini confermati dal database in questa sessione
+var cartPersistenceReady = false; // salvataggio attivo dopo ripristino e verifica menu
+var cartPersistenceCleared = false; // dopo ordine riuscito, non risalvare finché il cliente non modifica qualcosa
+var cartRestoreNotice = null;
+var pendingSavedCartItems = []; // voci salvate da rivalidare contro il menu DB (anche se assenti dal menu di riserva)
+var cartUserModifiedNames = {}; // voci toccate dal cliente prima dell'arrivo del menu DB: non risuscitarle dal salvataggio // "restored" | "adjusted", mostrato dopo applyLang
+var simulateDbOff = new URLSearchParams(window.location.search).get("db") === "off"; // ?db=off: simula il database irraggiungibile per il menu
+
+/* ---------- Collegamento a Supabase ----------
+   La chiave publishable è la chiave pubblica del progetto: è fatta per
+   stare nelle pagine web. A proteggere i dati sono le regole del
+   database: i clienti possono leggere le voci della tabella
+   menu_items, ma non accedono alla tabella orders: per inviare un ordine
+   possono solo chiamare la funzione create_order. */
+var SUPABASE_URL = "https://twxwveqesbnxetzpnsbr.supabase.co";
+var SUPABASE_KEY = "sb_publishable_PLnjT7m7qXh6_jcxLDEz4A_9yACLFeO";
+
+var businessHours = null;
+function timeToMinutes(v){ var p=String(v||"").slice(0,5).split(":"); return (+p[0])*60+(+p[1]); }
+function romeDateParts(){
+  var parts={};
+  new Intl.DateTimeFormat("en-GB",{timeZone:"Europe/Rome",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",second:"2-digit",hour12:false})
+   .formatToParts(new Date()).forEach(function(x){parts[x.type]=x.value;});
+  return {y:+parts.year,m:+parts.month,d:+parts.day,minutes:(+parts.hour%24)*60+(+parts.minute),seconds:+parts.second};
+}
+function currentServiceType(){
+  return mode==="tavolo" ? "table" : "takeaway";
+}
+function businessIntervals(service){
+  if(!businessHours) return null;
+  /* Se nel database mancano del tutto le righe di questo servizio,
+     lo stato è sconosciuto: non bloccare l'altro servizio per questo.
+     Il database resta comunque l'autorità all'invio (create_order). */
+  var hasService=false;
+  for(var key in businessHours){ if(key.indexOf(service+"_")===0){ hasService=true; break; } }
+  if(!hasService) return null;
+  var now=romeDateParts(), out=[];
+  for(var off=-1;off<=8;off++){
+    var dt=new Date(Date.UTC(now.y,now.m-1,now.d+off));
+    var wd=((dt.getUTCDay()+6)%7)+1;
+    var row=businessHours[service+"_"+wd];
+    if(!row||!row.is_open) continue;
+    var start=off*1440+timeToMinutes(row.opens_at), end=off*1440+timeToMinutes(row.closes_at);
+    if(timeToMinutes(row.closes_at)<=timeToMinutes(row.opens_at)) end+=1440;
+    out.push({start:start,end:end,date:dt});
+  }
+  return out;
+}
+function businessStatus(service){
+  service=service||currentServiceType();
+  var iv=businessIntervals(service); if(!iv) return null;
+  var now=romeDateParts(), cur=now.minutes+now.seconds/60;
+  for(var i=0;i<iv.length;i++) if(cur>=iv[i].start&&cur<iv[i].end) return {open:true,closes:iv[i].end,interval:iv[i]};
+  for(var j=0;j<iv.length;j++) if(iv[j].start>cur) return {open:false,next:iv[j].start,nextDate:iv[j].date};
+  return {open:false,next:null};
+}
+function formatAbsMinutes(abs){
+  var mins=((Math.round(abs)%1440)+1440)%1440;
+  return pad2(Math.floor(mins/60))+":"+pad2(mins%60);
+}
+function pickupDateStrForAbs(abs){
+  var now=romeDateParts();
+  var dt=new Date(Date.UTC(now.y,now.m-1,now.d+Math.floor(abs/1440)));
+  return dt.toISOString().slice(0,10);
+}
+function pickupDateLabel(dateStr){
+  var p=String(dateStr||"").split("-");
+  if(p.length!==3) return "";
+  return new Date(Date.UTC(+p[0],+p[1]-1,+p[2]))
+    .toLocaleDateString(currentLang==="en"?"en-GB":"it-IT",{day:"numeric",month:"short",timeZone:"UTC"});
+}
+function formatPickupAbs(abs){
+  var label=formatAbsMinutes(abs);
+  if(abs>=1440) label+=" ("+t("nextDay")+", "+pickupDateLabel(pickupDateStrForAbs(abs))+")";
+  return label;
+}
+function formatClosingAbs(abs){
+  var label=formatAbsMinutes(abs);
+  if(abs>=1440){
+    var p=pickupDateStrForAbs(abs).split("-");
+    var day=new Date(Date.UTC(+p[0],+p[1]-1,+p[2]))
+      .toLocaleDateString(currentLang==="en"?"en-GB":"it-IT",{day:"numeric",month:"long",timeZone:"UTC"});
+    label+=" ("+day+")";
+  }
+  return label;
+}
+function formatStoredPickup(time,dateStr,dayOffset){
+  var label=String(time||"");
+  if(dayOffset>0) label+=" ("+t("nextDay")+(dateStr?", "+pickupDateLabel(dateStr):"")+")";
+  return label;
+}
+function formatNextOpening(st){
+  if(!st||st.next==null) return "";
+  var now=romeDateParts();
+  var dt=new Date(Date.UTC(now.y,now.m-1,now.d+Math.floor(st.next/1440)));
+  var day=dt.toLocaleDateString(currentLang==="en"?"en-GB":"it-IT",{weekday:"long",day:"numeric",month:"long",timeZone:"UTC"});
+  return day+" "+formatAbsMinutes(st.next);
+}
+function businessLine(service,isCurrent){
+  var st=businessStatus(service); if(!st) return "";
+  var label=t(service==="table"?"atTable":"takeaway").replace(/^\S+\s+/,"");
+  if(st.open) return label+": "+t("businessOpen")+" · "+t("businessOpenSub",{time:formatClosingAbs(st.closes)});
+  /* Solo il servizio corrente mostra il blocco; l'altro è informativo. */
+  if(!isCurrent) return label+": "+t("businessClosed")+(st.next!=null?" · "+t("businessClosedInfoSub",{when:formatNextOpening(st)}):"");
+  return label+": "+t("businessClosed")+" · "+(st.next!=null?t("businessClosedSub",{when:formatNextOpening(st)}):t("businessClosedNoNext"));
+}
+function selectedServiceClosed(){
+  /* Solo il servizio scelto dal cliente (tavolo oppure asporto):
+     la chiusura dell'altro servizio non deve bloccare quantità/invio. */
+  var st=businessStatus(currentServiceType());
+  return !!(st&&!st.open);
+}
+function tableOrderBlocked(){
+  /* Tavolo inesistente (oltre il numero salvato nel database):
+     quantità/invio restano bloccati finché non arriva la verifica,
+     poi il cliente viene rimandato all'asporto. */
+  return mode==="tavolo" && (tableValidationPending || (tableCount!=null && lockedTable>tableCount));
+}
+function orderingBlocked(){ return selectedServiceClosed() || tableOrderBlocked(); }
+function noPickupTimes(){ return mode==="asporto" && firstPickupAbs()==null; }
+function redirectToTakeaway(){
+  window.location.replace(window.location.pathname);
+}
+function loadBusinessSettings(){
+  var early=window.__earlyTableCheck;
+  if(early&&!early.consumed){
+    early.consumed=true;
+    if(early.tableCount!=null) tableCount=early.tableCount;
+    tableValidationPending=!early.settled;
+    early.promise.then(function(result){
+      if(result.tableCount!=null) tableCount=result.tableCount;
+      tableValidationPending=false;
+      if(mode==="tavolo"&&tableCount!=null&&lockedTable>tableCount){ redirectToTakeaway(); return; }
+      refreshQuantityButtons(); renderCart();
+    });
+    return;
+  }
+  fetch(SUPABASE_URL+"/rest/v1/business_settings?select=table_count&id=eq.1",{
+    headers:{"apikey":SUPABASE_KEY,"Authorization":"Bearer "+SUPABASE_KEY}
+  }).then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); })
+  .then(function(rows){
+    if(Array.isArray(rows)&&rows.length&&isFinite(+rows[0].table_count)) tableCount=Math.max(0,Math.floor(+rows[0].table_count));
+    tableValidationPending=false;
+    if(mode==="tavolo"&&tableCount!=null&&lockedTable>tableCount){ redirectToTakeaway(); return; }
+    refreshQuantityButtons(); renderCart();
+  }).catch(function(){
+    /* Database non ancora aggiornato o irraggiungibile: non bloccare
+       per sempre; all'invio decide comunque create_order nel DB. */
+    tableValidationPending=false;
+    refreshQuantityButtons(); renderCart();
+  });
+}
+function refreshQuantityButtons(){
+  var root=$("menuRoot"); if(!root) return;
+  var closed=orderingBlocked();
+  Array.prototype.forEach.call(root.querySelectorAll(".item"),function(card){
+    var item=ITEMS[card.dataset.item]; if(!item) return;
+    var soldOut=item.available===false;
+    var q=soldOut?0:(cart[item.id]||0);
+    var dec=card.querySelector('[data-act="dec"]');
+    var inc=card.querySelector('[data-act="inc"]');
+    if(dec) dec.disabled=closed||q===0||soldOut;
+    if(inc) inc.disabled=closed||soldOut;
+  });
+}
+function updateBusinessBanner(){
+  var pickupBtn=$("pickupTimeBtn");
+  if(pickupBtn){
+    var takeawayStatus=businessStatus("takeaway");
+    var takeawayClosed=!!(takeawayStatus&&!takeawayStatus.open);
+    pickupBtn.disabled=takeawayClosed || firstPickupAbs()==null;
+    if(pickupBtn.disabled){
+      var pickupMenu=$("pickupTimeMenu");
+      if(pickupMenu) pickupMenu.hidden=true;
+      pickupBtn.setAttribute("aria-expanded","false");
+    }
+  }
+  var note=$("businessNote"); if(!note) return;
+  var st=businessStatus();
+  if(!st){ note.hidden=true; refreshQuantityButtons(); return; }
+  note.hidden=false;
+  note.classList.toggle("warn",!st.open);
+  var selected=currentServiceType();
+  var other=selected==="table"?"takeaway":"table";
+  $("businessNoteTitle").textContent=businessLine(selected,true);
+  $("businessNoteSub").textContent=businessLine(other,false);
+  refreshQuantityButtons();
+}
+function loadBusinessHours(){
+  fetch(SUPABASE_URL+"/rest/v1/business_hours?select=weekday,service_type,is_open,opens_at,closes_at&order=weekday.asc",{
+    headers:{"apikey":SUPABASE_KEY,"Authorization":"Bearer "+SUPABASE_KEY}
+  }).then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); })
+  .then(function(rows){
+    if(Array.isArray(rows)&&rows.length){ businessHours={}; rows.forEach(function(r){ if((r.service_type==="table"||r.service_type==="takeaway")&&+r.weekday>=1&&+r.weekday<=7) businessHours[r.service_type+"_"+(+r.weekday)]=r; }); }
+    updateBusinessBanner(); refreshPickupOptions(true,!pickupTouched); renderCart();
+  }).catch(function(){});
+}
+
+function $(id){ return document.getElementById(id); }
+function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];}); }
+/* Prezzi sempre in formato 0,00 €, in entrambe le lingue: parte intera
+   senza zero iniziale, virgola e due decimali. */
+function euro(n){
+  var amount = Number(n || 0);
+  var parts = Math.abs(amount).toFixed(2).split(".");
+  return (amount < 0 ? "-" : "") + parts[0] + "," + parts[1] + " €";
+}
+function nowTime(){ return new Date().toLocaleTimeString(currentLang==="en" ? "en-GB" : "it-IT",{hour:"2-digit",minute:"2-digit",timeZone:"Europe/Rome"}); }
+var toastTimer = null;
+function toast(msg){
+  var t = $("toast"); t.textContent = msg; t.classList.add("show");
+  clearTimeout(toastTimer); toastTimer = setTimeout(function(){ t.classList.remove("show"); }, 3200);
+}
+
+/* Gli ordini viaggiano su Supabase, quindi cliente e banco possono stare
+   su telefoni diversi. Questo canale locale resta solo come avviso extra
+   per una pagina ordini aperta nello stesso browser. */
+var channel = null;
+try{ channel = new BroadcastChannel("ordini-pasticceria-prototipo"); }catch(e){ channel = null; }
+function broadcast(msg){ if(channel){ try{ channel.postMessage(msg); }catch(e){} } }
+if(channel){
+  channel.onmessage = function(ev){
+    var msg = ev.data || {};
+    if(msg.type === "sync-request" && orders.length){
+      broadcast({type:"sync-response", orders:orders});
+    }
+  };
+}
+$("heroOrder").addEventListener("click", function(){
+  document.querySelector(".menu-tools").scrollIntoView({behavior:"smooth"});
+  $("menuSearch").focus({preventScroll:true});
+});
+
+
+/* Tendina personalizzata con interfaccia simile a una select: conserva
+   value/options/change usati dal resto della pagina, ma il menu aperto
+   è tondo come quello della lingua invece che nativo del browser. */
+function makeDropdown(id, ariaLabel){
+  var wrap=$(id), btn=document.createElement("button"), label=document.createElement("span"),
+      chev=document.createElement("span"), menu=document.createElement("div"), listeners=[];
+  btn.type="button"; btn.className="ddbtn"; btn.setAttribute("aria-haspopup","listbox");
+  btn.setAttribute("aria-expanded","false"); btn.setAttribute("aria-label",ariaLabel);
+  label.className="ddlabel"; chev.className="chev"; chev.setAttribute("aria-hidden","true"); chev.textContent="▾";
+  btn.appendChild(label); btn.appendChild(chev);
+  menu.className="ddmenu"; menu.setAttribute("role","listbox"); menu.setAttribute("aria-label",ariaLabel); menu.hidden=true;
+  wrap.appendChild(btn); wrap.appendChild(menu);
+  var api={options:[],disabled:false,hidden:false,_value:"",_aria:ariaLabel};
+  function render(){
+    var selected=null;
+    menu.innerHTML="";
+    api.options.forEach(function(o){
+      if(String(o.value)===String(api._value)) selected=o;
+      var b=document.createElement("button"); b.type="button"; b.setAttribute("role","option");
+      b.setAttribute("aria-selected",String(o.value)===String(api._value)?"true":"false");
+      b.disabled=!!o.disabled;
+      var txt=document.createElement("span"); txt.textContent=o.textContent; b.appendChild(txt);
+      if(String(o.value)===String(api._value)){var c=document.createElement("span");c.className="check";c.textContent="✓";b.appendChild(c);}
+      b.addEventListener("click",function(){
+        if(b.disabled) return;
+        api._value=String(o.value); close(false); render();
+        listeners.forEach(function(fn){fn({target:api});});
+      });
+      menu.appendChild(b);
+    });
+    label.textContent=selected?selected.textContent:"";
+    btn.disabled=!!api.disabled; wrap.hidden=!!api.hidden;
+    btn.setAttribute("aria-label",api._aria); menu.setAttribute("aria-label",api._aria);
+  }
+  function close(refocus){menu.hidden=true;btn.setAttribute("aria-expanded","false");if(refocus)btn.focus();}
+  api.render=render;
+  api.appendChild=function(o){api.options.push(o);if(api.options.length===1)api._value=String(o.value);render();};
+  api.addEventListener=function(type,fn){if(type==="change")listeners.push(fn);};
+  api.setAttribute=function(name,value){if(name==="aria-label"){api._aria=value;render();}};
+  api.focus=function(){btn.focus();};
+  Object.defineProperty(api,"value",{get:function(){return api._value;},set:function(v){api._value=String(v);render();}});
+  btn.addEventListener("click",function(){
+    if(api.disabled)return;
+    var opening=menu.hidden;
+    Array.prototype.forEach.call(document.querySelectorAll(".ddmenu:not([hidden]),.pickup-time-menu:not([hidden])"),function(m){m.hidden=true;});
+    Array.prototype.forEach.call(document.querySelectorAll(".ddbtn,.pickup-time-btn"),function(b){b.setAttribute("aria-expanded","false");});
+    menu.hidden=!opening; btn.setAttribute("aria-expanded",opening?"true":"false");
+    if(opening){var sel=menu.querySelector('[aria-selected="true"]:not(:disabled)')||menu.querySelector('button:not(:disabled)');if(sel)sel.focus();}
+  });
+  menu.addEventListener("keydown",function(e){
+    var opts=Array.prototype.slice.call(menu.querySelectorAll("button:not(:disabled)")),i=opts.indexOf(document.activeElement);
+    if(e.key==="Escape"){close(true);}
+    else if(e.key==="ArrowDown"){e.preventDefault();(opts[i+1]||opts[0]).focus();}
+    else if(e.key==="ArrowUp"){e.preventDefault();(opts[i-1]||opts[opts.length-1]).focus();}
+  });
+  document.addEventListener("click",function(e){if(!wrap.contains(e.target))close(false);});
+  render(); return api;
+}
+
+/* ---------- Modalità tavolo / asporto ---------- */
+var tableSelect = makeDropdown("tableSelect", t("tableNumber"));
+for(var i=1;i<=12;i++){ tableSelect.appendChild({value:i,textContent:t("table")+" "+i,disabled:false}); }
+
+/* Selettore orario di ritiro: solo formato 24 ore, minuti 00-59.
+   Il primo ritiro possibile è almeno 30 minuti da ora (Europe/Rome),
+   arrotondato al minuto successivo; gli orari prima sono
+   disabilitati. Il database ricontrolla la stessa regola. */
+function pad2(n){ return (n<10?"0":"")+n; }
+/* Un solo controllo tondo HH:MM: il pannello mostra ore e minuti
+   00-59 in due colonne. hourSelect/minuteSelect restano come
+   interfaccia interna (value/options/change) per il resto della pagina. */
+function makePickupTimeControl(){
+  var wrap=$("pickupTimeWrap"), btn=$("pickupTimeBtn"), menu=$("pickupTimeMenu"),
+      hourBox=$("pickupHourOptions"), minuteBox=$("pickupMinuteOptions"),
+      listeners={hour:[],minute:[]};
+  function partApi(part,values){
+    var api={options:values.map(function(v){return {value:pad2(v),textContent:pad2(v),disabled:false};}),_value:pad2(values[0])};
+    api.addEventListener=function(type,fn){ if(type==="change") listeners[part].push(fn); };
+    api.setAttribute=function(){ render(); };
+    api.focus=function(){ btn.focus(); };
+    api.render=render;
+    Object.defineProperty(api,"value",{get:function(){return api._value;},set:function(v){api._value=String(v);render();}});
+    return api;
+  }
+  var hour=partApi("hour",Array.apply(null,{length:24}).map(function(_,i){return i;}));
+  var minute=partApi("minute",Array.apply(null,{length:60}).map(function(_,i){return i;}));
+  function build(box,api,part){
+    api.options.forEach(function(o){
+      var b=document.createElement("button"); b.type="button"; b.setAttribute("role","option");
+      b.dataset.part=part; b.dataset.value=o.value;
+      var txt=document.createElement("span"); b.appendChild(txt);
+      var check=document.createElement("span"); check.className="check"; check.setAttribute("aria-hidden","true"); b.appendChild(check);
+      b.addEventListener("click",function(){
+        if(b.disabled) return;
+        if(part==="hour"){
+          hour._value=o.value;
+          var sel=(+o.value)*60+(+minute._value);
+          if(!(pickupCandidateValid(sel)||pickupCandidateValid(sel+1440))){
+            var first=Array.apply(null,{length:60}).map(function(_,i){return i;}).filter(function(m){
+              var c=(+o.value)*60+m; return pickupCandidateValid(c)||pickupCandidateValid(c+1440);
+            })[0];
+            if(first!=null) minute._value=pad2(first);
+          }
+          render();
+          listeners.hour.forEach(function(fn){fn({target:hour});});
+          b.focus();
+        }else{
+          minute._value=o.value;
+          render(); close(true);
+          listeners.minute.forEach(function(fn){fn({target:minute});});
+        }
+      });
+      box.appendChild(b); o._btn=b;
+    });
+  }
+  function renderPart(api){
+    api.options.forEach(function(o){
+      if(!o._btn) return;
+      var selected=String(o.value)===String(api._value);
+      o._btn.disabled=!!o.disabled;
+      o._btn.setAttribute("aria-selected",selected?"true":"false");
+      o._btn.children[0].textContent=o.textContent;
+      o._btn.children[1].textContent=selected?"✓":"";
+    });
+  }
+  function render(){
+    renderPart(hour); renderPart(minute);
+    var label=hour._value+":"+minute._value;
+    /* Non usare selectedPickupAbs() qui: durante la creazione del controllo
+       hourSelect/minuteSelect non sono ancora assegnati e bloccherebbe
+       l'intero script (menu compreso). Calcola dai valori locali. */
+    var sel=(+hour._value)*60+(+minute._value);
+    var abs=pickupCandidateValid(sel)?sel:(pickupCandidateValid(sel+1440)?sel+1440:sel);
+    if(abs>=1440) label+=" ("+t("nextDay")+")";
+    $("pickupTimeValue").textContent=label;
+    btn.setAttribute("aria-label",t("pickupTime")+" "+label);
+    menu.setAttribute("aria-label",t("pickupTime"));
+    $("pickupHourTitle").textContent=t("hourLabel");
+    $("pickupMinuteTitle").textContent=t("minuteLabel");
+    hourBox.setAttribute("aria-label",t("hourAria"));
+    minuteBox.setAttribute("aria-label",t("minuteAria"));
+  }
+  function close(refocus){ menu.hidden=true; btn.setAttribute("aria-expanded","false"); if(refocus) btn.focus(); }
+  build(hourBox,hour,"hour"); build(minuteBox,minute,"minute");
+  btn.addEventListener("click",function(){
+    var opening=menu.hidden;
+    Array.prototype.forEach.call(document.querySelectorAll(".ddmenu:not([hidden])"),function(m){m.hidden=true;});
+    Array.prototype.forEach.call(document.querySelectorAll(".ddbtn"),function(b){b.setAttribute("aria-expanded","false");});
+    menu.hidden=!opening; btn.setAttribute("aria-expanded",opening?"true":"false");
+    if(opening){
+      [hourBox,minuteBox].forEach(function(box){
+        var selected=box.querySelector('[aria-selected="true"]');
+        if(selected) box.scrollTop=Math.max(0,selected.offsetTop-(box.clientHeight-selected.offsetHeight)/2);
+      });
+      var sel=hourBox.querySelector('[aria-selected="true"]:not(:disabled)')||hourBox.querySelector("button:not(:disabled)");
+      if(sel) sel.focus({preventScroll:true});
+    }
+  });
+  menu.addEventListener("keydown",function(e){
+    var active=document.activeElement;
+    if(!active||!active.dataset||!active.dataset.part) return;
+    var box=active.dataset.part==="hour"?hourBox:minuteBox;
+    var opts=Array.prototype.slice.call(box.querySelectorAll("button:not(:disabled)"));
+    var i=opts.indexOf(active);
+    if(e.key==="Escape"){ close(true); }
+    else if(e.key==="ArrowDown"){ e.preventDefault(); (opts[i+1]||opts[0]).focus(); }
+    else if(e.key==="ArrowUp"){ e.preventDefault(); (opts[i-1]||opts[opts.length-1]).focus(); }
+    else if(e.key==="Home"){ e.preventDefault(); if(opts[0]) opts[0].focus(); }
+    else if(e.key==="End"){ e.preventDefault(); if(opts.length) opts[opts.length-1].focus(); }
+    else if(e.key==="ArrowRight"||e.key==="ArrowLeft"){
+      e.preventDefault();
+      var other=active.dataset.part==="hour"?minuteBox:hourBox;
+      var target=other.querySelector('[aria-selected="true"]:not(:disabled)')||other.querySelector("button:not(:disabled)");
+      if(target) target.focus();
+    }
+  });
+  document.addEventListener("click",function(e){ if(!wrap.contains(e.target)) close(false); });
+  render();
+  return {hour:hour,minute:minute};
+}
+var pickupTimeControl = makePickupTimeControl();
+var hourSelect = pickupTimeControl.hour, minuteSelect = pickupTimeControl.minute;
+function romeNowSeconds(){
+  var parts = {};
+  new Intl.DateTimeFormat("en-GB",{timeZone:"Europe/Rome",hour12:false,
+    hour:"2-digit",minute:"2-digit",second:"2-digit"})
+    .formatToParts(new Date()).forEach(function(p){ parts[p.type]=p.value; });
+  return ((parseInt(parts.hour,10)%24)*3600) +
+    parseInt(parts.minute,10)*60 + parseInt(parts.second,10);
+}
+function earliestPickupMinutes(){
+  return Math.ceil((romeNowSeconds()+30*60)/60);
+}
+function formatPickupMinutes(mins){ return pad2(Math.floor(mins/60)%24)+":"+pad2(mins%60); }
+function selectedPickupMinutes(){
+  return parseInt(hourSelect.value,10)*60 + parseInt(minuteSelect.value,10);
+}
+function pickupTimeText(){ return hourSelect.value + ":" + minuteSelect.value; }
+function pickupCandidateValid(abs){
+  var st=businessStatus("takeaway");
+  var close=st&&st.open?st.closes:1440;
+  return abs>=earliestPickupMinutes() && abs<=close;
+}
+function selectedPickupAbs(){
+  var sel=selectedPickupMinutes();
+  if(pickupCandidateValid(sel)) return sel;
+  if(pickupCandidateValid(sel+1440)) return sel+1440;
+  return sel;
+}
+function selectedPickupValid(){
+  var sel=selectedPickupMinutes();
+  return pickupCandidateValid(sel)||pickupCandidateValid(sel+1440);
+}
+function pickupDisplayText(){ return formatPickupAbs(selectedPickupAbs()); }
+function pickupTimeTooSoon(){ return !selectedPickupValid(); }
+function firstPickupAbs(){
+  var earliest=earliestPickupMinutes(), st=businessStatus("takeaway"), close=st&&st.open?st.closes:1440;
+  return earliest<=close?earliest:null;
+}
+var pickupTouched=false;
+function refreshPickupOptions(adjust,forceFirst){
+  var first=firstPickupAbs(), changed=false;
+  if(first!=null && (forceFirst || (adjust && !selectedPickupValid()))){
+    hourSelect.value=pad2(Math.floor(first/60)%24); minuteSelect.value=pad2(first%60); changed=true;
+  }
+  Array.prototype.forEach.call(hourSelect.options,function(o){
+    var today=false, tomorrow=false;
+    Array.apply(null,{length:60}).map(function(_,i){return i;}).forEach(function(m){
+      var sel=(+o.value)*60+m;
+      if(pickupCandidateValid(sel)) today=true;
+      if(pickupCandidateValid(sel+1440)) tomorrow=true;
+    });
+    o.disabled=!(today||tomorrow);
+    o.textContent=pad2(+o.value)+(tomorrow&&!today?" ("+t("nextDay")+")":"");
+  });
+  var sh=+hourSelect.value;
+  Array.prototype.forEach.call(minuteSelect.options,function(o){
+    var sel=sh*60+(+o.value); o.disabled=!(pickupCandidateValid(sel)||pickupCandidateValid(sel+1440));
+  });
+  hourSelect.render(); minuteSelect.render();
+  var help=$("pickupTimeHelp");
+  if(help) help.textContent=first==null?t("pickupTimeHelpNone"):t("pickupTimeHelp",{time:formatPickupAbs(first)});
+  updateBusinessBanner();
+  return changed;
+}
+refreshPickupOptions(true,true);
+hourSelect.addEventListener("change", function(){ pickupTouched=true; refreshPickupOptions(true); });
+minuteSelect.addEventListener("change", function(){ pickupTouched=true; refreshPickupOptions(true); });
+setInterval(function(){
+  refreshPickupOptions(true);
+  updateBusinessBanner();
+  if(typeof renderCart === "function") renderCart();
+}, 30000);
+
+function setMode(m){
+  if(!lockedMode || m!==lockedMode) return; // senza QR non si sceglie; con QR la modalità non si cambia
+  mode = m;
+  $("modeTavolo").setAttribute("aria-pressed", m==="tavolo" ? "true":"false");
+  $("modeAsporto").setAttribute("aria-pressed", m==="asporto" ? "true":"false");
+  $("fieldsTavolo").hidden = m!=="tavolo";
+  $("fieldsAsporto").hidden = m!=="asporto";
+  updateModeTexts();
+  updateBusinessBanner();
+  renderCart();
+}
+$("modeTavolo").addEventListener("click", function(){ setMode("tavolo"); });
+$("modeAsporto").addEventListener("click", function(){ setMode("asporto"); });
+function userChangedCart(){ cartPersistenceCleared = false; cartPersistenceReady = true; renderCart(); }
+tableSelect.addEventListener("change", userChangedCart);
+$("tableName").addEventListener("input", userChangedCart);
+$("pickupName").addEventListener("input", userChangedCart);
+$("pickupPhone").addEventListener("input", userChangedCart);
+$("orderNote").addEventListener("input", userChangedCart);
+hourSelect.addEventListener("change", userChangedCart);
+minuteSelect.addEventListener("change", userChangedCart);
+
+/* Come il QR code passa l'informazione a questa pagina:
+   ogni cartellino contiene un indirizzo diverso, per esempio
+     index.html?tavolo=5    -> ordine al Tavolo 5
+     index.html             -> ordine da asporto (indirizzo base)
+     index.html?asporto=1   -> vecchio link asporto, ancora accettato
+   Qui leggiamo quel dato dall'indirizzo (window.location.search) e lo
+   blocchiamo: il cliente non può cambiare né tavolo né modalità.
+   Senza un parametro valido (link generico, senza QR) la pagina si apre
+   in modalità asporto ordinabile, con l'avviso che se si è al tavolo va
+   inquadrato il QR code sul tavolo. */
+var params = new URLSearchParams(window.location.search);
+var tableParam = params.get("tavolo");
+var qrTable = tableParam && /^\d+$/.test(tableParam) ? parseInt(tableParam,10) : NaN;
+if(params.get("asporto")==="1"){ lockedMode = "asporto"; }
+else if(qrTable>=1){ lockedMode = "tavolo"; lockedTable = qrTable; var earlyCheck = window.__earlyTableCheck; tableValidationPending = !(earlyCheck && earlyCheck.settled); if(earlyCheck && earlyCheck.tableCount!=null) tableCount = earlyCheck.tableCount; }
+else { lockedMode = "asporto"; defaultTakeaway = true; }
+canOrder = true;
+
+{
+  $("modeToggle").hidden = true;
+  $("lockNote").hidden = defaultTakeaway;
+  $("menuOnlyNote").hidden = !defaultTakeaway;
+  if(lockedMode==="tavolo"){
+    /* Il limite è il numero tavoli salvato nel database: se questo
+       tavolo non esiste, loadBusinessSettings rimanda all'asporto.
+       Intanto il selettore nascosto conserva il numero dal QR. */
+    if(lockedTable>12){ tableSelect.appendChild({value:lockedTable,textContent:t("table")+" "+lockedTable,disabled:false}); }
+    tableSelect.value = String(lockedTable);
+    tableSelect.disabled = true;
+    tableSelect.hidden = true;
+    tableSelect.render();
+    $("lockedTable").hidden = false;
+  }
+  setMode(lockedMode);
+}
+
+
+/* ---------- Carrello persistente (localStorage, niente cookie) ----------
+   Salviamo quantità (per nome voce + prezzo visto), contesto
+   tavolo/asporto, nome/telefono/orario ritiro e note, separatamente
+   per percorso pagina e tavolo: così un refresh non perde nulla e il
+   carrello di un tavolo non finisce su un altro. Scadenza 6 ore.
+   Al ripristino le voci sono rivalidate contro il menu corrente:
+   quelle assenti o non disponibili escono, i prezzi diventano quelli
+   correnti (con avviso se qualcosa è cambiato). Dopo un ordine
+   riuscito il salvataggio viene cancellato. */
+var CART_STORAGE_TTL = 6 * 60 * 60 * 1000;
+function cartStorageKey(){
+  var context = lockedMode === "tavolo" ? "tavolo-" + lockedTable : "asporto";
+  return "qr-order-cart-v1:" + window.location.pathname + ":" + context;
+}
+function clearSavedCart(){
+  try{ window.localStorage.removeItem(cartStorageKey()); }catch(e){}
+}
+function saveCart(){
+  if(!cartPersistenceReady || cartPersistenceCleared || orderLocked) return;
+  var entries = cartEntries();
+  var data = {
+    version: 1,
+    savedAt: Date.now(),
+    expiresAt: Date.now() + CART_STORAGE_TTL,
+    context: {mode: lockedMode, table: lockedMode === "tavolo" ? lockedTable : null},
+    items: entries.map(function(e){ return {name:e.item.name, qty:e.qty, price:e.item.price}; }),
+    tableName: $("tableName").value,
+    pickupName: $("pickupName").value,
+    pickupPhone: $("pickupPhone").value,
+    pickupTime: pickupTimeText(),
+    pickupDayOffset: Math.floor(selectedPickupAbs()/1440),
+    pickupDate: pickupDateStrForAbs(selectedPickupAbs()),
+    note: $("orderNote").value
+  };
+  var hasFields = [data.tableName, data.pickupName, data.pickupPhone, data.note]
+    .some(function(v){ return String(v || "").trim() !== ""; });
+  try{
+    if(!entries.length && !hasFields) window.localStorage.removeItem(cartStorageKey());
+    else window.localStorage.setItem(cartStorageKey(), JSON.stringify(data));
+  }catch(e){}
+}
+function restoreSavedCart(){
+  var raw = null;
+  try{ raw = window.localStorage.getItem(cartStorageKey()); }catch(e){}
+  if(!raw) return;
+  var data = null;
+  try{ data = JSON.parse(raw); }catch(e){}
+  var now = Date.now();
+  if(!data || data.version !== 1 || !isFinite(data.expiresAt) || data.expiresAt <= now ||
+     !data.context || data.context.mode !== lockedMode ||
+     (lockedMode === "tavolo" && Number(data.context.table) !== lockedTable) ||
+     !Array.isArray(data.items)){
+    clearSavedCart();
+    return;
+  }
+  function cleanText(v, max){ return typeof v === "string" ? v.slice(0, max) : ""; }
+  $("tableName").value = cleanText(data.tableName, 120);
+  $("pickupName").value = cleanText(data.pickupName, 120);
+  $("pickupPhone").value = cleanText(data.pickupPhone, 40);
+  $("orderNote").value = cleanText(data.note, 1000);
+  if(lockedMode === "asporto" && /^\d{2}:\d{2}$/.test(data.pickupTime || "")){
+    var parts = data.pickupTime.split(":");
+    var hh = parseInt(parts[0],10), mm = parseInt(parts[1],10);
+    if(hh >= 0 && hh <= 23 && mm >= 0 && mm <= 59){
+      var defaultHour = hourSelect.value, defaultMinute = minuteSelect.value;
+      hourSelect.value = pad2(hh); minuteSelect.value = pad2(mm);
+      var savedOffset = Number(data.pickupDayOffset);
+      var savedAbs = hh*60+mm+(savedOffset===1?1440:0);
+      var dateMatches = !data.pickupDate || data.pickupDate===pickupDateStrForAbs(savedAbs);
+      if(!dateMatches || !pickupCandidateValid(savedAbs)){
+        hourSelect.value = defaultHour; minuteSelect.value = defaultMinute;
+      }
+      refreshPickupOptions(true);
+    }
+  }
+  var byName = {};
+  MENU.forEach(function(c){ c.items.forEach(function(i){
+    var key = normalizeMenuName(i.name);
+    if(key && !byName[key]) byName[key] = i;
+  }); });
+  var adjusted = false, restored = false;
+  data.items.forEach(function(saved){
+    if(!saved || typeof saved.name !== "string") { adjusted = true; return; }
+    var qty = Math.floor(Number(saved.qty));
+    if(!isFinite(qty) || qty < 1) { adjusted = true; return; }
+    qty = Math.min(qty, 99);
+    pendingSavedCartItems.push({name:saved.name, qty:qty, price:Number(saved.price)});
+    var item = byName[normalizeMenuName(saved.name)];
+    if(!item || item.available === false){ adjusted = true; return; }
+    if(!isFinite(Number(saved.price)) || Math.abs(Number(saved.price) - item.price) > 0.004) adjusted = true;
+    cart[item.id] = Math.min(99, (cart[item.id] || 0) + qty);
+    restored = true;
+  });
+  if(restored || $("tableName").value || $("pickupName").value || $("pickupPhone").value || $("orderNote").value)
+    cartRestoreNotice = adjusted ? "adjusted" : "restored";
+  else if(adjusted) clearSavedCart();
+}
+restoreSavedCart();
+
+/* Testi che dipendono da modalità/QR: ricalcolati a ogni cambio lingua. */
+function updateModeTexts(){
+  if(lockedMode==="tavolo"){
+    $("lockedTableNum").textContent = t("table") + " " + lockedTable;
+    $("tableHelp").textContent = t("tableHelpLocked");
+    $("lockNoteTitle").textContent = t("lockTableTitle",{n:lockedTable});
+    $("lockNoteSub").textContent = t("lockTableSub");
+    $("orderTitle").textContent = t("order");
+    $("orderSub").textContent = t("orderSubTable",{n:lockedTable});
+    $("view-ordina").setAttribute("aria-label", t("order"));
+  }else if(lockedMode==="asporto"){
+    $("lockNoteTitle").textContent = t("lockTakeawayTitle");
+    $("lockNoteSub").textContent = t("lockTakeawaySub");
+    $("orderTitle").textContent = t("order");
+    $("orderSub").textContent = t("orderSubTakeaway");
+    $("view-ordina").setAttribute("aria-label", t("order"));
+  }
+  $("menuOnlyTitle").textContent = t("menuOnlyTitle");
+  $("menuOnlySub").textContent = t("menuOnlySub");
+  if(mode){
+    $("modeHint").textContent = mode==="tavolo" ? t("modeHintTable") : t("modeHintTakeaway");
+    $("payHint").textContent = mode==="tavolo" ? t("payTable") : t("payTakeaway");
+  }
+}
+
+/* Applica la lingua a tutta l'interfaccia. Con updateUrl aggiorna anche
+   ?lang= nell'indirizzo senza ricaricare, preservando gli altri parametri. */
+function applyLang(lang, updateUrl){
+  currentLang = (lang==="en") ? "en" : "it";
+  document.documentElement.lang = currentLang;
+  document.title = t("title");
+  $("langName").textContent = currentLang==="en" ? "English" : "Italiano";
+  $("langBtn").setAttribute("aria-label", t("language"));
+  $("langMenu").setAttribute("aria-label", t("language"));
+  Array.prototype.forEach.call($("langMenu").querySelectorAll("[data-lang]"), function(btn){
+    var on = btn.getAttribute("data-lang") === currentLang;
+    btn.setAttribute("aria-selected", on ? "true" : "false");
+    btn.querySelector(".check").textContent = on ? "✓" : "";
+  });
+  $("manageLinkText").textContent = t("manage");
+  $("manageLink").href = "admin.html?lang=" + currentLang;
+  $("heroKicker").textContent = t("heroKicker");
+  $("heroTitle").textContent = t("heroTitle");
+  $("heroText").innerHTML = t("heroText");
+  $("heroOrder").textContent = t("heroBtn");
+  $("modeToggle").setAttribute("aria-label", t("modeGroup"));
+  $("modeTavoloLabel").textContent = t("atTable");
+  $("modeTavoloSub").textContent = t("atTableSub");
+  $("modeAsportoLabel").textContent = t("takeaway");
+  $("modeAsportoSub").textContent = t("takeawaySub");
+  $("tableLabel").textContent = t("tableNumber");
+  tableSelect.setAttribute("aria-label", t("tableNumber"));
+  Array.prototype.forEach.call(tableSelect.options, function(o){ o.textContent = t("table") + " " + o.value; });
+  tableSelect.render();
+  $("lockedTableLock").textContent = t("fromQr");
+  if(!lockedMode) $("tableHelp").textContent = t("tableHelpDefault");
+  $("tableNameLabel").textContent = t("nameOptional");
+  $("tableName").placeholder = t("yourName");
+  $("tableNameHelp").textContent = t("nameHelp");
+  $("pickupNameLabel").textContent = t("pickupName");
+  $("pickupName").placeholder = t("yourName");
+  $("pickupPhoneLabel").textContent = t("pickupPhone");
+  $("pickupPhone").placeholder = t("phonePlaceholder");
+  $("pickupTimeLabel").textContent = t("pickupTime");
+  refreshPickupOptions(false);
+  hourSelect.setAttribute("aria-label", t("hourAria"));
+  minuteSelect.setAttribute("aria-label", t("minuteAria"));
+  $("menuSearch").placeholder = t("searchPlaceholder");
+  $("menuSearch").setAttribute("aria-label", t("searchAria"));
+  $("catChips").setAttribute("aria-label", t("catsAria"));
+  $("cartTitle").textContent = t("cartTitle");
+  $("cartPanel").setAttribute("aria-label", t("cartAria"));
+  $("noteLabel").textContent = t("noteLabel");
+  $("orderNote").placeholder = t("notePlaceholder");
+  $("totalLabel").textContent = t("total");
+  $("cartBarBtn").textContent = t("viewSummary");
+  $("photoDialogClose").setAttribute("aria-label", t("closePhoto"));
+  $("simNote").textContent = t("simDbOff");
+  $("simNote").hidden = !simulateDbOff;
+  $("formErr").classList.remove("show");
+  updateModeTexts();
+  renderChips();
+  renderMenu();
+  renderCart();
+  if(lastSuccess) renderSuccess();
+  if(dialogItem && photoDialog.open) fillPhotoDialog(dialogItem);
+  if(updateUrl){
+    var p = new URLSearchParams(window.location.search);
+    p.set("lang", currentLang);
+    try{ window.history.replaceState(null, "", window.location.pathname + "?" + p.toString() + window.location.hash); }catch(e){}
+  }
+}
+/* Tendina lingua personalizzata (come nei Savegame Tools): si apre col
+   pulsante a pillola, si chiude scegliendo, con Esc o cliccando fuori. */
+function closeLangMenu(refocus){
+  var menu = $("langMenu");
+  if(menu.hidden) return;
+  menu.hidden = true;
+  $("langBtn").setAttribute("aria-expanded", "false");
+  if(refocus) $("langBtn").focus();
+}
+$("langBtn").addEventListener("click", function(){
+  var menu = $("langMenu");
+  if(menu.hidden){
+    menu.hidden = false;
+    this.setAttribute("aria-expanded", "true");
+    var sel = menu.querySelector('[aria-selected="true"]') || menu.querySelector("[data-lang]");
+    if(sel) sel.focus();
+  }else closeLangMenu(false);
+});
+Array.prototype.forEach.call($("langMenu").querySelectorAll("[data-lang]"), function(btn){
+  btn.addEventListener("click", function(){
+    var lang = btn.getAttribute("data-lang") === "en" ? "en" : "it";
+    closeLangMenu(true);
+    try{ window.localStorage.setItem("pasticceria-lang", lang); }catch(e){}
+    applyLang(lang, true);
+  });
+});
+$("langMenu").addEventListener("keydown", function(e){
+  var opts = Array.prototype.slice.call(this.querySelectorAll("[data-lang]"));
+  var i = opts.indexOf(document.activeElement);
+  if(e.key === "Escape"){ e.preventDefault(); closeLangMenu(true); }
+  else if(e.key === "ArrowDown"){ e.preventDefault(); opts[(i + 1) % opts.length].focus(); }
+  else if(e.key === "ArrowUp"){ e.preventDefault(); opts[(i - 1 + opts.length) % opts.length].focus(); }
+  else if(e.key === "Tab") closeLangMenu(false);
+});
+document.addEventListener("click", function(e){
+  if(!$("langMenu").hidden && !e.target.closest(".langwrap")) closeLangMenu(false);
+});
+
+/* ---------- Menu ---------- */
+function renderChips(){
+  $("catChips").innerHTML = cats.map(function(c){
+    return '<button class="chip" data-cat="'+esc(c)+'" aria-pressed="'+(c===activeCat)+'">'+esc(catText(c))+'</button>';
+  }).join("");
+}
+$("catChips").addEventListener("click", function(e){
+  var b = e.target.closest(".chip"); if(!b) return;
+  activeCat = b.dataset.cat;
+  Array.prototype.forEach.call($("catChips").children, function(ch){ ch.setAttribute("aria-pressed", ch.dataset.cat===activeCat ? "true":"false"); });
+  renderMenu();
+});
+$("menuSearch").addEventListener("input", renderMenu);
+
+function itemCard(item){
+  var soldOut = item.available === false;
+  var closed = orderingBlocked();
+  var q = soldOut ? 0 : (cart[item.id]||0);
+  var tags = (soldOut ? '<span class="tag soldout">'+esc(t("soldOut"))+'</span>' : '')
+    + item.tags.map(function(tag){
+    return '<span class="tag'+(tag==="Piccante"?" hot":"")+'">'+esc(tagText(tag))+'</span>';
+  }).join("");
+  var photoAlt = "" + itemName(item);
+  return '<article class="item'+(q>0?" in-cart":"")+(soldOut?" sold-out":"")+'" data-item="'+item.id+'">'
+    + (item.img
+      ? '<button class="item-photo-btn" data-photo="'+item.id+'" aria-label="'+esc(t("enlarge",{name:photoAlt}))+'">'
+        +   '<img class="item-photo" src="'+esc(item.img)+'" alt="'+esc(photoAlt)+'" width="900" height="563" loading="lazy" decoding="async">'
+        + '</button>'
+      : '<div class="item-photo-placeholder" aria-hidden="true"><span>🍕</span></div>')
+    + '<div class="item-body">'
+    +   '<div class="item-top"><h3>'+esc(itemName(item))+'</h3><span class="price">'+euro(item.price)+'</span></div>'
+    +   '<p class="ing">'+esc(itemIng(item))+'</p>'
+    +   (tags ? '<div class="tags">'+tags+'</div>' : '')
+    +   (canOrder
+        ? '<div class="stepper">'
+          +   '<button class="step-btn" data-act="dec" data-id="'+item.id+'" aria-label="'+esc(t("removeOne",{name:itemName(item)}))+'"'+((closed||q===0||soldOut)?" disabled":"")+'>−</button>'
+          +   '<span class="qty" aria-label="'+esc(t("qty"))+'">'+q+'</span>'
+          +   '<button class="step-btn plus" data-act="inc" data-id="'+item.id+'" aria-label="'+esc(t("addOne",{name:itemName(item)}))+'"'+((closed||soldOut)?" disabled":"")+'>+</button>'
+          +   (soldOut ? '' : '<span class="add-label">'+(q>0 ? t("inOrder") : t("add"))+'</span>')
+          + '</div>'
+        : '')
+    + '</div>'
+    + '</article>';
+}
+function renderMenu(){
+  var q = $("menuSearch").value.trim().toLowerCase();
+  var html = "", shown = 0;
+  MENU.forEach(function(c){
+    if(activeCat!=="Tutte" && c.cat!==activeCat) return;
+    var items = c.items.filter(function(i){
+      return !q || (i.name+" "+(i.nameEn||"")+" "+i.ing+" "+(i.ingEn||"")).toLowerCase().indexOf(q) !== -1;
+    });
+    if(!items.length) return;
+    shown += items.length;
+    html += '<h3 class="cat-title">'+esc(catText(c.cat))+' <span>'+esc(t("itemsCount",{n:items.length}))+'</span></h3>'
+          + '<div class="menu-grid">' + items.map(itemCard).join("") + '</div>';
+  });
+  $("menuRoot").innerHTML = shown ? html : '<div class="empty-note">'+esc(t("emptySearch",{q:q}))+'</div>';
+}
+/* Aggiornamento mirato dopo + / −: non ricreare il menu con innerHTML,
+   altrimenti anche le <img> vengono sostituite e su mobile possono
+   lampeggiare mentre il browser le decodifica di nuovo. */
+function updateItemQuantity(id){
+  var item = ITEMS[id];
+  if(!item) return;
+  var soldOut = item.available === false;
+  var closed = orderingBlocked();
+  var q = soldOut ? 0 : (cart[id] || 0);
+  Array.prototype.forEach.call($("menuRoot").querySelectorAll(".item"), function(card){
+    if(card.dataset.item !== String(id)) return;
+    card.classList.toggle("in-cart", q > 0);
+    var qty = card.querySelector(".qty");
+    if(qty) qty.textContent = q;
+    var dec = card.querySelector('[data-act="dec"]');
+    if(dec) dec.disabled = closed || q === 0 || soldOut;
+    var inc = card.querySelector('[data-act="inc"]');
+    if(inc) inc.disabled = closed || soldOut;
+    var label = card.querySelector(".add-label");
+    if(label) label.textContent = q > 0 ? t("inOrder") : t("add");
+  });
+}
+/* Anteprima ingrandita: toccando la foto di una voce del menu si apre in
+   grande, con nome, ingredienti e prezzo. Funziona anche in sola consultazione. */
+var photoDialog = $("photoDialog");
+function fillPhotoDialog(item){
+  $("photoDialogImg").alt = "" + itemName(item);
+  $("photoDialogName").textContent = itemName(item);
+  $("photoDialogIng").textContent = itemIng(item);
+  $("photoDialogPrice").textContent = euro(item.price) + (item.available === false ? " · " + t("soldOut") : "");
+}
+function openPhoto(item){
+  dialogItem = item;
+  $("photoDialogImg").src = item.img;
+  fillPhotoDialog(item);
+  if(typeof photoDialog.showModal === "function"){ photoDialog.showModal(); }
+}
+$("photoDialogClose").addEventListener("click", function(){ photoDialog.close(); });
+photoDialog.addEventListener("click", function(e){
+  if(e.target === photoDialog){ photoDialog.close(); } // tocco sullo sfondo
+});
+
+/* Foto che non carica (file assente su Supabase Storage): niente
+   immagine rotta, resta un placeholder pulito e la voce non è più
+   ingrandibile. */
+$("menuRoot").addEventListener("error", function(e){
+  var img = e.target;
+  if(!img || img.tagName !== "IMG") return;
+  var btn = img.closest(".item-photo-btn");
+  var item = btn ? ITEMS[btn.dataset.photo] : null;
+  if(item) item.img = "";
+  if(btn){ btn.disabled = true; btn.classList.add("photo-missing"); btn.removeAttribute("aria-label"); }
+  img.remove();
+}, true);
+$("menuRoot").addEventListener("click", function(e){
+  var pb = e.target.closest(".item-photo-btn");
+  if(pb){ var pit = ITEMS[pb.dataset.photo]; if(pit && pit.img) openPhoto(pit); return; }
+  if(!canOrder || orderingBlocked()) return;
+  var b = e.target.closest(".step-btn"); if(!b || b.disabled) return;
+  var id = b.dataset.id;
+  if(!ITEMS[id] || ITEMS[id].available === false) return; // esaurito: non ordinabile
+  cartPersistenceCleared = false; cartPersistenceReady = true;
+  cartUserModifiedNames[normalizeMenuName(ITEMS[id].name)] = true;
+  cart[id] = (cart[id]||0) + (b.dataset.act==="inc" ? 1 : -1);
+  if(cart[id]<=0) delete cart[id];
+  updateItemQuantity(id); renderCart();
+});
+
+/* ---------- Carrello ---------- */
+function cartEntries(){
+  return Object.keys(cart).map(function(id){ return {item:ITEMS[id], qty:cart[id]}; })
+    .filter(function(e){ return e.item && e.item.available !== false; })
+    .sort(function(a,b){ return a.item.cat.localeCompare(b.item.cat) || a.item.name.localeCompare(b.item.name); });
+}
+function cartTotal(){ return cartEntries().reduce(function(s,e){ return s + e.item.price*e.qty; },0); }
+function cartCount(){ return cartEntries().reduce(function(s,e){ return s+e.qty; },0); }
+function whoText(){
+  if(!canOrder) return t("whoMenuOnly");
+  if(mode==="tavolo"){
+    var n = $("tableName").value.trim();
+    return t("whoTable",{n:tableSelect.value}) + (n ? " · " + n : "");
+  }
+  var pn = $("pickupName").value.trim();
+  return t("whoTakeaway") + (pn ? " · " + pn : "") + " · " + t("pickupAt",{time:pickupDisplayText()});
+}
+function renderCart(){
+  var entries = cartEntries();
+  $("cartWho").textContent = whoText();
+  $("cartLines").innerHTML = entries.length
+    ? entries.map(function(e){
+        return '<div class="cart-line"><span class="q">'+e.qty+'×</span><span class="n">'+esc(itemName(e.item))+'</span><span class="p">'+euro(e.item.price*e.qty)+'</span></div>';
+      }).join("")
+    : '<div class="cart-empty">'+esc(canOrder ? t("cartEmpty") : t("cartEmptyMenuOnly"))+'</div>';
+  $("cartTotal").textContent = euro(cartTotal());
+  var n = cartCount();
+  $("cartBarCount").textContent = !canOrder ? t("menuOnlyTitle") : (n===0 ? t("noItems") : (n===1 ? t("oneItem") : t("manyItems",{n:n})) + " · " + (mode==="tavolo" ? t("table")+" "+tableSelect.value : t("takeawayShort")));
+  $("cartBarTotal").textContent = euro(cartTotal());
+  $("cartBarBtn").disabled = !canOrder || n===0;
+  var closed=orderingBlocked();
+  $("sendOrder").disabled = !canOrder || closed || noPickupTimes() || n===0 || sending || orderLocked;
+  $("sendOrder").textContent = tableOrderBlocked() ? t("tableChecking")
+    : closed ? t("sendClosed")
+    : !canOrder ? t("sendQrOnly")
+    : sending ? t("sending")
+    : orderLocked ? t("sendLocked")
+    : t("sendOrder");
+  saveCart();
+}
+$("cartBarBtn").addEventListener("click", function(){ $("cartPanel").scrollIntoView({behavior:"smooth", block:"start"}); });
+
+/* ---------- Invio ordine su Supabase ---------- */
+function showFormError(msg){
+  var err = $("formErr");
+  err.textContent = msg;
+  err.classList.add("show");
+  err.scrollIntoView({behavior:"smooth", block:"center"});
+}
+
+$("sendOrder").addEventListener("click", function(){
+  var err = $("formErr"); err.classList.remove("show");
+  if(tableOrderBlocked()){ if(tableCount!=null&&lockedTable>tableCount) redirectToTakeaway(); return; }
+  if(selectedServiceClosed()){ showFormError(t("errBusinessClosed")); return; }
+  if(!canOrder){ toast(t("toastQrOnly")); return; }
+  if(orderLocked){ toast(t("toastLocked")); return; }
+  if(sending) return;
+  if(cartCount()===0){ showFormError(t("errAddItem")); return; }
+  if(mode==="asporto" && !$("pickupName").value.trim()){
+    showFormError(t("errPickupName"));
+    $("pickupName").focus(); return;
+  }
+  if(mode==="asporto" && !$("pickupPhone").value.trim()){
+    showFormError(t("errPickupPhone"));
+    $("pickupPhone").focus(); return;
+  }
+  refreshPickupOptions(false);
+  if(mode==="asporto" && pickupTimeTooSoon()){
+    var earliest = firstPickupAbs();
+    showFormError(earliest == null ? t("errPickupNone")
+      : t("errPickupTooSoon",{time:formatPickupAbs(earliest)}));
+    hourSelect.focus(); return;
+  }
+
+  /* Fotografia dell'ordine prima dell'invio: serve per la conferma
+     anche dopo aver svuotato il carrello. */
+  var entries = cartEntries();
+  var total = Number(cartTotal().toFixed(2));
+  var dest = mode==="tavolo" ? "Tavolo "+tableSelect.value : "Asporto — "+$("pickupName").value.trim();
+  var pickupAt = pickupTimeText();
+  var pickupAbs = selectedPickupAbs();
+  var pickupDayOffset = Math.floor(pickupAbs/1440);
+  var pickupDate = pickupDateStrForAbs(pickupAbs);
+  var pickupDisplay = formatStoredPickup(pickupAt,pickupDate,pickupDayOffset);
+
+  /* Parametri per la funzione create_order nel database. I clienti non
+     toccano più direttamente la tabella orders (niente inserimento né
+     lettura pubblici): possono solo chiamare questa funzione, che
+     inserisce l'ordine e restituisce l'id generato dal database. */
+  var nome = (mode==="tavolo" ? $("tableName").value.trim() : $("pickupName").value.trim()) || null;
+  var telefono = mode==="asporto" ? $("pickupPhone").value.trim() : null;
+  var note = $("orderNote").value.trim() || null;
+  var params = {
+    p_type: mode==="tavolo" ? "table" : "takeaway",
+    p_table_number: mode==="tavolo" ? parseInt(tableSelect.value,10) : null,
+    p_name: nome,
+    p_phone: telefono,
+    p_pickup_time: mode==="asporto" ? pickupAt : null,
+    p_items: entries.map(function(e){
+      return {
+        id: e.item.id,
+        name: e.item.name,
+        quantity: e.qty,
+        unit_price: e.item.price,
+        subtotal: Number((e.item.price*e.qty).toFixed(2))
+      };
+    }),
+    p_total: total,
+    p_notes: note
+  };
+
+  sending = true;
+  renderCart();
+
+  /* POST sulla funzione RPC create_order di Supabase: restituisce l'id
+     dell'ordine appena creato come numero JSON, e lo mostriamo come
+     numero d'ordine. */
+  fetch(SUPABASE_URL + "/rest/v1/rpc/create_order", {
+    method: "POST",
+    headers: {
+      "apikey": SUPABASE_KEY,
+      "Authorization": "Bearer " + SUPABASE_KEY,
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify(params)
+  }).catch(function(){
+    /* Solo il rifiuto della fetch è un errore di rete vero: gli
+       errori restituiti dal database (chiusura, ritiro, telefono…)
+       arrivano invece come risposta HTTP e non devono parlare di
+       connessione. */
+    var networkError = new Error(t("connFailed"));
+    networkError.isNetworkError = true;
+    throw networkError;
+  }).then(function(res){
+    return res.text().then(function(text){
+      var data = null;
+      try{ data = text ? JSON.parse(text) : null; }catch(e){ data = null; }
+      if(!res.ok){
+        if(data && data.code === "42501"){
+          throw new Error(t("errDbPerms"));
+        }
+        var detail = (data && (data.message || data.details || data.hint)) || text || ("HTTP " + res.status);
+        if(String(detail).indexOf("ITEM_UNAVAILABLE:") === 0){
+          var unavailableName = String(detail).slice(17);
+          entries.forEach(function(e){ if(e.item.name === unavailableName) delete cart[e.item.id]; });
+          loadMenuFromDatabase();
+          var unavailableError = new Error(t("errUnavailable",{name:unavailableName}));
+          unavailableError.exactMessage = true;
+          throw unavailableError;
+        }
+        /* Il database ricalcola il totale dai prezzi veri del menù:
+           se differisce da quello visto dal cliente, rifiuta l'ordine
+           invece di registrare un totale diverso da quello mostrato. */
+        if(String(detail).indexOf("PHONE_REQUIRED") === 0){
+          $("pickupPhone").focus();
+          throw new Error(t("errPickupPhone"));
+        }
+        if(String(detail).indexOf("TABLE_OUT_OF_RANGE") === 0 || String(detail).indexOf("INVALID_TABLE_NUMBER") === 0){
+          redirectToTakeaway(); throw new Error(t("errInvalidTable"));
+        }
+        if(String(detail).indexOf("BUSINESS_CLOSED") === 0){
+          loadBusinessHours(); throw new Error(t("errBusinessClosed"));
+        }
+        if(String(detail).indexOf("PICKUP_OUTSIDE_HOURS") === 0){
+          refreshPickupOptions(true); throw new Error(t("errPickupOutside"));
+        }
+        if(String(detail).indexOf("PICKUP_TOO_SOON") === 0){
+          refreshPickupOptions(true);
+          var earliestDb = firstPickupAbs();
+          throw new Error(earliestDb == null ? t("errPickupNone")
+            : t("errPickupTooSoon",{time:formatAbsMinutes(earliestDb)}));
+        }
+        if(String(detail).indexOf("PRICE_CHANGED") === 0){
+          loadMenuFromDatabase();
+          throw new Error(t("errPriceChanged"));
+        }
+        throw new Error(t("errDbRefused",{detail:detail}));
+      }
+      return data;
+    });
+  }).then(function(data){
+    /* La funzione restituisce l'id come numero JSON. */
+    var orderId = (typeof data === "number") ? data : (data && data.id != null ? data.id : null);
+    if(orderId == null){
+      /* L'ordine potrebbe essere stato salvato senza restituire l'id:
+         non fingiamo un numero e avvisiamo di non reinviare alla cieca. */
+      showFormError(t("errNoId"));
+      return;
+    }
+    var code = "#" + orderId;
+    var order = {
+      uid: "ordine-" + orderId, code: code, kind: mode, when: nowTime(),
+      status: "nuovo", example: false, dest: dest,
+      detail: mode==="tavolo"
+        ? (nome ? "Nome: "+nome : "")
+        : "Ritiro alle "+pickupDisplay + " · Tel. "+telefono,
+      lines: entries.map(function(e){ return {id:e.item.id, qty:e.qty}; }),
+      note: note || "", total: total
+    };
+    orders.unshift(order);
+    broadcast({type:"new-order", order:order});
+    cart = {}; $("orderNote").value = "";
+    cartPersistenceCleared = true; pendingSavedCartItems = []; clearSavedCart();
+    orderLocked = true; // tasto ordine bloccato finché non si preme "Fai un altro ordine"
+    lastSuccess = {code:code, total:total, kind:mode, pickupAt:pickupAt, pickupDate:pickupDate, pickupDayOffset:pickupDayOffset,
+      table: mode==="tavolo" ? tableSelect.value : null,
+      name: mode==="asporto" ? $("pickupName").value.trim() : ""};
+    renderSuccess();
+    var s = $("orderSuccess");
+    toast(t("toastSent",{code:code}));
+    renderMenu();
+    s.scrollIntoView({behavior:"smooth", block:"center"});
+  }).catch(function(e){
+    /* Niente successo finto: il carrello resta com'è, così si può riprovare. */
+    var why = e && e.message ? e.message : t("connFailed");
+    if(e && e.exactMessage){
+      showFormError(why);
+    }else if(e && e.isNetworkError){
+      /* Connessione citata solo per gli errori di rete veri. */
+      showFormError(t("errNotSent",{why:why}));
+    }else{
+      /* Errori specifici (BUSINESS_CLOSED, PICKUP_*, PHONE_REQUIRED,
+         prezzi cambiati, rifiuto del database): messaggio dedicato,
+         senza riferimento alla connessione. */
+      var reason = String(why).trim();
+      if(reason && !/[.!?…]$/.test(reason)) reason += ".";
+      showFormError(t("errNotSentPlain",{why:reason}));
+    }
+  }).then(function(){
+    sending = false;
+    renderCart();
+  });
+});
+
+
+/* Conferma d'ordine: separata così si ritraduce anche cambiando lingua dopo l'invio. */
+function renderSuccess(){
+  if(!lastSuccess) return;
+  var destText = lastSuccess.kind==="tavolo"
+    ? t("table") + " " + lastSuccess.table
+    : t("takeawayShort") + (lastSuccess.name ? " — " + lastSuccess.name : "");
+  var eta = lastSuccess.kind==="tavolo" ? t("etaTable") : t("etaTakeaway",{time:formatStoredPickup(lastSuccess.pickupAt,lastSuccess.pickupDate,lastSuccess.pickupDayOffset)});
+  var s = $("orderSuccess");
+  s.innerHTML = "<h4>"+esc(t("successTitle"))+"</h4>"
+    + "<p>"+esc(t("successIntro"))+" <span class='code'>"+esc(lastSuccess.code)+"</span> · "+esc(destText)+" · "+euro(lastSuccess.total)+"<br>"+esc(eta)+"</p>"
+    + "<button class='btn small' id='newOrder'>"+esc(t("newOrder"))+"</button>";
+  s.classList.add("show");
+  $("newOrder").addEventListener("click", function(){
+    orderLocked = false; // unico modo per sbloccare il tasto ordine
+    lastSuccess = null;
+    s.classList.remove("show");
+    renderCart();
+    document.querySelector(".menu-tools").scrollIntoView({behavior:"smooth"});
+  });
+}
+
+/* ---------- Menu dal database ----------
+   All'avvio la pagina mostra già il menu incorporato; intanto chiede a
+   Supabase tutte le voci di menu_items, in ordine di sort_order: quelle
+   non disponibili (available=false) restano visibili con la voce "Non disponibile",
+   attenuate e non ordinabili, invece di sparire dal menu.
+   Se la risposta contiene voci valide, il menu viene sostituito: le
+   quantità già nel carrello si conservano abbinandole per nome, e le
+   voci non più presenti o non disponibili escono dal carrello. Se la
+   richiesta fallisce o la tabella è vuota, resta il menu di riserva e
+   la pagina continua a funzionare. Gli ordini non cambiano: al momento
+   dell'invio salvano comunque una copia di nome, quantità e prezzo. */
+function applyDatabaseMenu(nextMenu){
+  var previousCart = Object.keys(cart)
+    .map(function(id){ return {item:ITEMS[id], qty:cart[id]}; })
+    .filter(function(e){ return e.item && e.qty > 0; });
+  MENU = nextMenu;
+  rebuildMenuIndex();
+  if(activeCat !== "Tutte" && cats.indexOf(activeCat) === -1) activeCat = "Tutte";
+  var byName = {};
+  MENU.forEach(function(c){
+    c.items.forEach(function(i){
+      var key = normalizeMenuName(i.name);
+      if(key && !byName[key]) byName[key] = i;
+    });
+  });
+  cart = {};
+  var cartAdjustedByMenu = false;
+  previousCart.forEach(function(e){
+    var replacement = byName[normalizeMenuName(e.item.name)];
+    if(replacement && replacement.available !== false){
+      if(Math.abs(Number(e.item.price) - replacement.price) > 0.004) cartAdjustedByMenu = true;
+      cart[replacement.id] = (cart[replacement.id] || 0) + e.qty;
+    }else cartAdjustedByMenu = true;
+  });
+  if(pendingSavedCartItems.length){
+    var presentNames = {};
+    Object.keys(cart).forEach(function(id){ if(ITEMS[id]) presentNames[normalizeMenuName(ITEMS[id].name)] = true; });
+    var pendingAdjusted = false;
+    pendingSavedCartItems.forEach(function(saved){
+      var key = normalizeMenuName(saved.name);
+      var replacement = byName[key];
+      if(!replacement || replacement.available === false){ pendingAdjusted = true; return; }
+      if(!isFinite(saved.price) || Math.abs(saved.price - replacement.price) > 0.004) pendingAdjusted = true;
+      if(!presentNames[key] && !cartUserModifiedNames[key]){
+        cart[replacement.id] = Math.min(99, (cart[replacement.id] || 0) + saved.qty);
+        presentNames[key] = true;
+      }
+    });
+    /* Se il menu DB conferma voci e prezzi salvati, l'avviso torna
+       "ripristinato" anche se il menu di riserva differiva. */
+    cartRestoreNotice = (pendingAdjusted || (cartAdjustedByMenu && Object.keys(cartUserModifiedNames).length)) ? "adjusted" : "restored";
+    pendingSavedCartItems = [];
+  }else if(cartAdjustedByMenu && previousCart.length) cartRestoreNotice = "adjusted";
+  if(dialogItem){
+    var dialogReplacement = byName[normalizeMenuName(dialogItem.name)] || null;
+    if(dialogReplacement && dialogReplacement.img){
+      dialogItem = dialogReplacement;
+      $("photoDialogImg").src = dialogItem.img;
+      fillPhotoDialog(dialogItem);
+    }else{
+      dialogItem = null;
+      if(photoDialog.open) photoDialog.close();
+    }
+  }
+  renderChips();
+  renderMenu();
+  cartPersistenceReady = true;
+  renderCart();
+  if(cartRestoreNotice){ toast(t(cartRestoreNotice === "adjusted" ? "cartAdjusted" : "cartRestored")); cartRestoreNotice = null; }
+}
+function loadMenuFromDatabase(){
+  fetch(SUPABASE_URL + "/rest/v1/menu_items?select=id,name,description_it,description_en,price,category,available,sort_order&order=sort_order.asc", {
+    headers: {
+      "apikey": SUPABASE_KEY,
+      "Authorization": "Bearer " + SUPABASE_KEY
+    }
+  }).then(function(res){
+    if(!res.ok) throw new Error("HTTP " + res.status);
+    return res.json();
+  }).then(function(rows){
+    var nextMenu = menuFromDatabaseRows(rows);
+    if(nextMenu) applyDatabaseMenu(nextMenu);
+  }).catch(function(){
+    /* Database irraggiungibile o tabella non ancora pronta:
+       il menu incorporato di riserva è già a schermo. */
+    cartPersistenceReady = true;
+    saveCart();
+    if(cartRestoreNotice){ toast(t(cartRestoreNotice === "adjusted" ? "cartAdjusted" : "cartRestored")); cartRestoreNotice = null; }
+  });
+}
+
+/* ---------- Avvio ---------- */
+applyLang(currentLang, false);
+/* Con ?db=off si simula il database irraggiungibile: nessuna chiamata a
+   menu_items, resta subito il menu incorporato di riserva (già a schermo)
+   e compare l'avviso di simulazione. Senza il parametro, comportamento
+   invariato. La simulazione riguarda solo il caricamento del menu:
+   l'invio degli ordini resta quello vero. */
+if(simulateDbOff){
+  cartPersistenceReady = true;
+  saveCart();
+  if(cartRestoreNotice){ toast(t(cartRestoreNotice === "adjusted" ? "cartAdjusted" : "cartRestored")); cartRestoreNotice = null; }
+}else loadMenuFromDatabase();
+loadBusinessHours();
+loadBusinessSettings();
+setInterval(loadBusinessHours,60000);
+setInterval(loadBusinessSettings,60000);
+})();
+</script>
+</body>
+</html>
