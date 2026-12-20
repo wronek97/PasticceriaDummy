@@ -4,27 +4,27 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M9 17 Q32 7 55 17 L32 59 Z' fill='%23f6c453'/%3E%3Cpath d='M7 18 Q32 4 57 18' fill='none' stroke='%23d98a3d' stroke-width='9' stroke-linecap='round'/%3E%3Ccircle cx='24' cy='24' r='5.5' fill='%23bf2418'/%3E%3Ccircle cx='41' cy='25' r='5.5' fill='%23bf2418'/%3E%3Ccircle cx='32' cy='38' r='5.5' fill='%23bf2418'/%3E%3C/svg%3E">
-<title>Pizzeria Dummy</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='11' r='6' fill='%23bd456d'/%3E%3Cpath d='M14 35 Q9 21 23 18 Q27 8 38 14 Q53 15 50 35 Z' fill='%23f6c3d2'/%3E%3Cpath d='M17 39 H47 L42 59 H22 Z' fill='%23d99a4e'/%3E%3Cpath d='M25 41 L27 57 M32 41 V57 M39 41 L37 57' stroke='%238a5638' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<title>Pasticceria Dummy</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Public+Sans:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#fdfcf9; --surface:#ffffff; --surface2:#faf3e7; --ink:#211712; --muted:#6f5d4f;
-  --line:#e9dcc9; --red:#bf2418; --red-dark:#9c1a10; --red-soft:#fbe3de;
-  --green:#2e6b3e; --green-soft:#e6f2e4; --gold:#b97a08; --gold-soft:#fdf0d3;
-  --header:#211712; --header-ink:#fdf3e3; --header-muted:#d8c3a5;
-  --shadow:0 10px 30px rgba(90,45,10,.10);
+  --bg:#fff8f1; --surface:#ffffff; --surface2:#fdeef2; --ink:#3b241c; --muted:#7a5a50;
+  --line:#efd3d7; --red:#bd456d; --red-dark:#a83a61; --red-soft:#fbe3ec;
+  --green:#4f7d58; --green-soft:#e7f0e3; --gold:#b96a86; --gold-soft:#fdeed3;
+  --header:#3b241c; --header-ink:#fff3e4; --header-muted:#e7c3cd;
+  --shadow:0 10px 30px rgba(122,55,75,.10);
   --display:"Bricolage Grotesque",system-ui,sans-serif;
   --body:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
   --mono:"IBM Plex Mono",ui-monospace,monospace;
 }
 @media (prefers-color-scheme:dark){
-  :root{ --bg:#171210; --surface:#231b16; --surface2:#2b211a; --ink:#f6ecdd; --muted:#c2ab93;
-    --line:#3d2f24; --red:#e04a33; --red-dark:#c93a26; --red-soft:#40201a;
-    --green:#7fc98f; --green-soft:#1e3322; --gold:#f0b64a; --gold-soft:#3a2c12;
-    --header:#100c0a; --shadow:0 10px 30px rgba(0,0,0,.35); }
+  :root{ --bg:#211419; --surface:#2d1b22; --surface2:#38232b; --ink:#fff1e8; --muted:#ddb8c2;
+    --line:#553641; --red:#cf5b84; --red-dark:#d95f88; --red-soft:#4a2634;
+    --green:#9ac7a4; --green-soft:#263d2c; --gold:#f0b27a; --gold-soft:#4a2c35;
+    --header:#190d13; --shadow:0 10px 30px rgba(0,0,0,.35); }
 }
 *{box-sizing:border-box}
 [hidden]{display:none!important}
@@ -42,9 +42,9 @@ button{cursor:pointer}
 .topbar{position:sticky;top:0;z-index:30;background:var(--header);color:var(--header-ink);border-bottom:1px solid var(--line)}
 .topbar .wrap{display:flex;align-items:center;gap:12px;padding-top:12px;padding-bottom:12px;flex-wrap:wrap}
 .brand{font-family:var(--display);font-weight:800;font-size:1.12rem;display:flex;align-items:center;gap:10px;margin-right:auto}
-.brand svg{width:26px;height:26px;flex:none;color:#f0b64a}
+.brand svg{width:26px;height:26px;flex:none;color:#f0b27a}
 .staff-badge{font-family:var(--mono);font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;
-  border:1px solid #f0b64a;color:#f0b64a;border-radius:999px;padding:4px 11px;white-space:nowrap}
+  border:1px solid #f0b27a;color:#f0b27a;border-radius:999px;padding:4px 11px;white-space:nowrap}
 /* Tendina lingua come nei Savegame Tools: pillola tondeggiante a larghezza
    fissa (quella di "Italiano"), pannello arrotondato con ombra, lingua
    selezionata in rosso tenue con ✓. La freccetta è rientrata dal lato
@@ -56,13 +56,13 @@ button{cursor:pointer}
   padding:9px 24px 9px 18px;background:transparent;color:var(--header-ink);
   border:1px solid var(--header-muted);border-radius:999px;cursor:pointer;
   font-size:15px;font-weight:700;line-height:1.2}
-.langbtn:hover{border-color:#f0b64a;color:#f0b64a}
+.langbtn:hover{border-color:#f0b27a;color:#f0b27a}
 .langlabel{display:grid}
 .langlabel>*{grid-area:1/1}
 .langsizer{visibility:hidden}
 .langbtn .chev{color:var(--header-muted);font-size:15px;width:15px;height:15px;
   line-height:15px;text-align:center;flex:none}
-.langbtn:hover .chev{color:#f0b64a}
+.langbtn:hover .chev{color:#f0b27a}
 .langmenu{position:absolute;right:0;top:calc(100% + 6px);z-index:40;min-width:196px;
   background:var(--surface);border:1px solid var(--line);border-radius:14px;
   box-shadow:0 10px 28px rgba(0,0,0,.20);padding:6px}
@@ -79,9 +79,9 @@ button{cursor:pointer}
 .account-email{color:var(--header-muted);font-size:.9rem;font-weight:600;max-width:24ch;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .logout-btn{min-height:42px;padding:8px 15px;border-radius:10px;border:1px solid var(--header-muted);
   background:transparent;color:var(--header-ink);font-weight:800}
-.logout-btn:hover{border-color:#f0b64a;color:#f0b64a}
+.logout-btn:hover{border-color:#f0b27a;color:#f0b27a}
 .admin-link{display:inline-flex;align-items:center;min-height:42px;padding:8px 15px;border-radius:10px;border:1px solid var(--header-muted);background:transparent;color:var(--header-ink);font-weight:800;text-decoration:none;white-space:nowrap}
-.admin-link:hover{border-color:#f0b64a;color:#f0b64a}
+.admin-link:hover{border-color:#f0b27a;color:#f0b27a}
 .logout-btn:disabled{opacity:.58;cursor:wait}
 @media(max-width:640px){.account{order:4;width:100%;justify-content:space-between}.account-email{max-width:none}}
 
@@ -147,7 +147,7 @@ h1{font-family:var(--display);font-weight:800;font-size:clamp(1.9rem,5vw,2.7rem)
   font-size:clamp(1.65rem,4.5vw,2.15rem);line-height:1.05;margin:0}
 .panel-sub{margin:3px 0 0;color:var(--header-muted);font-size:.94rem;font-weight:600}
 .panel-head .btn{background:transparent;border-color:var(--header-muted);color:var(--header-ink)}
-.panel-head .btn:hover{border-color:#f0b64a;color:#f0b64a}
+.panel-head .btn:hover{border-color:#f0b27a;color:#f0b27a}
 .panel-body{padding:18px 20px 20px;min-width:0}
 @media(max-width:640px){
   .panel-head{padding:16px}
@@ -536,8 +536,8 @@ a.btn{text-decoration:none}
 <header class="topbar">
   <div class="wrap">
     <div class="brand">
-      <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M9 17 Q32 7 55 17 L32 59 Z" fill="#f6c453"/><path d="M7 18 Q32 4 57 18" fill="none" stroke="#d98a3d" stroke-width="9" stroke-linecap="round"/><circle cx="24" cy="24" r="5.5" fill="#bf2418"/><circle cx="41" cy="25" r="5.5" fill="#bf2418"/><circle cx="32" cy="38" r="5.5" fill="#bf2418"/></svg>
-      Pizzeria Dummy
+      <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="11" r="6" fill="#bd456d"/><path d="M14 35 Q9 21 23 18 Q27 8 38 14 Q53 15 50 35 Z" fill="#f3b8c6"/><path d="M17 39 H47 L42 59 H22 Z" fill="#d98a3d"/><path d="M25 41 L27 57 M32 41 V57 M39 41 L37 57" stroke="#9c5a24" stroke-width="3" stroke-linecap="round"/></svg>
+      Pasticceria Dummy
     </div>
     <span class="staff-badge" id="staffBadge">Area manageriale</span>
     <a class="admin-link" id="adminLink" href="admin.html?lang=it">← Area Riservata</a>
@@ -602,15 +602,15 @@ a.btn{text-decoration:none}
   </div>
 
   <nav class="section-nav" id="sectionNav" aria-label="Sezioni area manageriale">
-    <a href="#sezione-vendite"><span class="panel-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="21.5" fill="#2e6b3e"/><circle cx="24" cy="24" r="21.5" fill="none" stroke="#1e4d2a" stroke-width="1.6"/><circle cx="24" cy="24" r="16.8" fill="none" stroke="#f0b64a" stroke-width="2.4" stroke-dasharray="3.1 3.5" stroke-linecap="round"/><text x="24" y="32" text-anchor="middle" font-family="'Bricolage Grotesque',sans-serif" font-size="22" font-weight="800" fill="#ffffff">€</text></svg></span><span id="navSales">Riepilogo vendite</span></a>
+    <a href="#sezione-vendite"><span class="panel-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="21.5" fill="#4f7d58"/><circle cx="24" cy="24" r="21.5" fill="none" stroke="#1e4d2a" stroke-width="1.6"/><circle cx="24" cy="24" r="16.8" fill="none" stroke="#f0b27a" stroke-width="2.4" stroke-dasharray="3.1 3.5" stroke-linecap="round"/><text x="24" y="32" text-anchor="middle" font-family="'Bricolage Grotesque',sans-serif" font-size="22" font-weight="800" fill="#ffffff">€</text></svg></span><span id="navSales">Riepilogo vendite</span></a>
     <a href="#hoursSection"><span class="panel-icon" aria-hidden="true">🕒</span><span id="navHours">Orari di apertura</span></a>
     <a href="#tablesSection"><span class="panel-icon" aria-hidden="true">🪑</span><span id="navTables">Tavoli a disposizione</span></a>
-    <a href="#menuSection"><span class="panel-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M12 4.5h20.5L42 14v27.5a2.5 2.5 0 0 1-2.5 2.5H12A2.5 2.5 0 0 1 9.5 41.5v-34A2.5 2.5 0 0 1 12 4.5Z" fill="#2563a8"/><path d="M12 4.5h20.5L42 14v27.5a2.5 2.5 0 0 1-2.5 2.5H12A2.5 2.5 0 0 1 9.5 41.5v-34A2.5 2.5 0 0 1 12 4.5Z" fill="none" stroke="#174a7d" stroke-width="1.6"/><rect x="17" y="4.5" width="17" height="13.5" fill="#d8dee6"/><rect x="27.5" y="7.5" width="4.6" height="10.5" rx="1" fill="#211712"/><rect x="15" y="23.5" width="21.5" height="16" rx="2" fill="#fdf3e3"/><path d="M18.5 28.5h9M18.5 32.5h9M18.5 36.5h6" stroke="#8fa9c4" stroke-width="2.2" stroke-linecap="round"/><g transform="rotate(38 35 34)"><rect x="32.4" y="21" width="5.2" height="13.5" rx="1" fill="#e04a33"/><rect x="32.4" y="21" width="5.2" height="3" fill="#f0b64a"/><path d="M32.4 34.5h5.2L35 40.5Z" fill="#f6c453"/><path d="M34 38.3h2L35 40.5Z" fill="#211712"/></g></svg></span><span id="navMenu">Aggiornamento menù</span></a>
+    <a href="#menuSection"><span class="panel-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M12 4.5h20.5L42 14v27.5a2.5 2.5 0 0 1-2.5 2.5H12A2.5 2.5 0 0 1 9.5 41.5v-34A2.5 2.5 0 0 1 12 4.5Z" fill="#2563a8"/><path d="M12 4.5h20.5L42 14v27.5a2.5 2.5 0 0 1-2.5 2.5H12A2.5 2.5 0 0 1 9.5 41.5v-34A2.5 2.5 0 0 1 12 4.5Z" fill="none" stroke="#174a7d" stroke-width="1.6"/><rect x="17" y="4.5" width="17" height="13.5" fill="#d8dee6"/><rect x="27.5" y="7.5" width="4.6" height="10.5" rx="1" fill="#3b241c"/><rect x="15" y="23.5" width="21.5" height="16" rx="2" fill="#fff3e4"/><path d="M18.5 28.5h9M18.5 32.5h9M18.5 36.5h6" stroke="#8fa9c4" stroke-width="2.2" stroke-linecap="round"/><g transform="rotate(38 35 34)"><rect x="32.4" y="21" width="5.2" height="13.5" rx="1" fill="#cf5b84"/><rect x="32.4" y="21" width="5.2" height="3" fill="#f0b27a"/><path d="M32.4 34.5h5.2L35 40.5Z" fill="#f6c453"/><path d="M34 38.3h2L35 40.5Z" fill="#3b241c"/></g></svg></span><span id="navMenu">Aggiornamento menù</span></a>
   </nav>
 
   <section class="panel" id="sezione-vendite" aria-labelledby="salesTitle">
     <div class="panel-head">
-      <span class="panel-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="21.5" fill="#2e6b3e"/><circle cx="24" cy="24" r="21.5" fill="none" stroke="#1e4d2a" stroke-width="1.6"/><circle cx="24" cy="24" r="16.8" fill="none" stroke="#f0b64a" stroke-width="2.4" stroke-dasharray="3.1 3.5" stroke-linecap="round"/><text x="24" y="32" text-anchor="middle" font-family="'Bricolage Grotesque',sans-serif" font-size="22" font-weight="800" fill="#ffffff">€</text></svg></span>
+      <span class="panel-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="21.5" fill="#4f7d58"/><circle cx="24" cy="24" r="21.5" fill="none" stroke="#1e4d2a" stroke-width="1.6"/><circle cx="24" cy="24" r="16.8" fill="none" stroke="#f0b27a" stroke-width="2.4" stroke-dasharray="3.1 3.5" stroke-linecap="round"/><text x="24" y="32" text-anchor="middle" font-family="'Bricolage Grotesque',sans-serif" font-size="22" font-weight="800" fill="#ffffff">€</text></svg></span>
       <div class="panel-head-text">
         <h2 id="salesTitle">Riepilogo vendite</h2>
         <p class="panel-sub" id="salesSub">Ordini creati nel periodo selezionato e completati, anche successivamente</p>
@@ -735,7 +735,7 @@ a.btn{text-decoration:none}
 
   <section class="panel panel-menu" id="menuSection" aria-labelledby="menuTitle">
     <div class="panel-head">
-      <span class="panel-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M12 4.5h20.5L42 14v27.5a2.5 2.5 0 0 1-2.5 2.5H12A2.5 2.5 0 0 1 9.5 41.5v-34A2.5 2.5 0 0 1 12 4.5Z" fill="#2563a8"/><path d="M12 4.5h20.5L42 14v27.5a2.5 2.5 0 0 1-2.5 2.5H12A2.5 2.5 0 0 1 9.5 41.5v-34A2.5 2.5 0 0 1 12 4.5Z" fill="none" stroke="#174a7d" stroke-width="1.6"/><rect x="17" y="4.5" width="17" height="13.5" fill="#d8dee6"/><rect x="27.5" y="7.5" width="4.6" height="10.5" rx="1" fill="#211712"/><rect x="15" y="23.5" width="21.5" height="16" rx="2" fill="#fdf3e3"/><path d="M18.5 28.5h9M18.5 32.5h9M18.5 36.5h6" stroke="#8fa9c4" stroke-width="2.2" stroke-linecap="round"/><g transform="rotate(38 35 34)"><rect x="32.4" y="21" width="5.2" height="13.5" rx="1" fill="#e04a33"/><rect x="32.4" y="21" width="5.2" height="3" fill="#f0b64a"/><path d="M32.4 34.5h5.2L35 40.5Z" fill="#f6c453"/><path d="M34 38.3h2L35 40.5Z" fill="#211712"/></g></svg></span>
+      <span class="panel-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M12 4.5h20.5L42 14v27.5a2.5 2.5 0 0 1-2.5 2.5H12A2.5 2.5 0 0 1 9.5 41.5v-34A2.5 2.5 0 0 1 12 4.5Z" fill="#2563a8"/><path d="M12 4.5h20.5L42 14v27.5a2.5 2.5 0 0 1-2.5 2.5H12A2.5 2.5 0 0 1 9.5 41.5v-34A2.5 2.5 0 0 1 12 4.5Z" fill="none" stroke="#174a7d" stroke-width="1.6"/><rect x="17" y="4.5" width="17" height="13.5" fill="#d8dee6"/><rect x="27.5" y="7.5" width="4.6" height="10.5" rx="1" fill="#3b241c"/><rect x="15" y="23.5" width="21.5" height="16" rx="2" fill="#fff3e4"/><path d="M18.5 28.5h9M18.5 32.5h9M18.5 36.5h6" stroke="#8fa9c4" stroke-width="2.2" stroke-linecap="round"/><g transform="rotate(38 35 34)"><rect x="32.4" y="21" width="5.2" height="13.5" rx="1" fill="#cf5b84"/><rect x="32.4" y="21" width="5.2" height="3" fill="#f0b27a"/><path d="M32.4 34.5h5.2L35 40.5Z" fill="#f6c453"/><path d="M34 38.3h2L35 40.5Z" fill="#3b241c"/></g></svg></span>
       <div class="panel-head-text">
         <h2 id="menuTitle">Aggiornamento menù</h2>
         <p class="panel-sub" id="menuSub">Voci, prezzi e disponibilità per i clienti</p>
@@ -769,12 +769,12 @@ a.btn{text-decoration:none}
 
 /* ---------- Lingua (italiano / inglese) ----------
    Meccanismo condiviso con le altre pagine: la lingua arriva da ?lang=en|it,
-   altrimenti da localStorage "pizzeria-lang", altrimenti italiano (default).
+   altrimenti da localStorage "pasticceria-lang", altrimenti italiano (default).
    Al cambio salviamo in localStorage e aggiorniamo ?lang= senza ricaricare;
    il link a qr.html porta sempre ?lang= corrente, così la pagina che si apre
    eredita la lingua di partenza. I dati degli ordini (nomi, note, articoli)
    restano come sono nel database: traduciamo solo l'interfaccia. */
-var LANG_STORAGE_KEY = "pizzeria-lang";
+var LANG_STORAGE_KEY = "pasticceria-lang";
 var lang = (function(){
   var param = null;
   try{ param = new URLSearchParams(window.location.search).get("lang"); }catch(e){}
@@ -873,7 +873,7 @@ var STR = {
     menuPhotoMovePolicy:"controlla le policy di Storage del bucket menu-images: per rinominare la foto servono SELECT e UPDATE per il ruolo authenticated",
     menuPhotoMoveExists:"esiste già una foto con il nuovo nome: scegli un nome diverso oppure carica una foto nuova",
     toastMenuPhotoRollbackFailed:function(file){ return "Attenzione: la foto è rimasta su Supabase Storage come " + file + "."; },
-    cat_classic:"Pizze classiche", cat_special:"Pizze speciali", cat_drinks:"Bevande", cat_desserts:"Dolci",
+    cat_classic:"Pasticceria classica", cat_special:"Torte e specialità", cat_drinks:"Caffetteria e bevande", cat_desserts:"Dolci al cucchiaio",
     menuAvailable:"Disponibile", menuUnavailable:"Non disponibile", menuSave:"Salva modifiche",
     menuCancelChanges:"Annulla modifiche",
     menuUnsaved:"Modifiche non salvate",
@@ -977,7 +977,7 @@ var STR = {
     menuPhotoMovePolicy:"check the Storage policies of the menu-images bucket: renaming the photo needs SELECT and UPDATE for the authenticated role",
     menuPhotoMoveExists:"a photo with the new name already exists: choose a different name or upload a new photo",
     toastMenuPhotoRollbackFailed:function(file){ return "Warning: the photo stayed on Supabase Storage as " + file + "."; },
-    cat_classic:"Classic pizzas", cat_special:"Special pizzas", cat_drinks:"Drinks", cat_desserts:"Desserts",
+    cat_classic:"Classic pastries", cat_special:"Cakes and specialties", cat_drinks:"Coffee and drinks", cat_desserts:"Spoon desserts",
     menuAvailable:"Available", menuUnavailable:"Not available", menuSave:"Save changes",
     menuCancelChanges:"Discard changes",
     menuUnsaved:"Unsaved changes",
@@ -1379,21 +1379,21 @@ function setLang(next){
 
 /* ---------- Menu di esempio (stesse voci della pagina clienti) ---------- */
 var ITEMS = {
-  "margherita":{name:"Margherita",cat:"Pizze classiche",price:6.50},
-  "marinara":{name:"Marinara",cat:"Pizze classiche",price:5.50},
-  "diavola":{name:"Diavola",cat:"Pizze classiche",price:9.00},
-  "capricciosa":{name:"Capricciosa",cat:"Pizze classiche",price:10.00},
-  "quattro-formaggi":{name:"Quattro Formaggi",cat:"Pizze classiche",price:10.50},
-  "napoletana":{name:"Napoletana",cat:"Pizze classiche",price:9.00},
-  "burrata":{name:"Burrata e Crudo",cat:"Pizze speciali",price:13.00},
-  "salsiccia-friarielli":{name:"Salsiccia e Friarielli",cat:"Pizze speciali",price:11.50},
-  "ortolana":{name:"Ortolana",cat:"Pizze speciali",price:9.50},
-  "tartufo":{name:"Tartufo Nero",cat:"Pizze speciali",price:14.00},
-  "acqua":{name:"Acqua minerale 75 cl",cat:"Bevande",price:2.00},
-  "bibita":{name:"Bibita in lattina 33 cl",cat:"Bevande",price:3.00},
-  "birra":{name:"Birra artigianale 33 cl",cat:"Bevande",price:5.50},
-  "tiramisu":{name:"Tiramisù classico",cat:"Dolci",price:5.00},
-  "panna-cotta":{name:"Panna cotta ai frutti di bosco",cat:"Dolci",price:5.00}
+  "cornetto-vuoto":{name:"Cornetto vuoto",cat:"Pasticceria classica",price:1.50},
+  "cornetto-crema":{name:"Cornetto alla crema",cat:"Pasticceria classica",price:1.80},
+  "croissant-cioccolato":{name:"Croissant al cioccolato",cat:"Pasticceria classica",price:1.90},
+  "brioche-marmellata":{name:"Brioche con marmellata",cat:"Pasticceria classica",price:1.80},
+  "cannolo":{name:"Cannolo siciliano",cat:"Pasticceria classica",price:3.50},
+  "sfogliatella":{name:"Sfogliatella napoletana",cat:"Pasticceria classica",price:2.80},
+  "torta-cioccolato":{name:"Torta al cioccolato",cat:"Torte e specialità",price:4.50},
+  "cheesecake":{name:"Cheesecake ai frutti di bosco",cat:"Torte e specialità",price:4.80},
+  "millefoglie":{name:"Millefoglie alla crema",cat:"Torte e specialità",price:4.50},
+  "torta-mandorle":{name:"Torta alle mandorle",cat:"Torte e specialità",price:4.20},
+  "caffe":{name:"Caffè espresso",cat:"Caffetteria e bevande",price:1.20},
+  "cappuccino":{name:"Cappuccino",cat:"Caffetteria e bevande",price:1.80},
+  "spremuta":{name:"Spremuta d’arancia",cat:"Caffetteria e bevande",price:3.50},
+  "tiramisu":{name:"Tiramisù classico",cat:"Dolci al cucchiaio",price:5.00},
+  "panna-cotta":{name:"Panna cotta ai frutti di bosco",cat:"Dolci al cucchiaio",price:5.00}
 };
 
 /* Le chiavi interne restano brevi; nel database (tabella orders, colonna
@@ -1503,8 +1503,8 @@ function toast(msg){
 /* ---------- Collegamento e accesso Supabase ----------
    La chiave publishable identifica il progetto. Per leggere e modificare
    gli ordini usiamo invece l'access token dell'account del personale autenticato. */
-var SUPABASE_URL = "https://efemlxggdaakkgqmajuf.supabase.co";
-var SUPABASE_KEY = "sb_publishable_WC4Sbeyy7NM_GvdkhQhubw_b1lV6kxH";
+var SUPABASE_URL = "https://twxwveqesbnxetzpnsbr.supabase.co";
+var SUPABASE_KEY = "sb_publishable_PLnjT7m7qXh6_jcxLDEz4A_9yACLFeO";
 /* Sicurezza nel database: niente accesso diretto alla tabella orders.
    Il report vendite arriva solo dalla funzione RPC get_orders_owner,
    che nel database verifica il ruolo owner e restituisce gli ordini
@@ -1518,7 +1518,7 @@ var PROFILES_ENDPOINT = SUPABASE_URL + "/rest/v1/profiles";
 var AUTH_TOKEN_ENDPOINT = SUPABASE_URL + "/auth/v1/token";
 var AUTH_LOGOUT_ENDPOINT = SUPABASE_URL + "/auth/v1/logout";
 /* Chiave condivisa con qr.html e queue.html: il login fatto qui vale anche lì (e viceversa). */
-var SESSION_STORAGE_KEY = "pizzeria-cucina-supabase-session-v1";
+var SESSION_STORAGE_KEY = "pasticceria-supabase-session-v1";
 
 function fetchWithTimeout(url, options, timeoutMs){
   if(typeof AbortController === "undefined") return fetch(url, options);
@@ -1927,7 +1927,7 @@ function resetConnectionStatus(){
    (id uuid = id dell'utente Auth, role text) e mostriamo vendite e menù
    solo se role = 'owner'. Chi non è proprietario (dipendente, nessuna
    riga in profiles, o verifica impossibile) viene disconnesso e vede il
-   messaggio di accesso riservato con il link alla coda cucina
+   messaggio di accesso riservato con il link alla coda ordini
    (queue.html), dove il personale lavora sugli ordini senza vedere i
    soldi. La vera protezione è nel database (funzione get_orders_owner
    riservata all'owner e policy RLS sul menù): questo controllo decide
@@ -2493,7 +2493,7 @@ function resetMenuItemCard(item, card){
 }
 /* Prossimo numero d'ordine libero in una categoria: il più alto già usato
    in quella categoria più uno, ripartendo da 1 se la categoria è vuota.
-   Così le bevande si numerano 1, 2, 3… come le pizze, senza proseguire la
+   Così le bevande si numerano 1, 2, 3… come le altre categorie, senza proseguire la
    numerazione delle categorie precedenti. */
 function nextMenuSortOrder(category){
   var next = 1;
@@ -3748,7 +3748,7 @@ function buildOrdersXlsx(orders,from,to){
     [0,0,"left",1],[0,3,"left",0],[20,0,"center",0]
   ];
   function xlsxBorderEdge(name,thick){
-    return '<'+name+' style="'+(thick?"thick":"thin")+'"><color rgb="'+(thick?"FF5C3421":"FFA47148")+'"/></'+name+'>';
+    return '<'+name+' style="'+(thick?"thick":"thin")+'"><color rgb="'+(thick?"FF9C3F5F":"FFD59AAC")+'"/></'+name+'>';
   }
   var xlsxBorders='<borders count="17"><border/>';
   for(var borderMask=0;borderMask<16;borderMask++){
@@ -3785,7 +3785,7 @@ function buildOrdersXlsx(orders,from,to){
     +'<font><b/><sz val="11"/><name val="Calibri"/></font></fonts>'
     +'<fills count="3"><fill><patternFill patternType="none"/></fill>'
     +'<fill><patternFill patternType="gray125"/></fill>'
-    +'<fill><patternFill patternType="solid"><fgColor rgb="FF6F3B27"/><bgColor rgb="FF6F3B27"/></patternFill></fill></fills>'
+    +'<fill><patternFill patternType="solid"><fgColor rgb="FFC45277"/><bgColor rgb="FFC45277"/></patternFill></fill></fills>'
     +xlsxBorders
     +'<cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>'
     +xlsxCellXfs

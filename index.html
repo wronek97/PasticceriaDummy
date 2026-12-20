@@ -39,8 +39,8 @@
     return check;
   }
   try{
-    check.promise=fetch("https://efemlxggdaakkgqmajuf.supabase.co/rest/v1/business_settings?select=table_count&id=eq.1",{
-      headers:{"apikey":"sb_publishable_WC4Sbeyy7NM_GvdkhQhubw_b1lV6kxH","Authorization":"Bearer sb_publishable_WC4Sbeyy7NM_GvdkhQhubw_b1lV6kxH"},
+    check.promise=fetch("https://twxwveqesbnxetzpnsbr.supabase.co/rest/v1/business_settings?select=table_count&id=eq.1",{
+      headers:{"apikey":"sb_publishable_PLnjT7m7qXh6_jcxLDEz4A_9yACLFeO","Authorization":"Bearer sb_publishable_PLnjT7m7qXh6_jcxLDEz4A_9yACLFeO"},
       cache:"no-store",
       priority:"high",
       signal:controller?controller.signal:undefined
@@ -61,26 +61,26 @@
   }
 })();
 </script>
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M9 17 Q32 7 55 17 L32 59 Z' fill='%23f6c453'/%3E%3Cpath d='M7 18 Q32 4 57 18' fill='none' stroke='%23d98a3d' stroke-width='9' stroke-linecap='round'/%3E%3Ccircle cx='24' cy='24' r='5.5' fill='%23bf2418'/%3E%3Ccircle cx='41' cy='25' r='5.5' fill='%23bf2418'/%3E%3Ccircle cx='32' cy='38' r='5.5' fill='%23bf2418'/%3E%3C/svg%3E">
-<title>Pizzeria Dummy</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='11' r='6' fill='%23bd456d'/%3E%3Cpath d='M14 35 Q9 21 23 18 Q27 8 38 14 Q53 15 50 35 Z' fill='%23f6c3d2'/%3E%3Cpath d='M17 39 H47 L42 59 H22 Z' fill='%23d99a4e'/%3E%3Cpath d='M25 41 L27 57 M32 41 V57 M39 41 L37 57' stroke='%238a5638' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<title>Pasticceria Dummy</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#fdfcf9; --surface:#ffffff; --surface2:#faf3e7; --ink:#211712; --muted:#6f5d4f;
-  --line:#e9dcc9; --red:#bf2418; --red-dark:#9c1a10; --red-soft:#fbe3de; --red-ink:#ffffff;
-  --green:#2e6b3e; --green-soft:#e6f2e4; --gold:#e9a426; --gold-soft:#fdf0d3;
-  --ok:#2e6b3e; --warn:#9a6200; --shadow:0 10px 30px rgba(90,45,10,.10);
+  --bg:#fff8f1; --surface:#ffffff; --surface2:#fdeef2; --ink:#3b241c; --muted:#7a5a50;
+  --line:#efd3d7; --red:#bd456d; --red-dark:#a83a61; --red-soft:#fbe3ec; --red-ink:#ffffff;
+  --green:#4f7d58; --green-soft:#e7f0e3; --gold:#d99a4e; --gold-soft:#fdeed3;
+  --ok:#4f7d58; --warn:#96600f; --shadow:0 10px 30px rgba(122,55,75,.10);
   --display:"Bricolage Grotesque",system-ui,sans-serif;
   --body:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
   --mono:"IBM Plex Mono",ui-monospace,monospace;
 }
 @media (prefers-color-scheme:dark){
-  :root{ --bg:#171210; --surface:#231b16; --surface2:#2b211a; --ink:#f6ecdd; --muted:#c2ab93;
-    --line:#3d2f24; --red:#e04a33; --red-dark:#c93a26; --red-soft:#40201a; --red-ink:#ffffff;
-    --green:#7fc98f; --green-soft:#1e3322; --gold:#f0b64a; --gold-soft:#3a2c12;
-    --ok:#7fc98f; --warn:#f0b64a; --shadow:0 10px 30px rgba(0,0,0,.35); }
+  :root{ --bg:#211419; --surface:#2d1b22; --surface2:#38232b; --ink:#fff1e8; --muted:#ddb8c2;
+    --line:#553641; --red:#cf5b84; --red-dark:#d95f88; --red-soft:#4a2634; --red-ink:#ffffff;
+    --green:#9ac7a4; --green-soft:#263d2c; --gold:#f0b27a; --gold-soft:#4a2c35;
+    --ok:#9ac7a4; --warn:#f0b27a; --shadow:0 10px 30px rgba(0,0,0,.35); }
 }
 *{box-sizing:border-box}
 [hidden]{display:none!important}
@@ -117,7 +117,7 @@ button{cursor:pointer}
 .langbtn .chev{color:var(--muted);font-size:16px;width:16px;height:16px;line-height:16px;text-align:center;flex:none}
 .langmenu{position:absolute;right:0;top:calc(100% + 6px);z-index:40;min-width:196px;
   background:var(--surface);border:1px solid var(--line);border-radius:14px;
-  box-shadow:0 10px 28px rgba(90,45,10,.20);padding:6px}
+  box-shadow:0 10px 28px rgba(122,55,75,.20);padding:6px}
 .langmenu button{display:flex;align-items:center;gap:10px;width:100%;background:transparent;
   border:0;border-radius:9px;padding:10px 12px;cursor:pointer;color:var(--ink);
   font-weight:600;text-align:left;font-size:.92rem;line-height:1.2}
@@ -131,7 +131,7 @@ button{cursor:pointer}
 .ddbtn:disabled{opacity:.5;cursor:default}
 .ddbtn .ddlabel{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .ddbtn .chev{color:var(--muted);font-size:15px;width:15px;height:15px;line-height:15px;text-align:center;flex:none}
-.ddmenu{position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:60;max-height:280px;overflow:auto;background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:0 10px 28px rgba(90,45,10,.20);padding:6px}
+.ddmenu{position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:60;max-height:280px;overflow:auto;background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:0 10px 28px rgba(122,55,75,.20);padding:6px}
 .ddmenu button{display:flex;align-items:center;gap:10px;width:100%;min-height:44px;background:transparent;border:0;border-radius:9px;padding:10px 12px;cursor:pointer;color:var(--ink);font:inherit;font-weight:600;text-align:left}
 .ddmenu button:hover:not(:disabled),.ddmenu button:focus-visible{background:var(--surface2);outline:none}
 .ddmenu button[aria-selected="true"]{background:var(--gold-soft)}
@@ -145,35 +145,35 @@ button{cursor:pointer}
   .langbtn{padding:6px 18px 6px 12px;font-size:.8rem}
 }
 /* Hero: l'illustrazione panoramica originale fa da sfondo all'intero
-   banner (forno e pizza a destra, area crema vuota a sinistra) e il
+   banner (vetrina dolci a destra, area crema vuota a sinistra) e il
    testo sta sopra, nell'area crema. La foto è hero.jpg nel contenitore
    pubblico menu-images di Supabase Storage, senza copie incorporate
    e senza file nella repo GitHub. */
 .hero{margin-top:18px;border-radius:20px;overflow:hidden;position:relative;
   border:1px solid var(--line);box-shadow:var(--shadow);
   display:flex;align-items:center;min-height:360px;
-  background-color:#f8ecd4;
-  background-image:url("https://efemlxggdaakkgqmajuf.supabase.co/storage/v1/object/public/menu-images/hero.jpg");
+  background-color:#fdeedd;
+  background-image:url("https://twxwveqesbnxetzpnsbr.supabase.co/storage/v1/object/public/menu-images/hero.jpg");
   background-size:cover;background-position:right center;
   background-repeat:no-repeat}
 .hero::before{content:"";position:absolute;inset:0;pointer-events:none;
-  background:linear-gradient(to right,rgba(248,236,212,.55) 0,rgba(248,236,212,0) 52%)}
-.hero-text{position:relative;z-index:1;padding:38px 24px 38px 40px;max-width:600px;color:#211712}
-.hero-text .kicker{font-family:var(--mono);font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:#9c1a10;font-weight:600;margin:0 0 8px}
+  background:linear-gradient(to right,rgba(253,238,221,.55) 0,rgba(253,238,221,0) 52%)}
+.hero-text{position:relative;z-index:1;padding:38px 24px 38px 40px;max-width:600px;color:#3b241c}
+.hero-text .kicker{font-family:var(--mono);font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:#a83a61;font-weight:600;margin:0 0 8px}
 .hero-text h1{font-family:var(--display);font-weight:800;font-size:clamp(2rem,6vw,3.4rem);line-height:1.02;margin:0 0 12px;letter-spacing:-.01em}
-.hero-text p{margin:0 0 18px;font-size:1.02rem;color:#5f4a3a;max-width:52ch}
+.hero-text p{margin:0 0 18px;font-size:1.02rem;color:#6f4a3d;max-width:52ch}
 .hero-actions{display:flex;gap:10px;flex-wrap:wrap}
 @media(max-width:640px){
   /* Su telefono lo sfondo resta intero: testo in alto su velo crema,
-     forno e pizza visibili sotto. */
+     dolci visibili sotto. */
   .hero{align-items:flex-start;min-height:540px;background-position:78% center}
-  .hero::before{background:linear-gradient(to bottom,rgba(248,236,212,.96) 0,rgba(248,236,212,.92) 46%,rgba(248,236,212,.25) 68%,rgba(248,236,212,0) 84%)}
+  .hero::before{background:linear-gradient(to bottom,rgba(253,238,221,.96) 0,rgba(253,238,221,.92) 46%,rgba(253,238,221,.25) 68%,rgba(253,238,221,0) 84%)}
   .hero-text{padding:26px 22px;max-width:none}
 }
 .btn{min-height:46px;padding:10px 20px;border-radius:12px;border:1px solid var(--line);background:var(--surface);font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}
 .btn.primary{background:var(--red);border-color:var(--red);color:var(--red-ink)}
 .btn.primary:hover{background:var(--red-dark)}
-.btn.dark{background:#211712;border-color:#211712;color:#fdf3e3}
+.btn.dark{background:#3b241c;border-color:#3b241c;color:#fff3e4}
 .btn.small{min-height:40px;padding:7px 14px;font-size:.92rem;border-radius:10px}
 .btn[disabled]{opacity:.45;cursor:not-allowed}
 .btn.ghost-danger{color:var(--red);border-color:transparent;background:transparent;min-height:40px}
@@ -192,8 +192,8 @@ h2{font-family:var(--display);font-weight:800;font-size:clamp(1.5rem,4vw,2rem);m
 .mode-toggle{display:grid;grid-template-columns:1fr 1fr;gap:8px;background:var(--surface2);border:1px solid var(--line);border-radius:14px;padding:6px;margin-bottom:16px}
 .mode-btn{min-height:52px;border:0;border-radius:10px;background:transparent;font-weight:700;font-size:1rem;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:6px}
 .mode-btn small{font-weight:500;font-size:.8rem;color:var(--muted)}
-.mode-btn[aria-pressed="true"]{background:var(--red);color:#fff;box-shadow:0 4px 14px rgba(160,30,15,.3)}
-.mode-btn[aria-pressed="true"] small{color:#ffd9d2}
+.mode-btn[aria-pressed="true"]{background:var(--red);color:#fff;box-shadow:0 4px 14px rgba(189,69,109,.3)}
+.mode-btn[aria-pressed="true"] small{color:#f8cbd8}
 .fields{display:grid;gap:12px}
 @media(min-width:560px){.fields.cols2{grid-template-columns:1fr 1fr}}
 label.f{display:flex;flex-direction:column;gap:6px;font-weight:600;font-size:.92rem}
@@ -211,7 +211,7 @@ textarea{min-height:64px;resize:vertical}
 .pickup-time-btn:disabled{opacity:.45;cursor:default}
 .pickup-time-btn .pickup-time-value{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .pickup-time-btn .time-clock-icon{width:18px;height:18px;color:var(--muted);flex:none}
-.pickup-time-menu{position:absolute;left:0;top:calc(100% + 6px);z-index:70;width:min(248px,calc(100vw - 48px));background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:0 10px 28px rgba(90,45,10,.20);padding:6px}
+.pickup-time-menu{position:absolute;left:0;top:calc(100% + 6px);z-index:70;width:min(248px,calc(100vw - 48px));background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:0 10px 28px rgba(122,55,75,.20);padding:6px}
 .pickup-time-cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px}
 .pickup-time-col{display:grid;align-content:start;gap:2px;min-width:0}
 .pickup-time-col-title{font-size:.8rem;font-weight:800;color:var(--muted);padding:4px 10px;text-transform:capitalize;text-align:center}
@@ -253,20 +253,20 @@ textarea{min-height:64px;resize:vertical}
 .item-photo-btn.photo-missing::after{content:"🍕";filter:grayscale(1);opacity:.45}
 .item-body{padding:16px;display:flex;flex-direction:column;gap:8px;flex:1}
 .photo-dialog{border:0;border-radius:18px;padding:0;overflow:hidden;background:var(--surface);color:var(--ink);width:min(92vw,640px);max-height:92dvh;box-shadow:var(--shadow)}
-.photo-dialog::backdrop{background:rgba(20,10,5,.72)}
+.photo-dialog::backdrop{background:rgba(43,20,28,.72)}
 .photo-dialog img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
 .photo-dialog-body{padding:18px 20px 20px}
 .photo-dialog-body h3{font-family:var(--display);font-size:1.35rem;margin:0 0 4px}
 .photo-dialog-body p{color:var(--muted);margin:0 0 10px}
-.photo-dialog-close{position:absolute;top:12px;right:12px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(20,10,5,.65);color:#fff;font-size:1.4rem;line-height:1;display:grid;place-items:center}
+.photo-dialog-close{position:absolute;top:12px;right:12px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(43,20,28,.65);color:#fff;font-size:1.4rem;line-height:1;display:grid;place-items:center}
 .item-top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
 .item h3{font-family:var(--display);font-size:1.12rem;font-weight:700;margin:0;line-height:1.2}
 .price{font-family:var(--mono);font-weight:600;font-size:1.02rem;white-space:nowrap;color:var(--red)}
 .ing{color:var(--muted);font-size:.92rem;margin:0;flex:1}
 .tags{display:flex;gap:6px;flex-wrap:wrap}
 .tag{font-size:.75rem;font-weight:700;letter-spacing:.03em;padding:2px 9px;border-radius:999px;background:var(--green-soft);color:var(--green)}
-.tag.hot{background:#fbe3de;color:var(--red)}
-@media (prefers-color-scheme:dark){.tag.hot{background:#40201a}}
+.tag.hot{background:#fbe3ec;color:var(--red)}
+@media (prefers-color-scheme:dark){.tag.hot{background:#4a2634}}
 .tag.soldout{background:var(--red);color:#fff;text-transform:uppercase;letter-spacing:.06em}
 .item.sold-out .item-photo{filter:grayscale(1);opacity:.5}
 .item.sold-out h3,.item.sold-out .price,.item.sold-out .ing{opacity:.55}
@@ -292,8 +292,8 @@ textarea{min-height:64px;resize:vertical}
 .total-row{display:flex;justify-content:space-between;align-items:baseline;padding:14px 0 4px;font-weight:700;font-size:1.08rem}
 .total-row .amt{font-family:var(--mono);font-size:1.3rem}
 .cart .btn.primary{width:100%;margin-top:14px;min-height:54px;font-size:1.05rem}
-.form-err{display:none;margin-top:12px;background:#fbe3de;color:var(--red-dark);border-radius:10px;padding:10px 12px;font-size:.92rem;font-weight:600}
-@media (prefers-color-scheme:dark){.form-err{background:#40201a;color:#ffab9c}}
+.form-err{display:none;margin-top:12px;background:#fbe3ec;color:var(--red-dark);border-radius:10px;padding:10px 12px;font-size:.92rem;font-weight:600}
+@media (prefers-color-scheme:dark){.form-err{background:#4a2634;color:#f4a9bf}}
 .form-err.show{display:block}
 .success{display:none;margin-top:16px;background:var(--green-soft);border:1px solid var(--green);border-radius:14px;padding:16px}
 .success.show{display:block}
@@ -321,7 +321,7 @@ footer{margin-top:44px;border-top:1px solid var(--line);padding:22px 0 8px}
 <body>
 <header class="topbar">
   <div class="wrap">
-    <div class="brand"><span class="mark" aria-hidden="true"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M9 17 Q32 7 55 17 L32 59 Z" fill="#f6c453"/><path d="M7 18 Q32 4 57 18" fill="none" stroke="#d98a3d" stroke-width="9" stroke-linecap="round"/><circle cx="24" cy="24" r="5.5" fill="#bf2418"/><circle cx="41" cy="25" r="5.5" fill="#bf2418"/><circle cx="32" cy="38" r="5.5" fill="#bf2418"/></svg></span> Pizzeria Dummy</div>
+    <div class="brand"><span class="mark" aria-hidden="true"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="11" r="6" fill="#bd456d"/><path d="M14 35 Q9 21 23 18 Q27 8 38 14 Q53 15 50 35 Z" fill="#f3b8c6"/><path d="M17 39 H47 L42 59 H22 Z" fill="#d98a3d"/><path d="M25 41 L27 57 M32 41 V57 M39 41 L37 57" stroke="#9c5a24" stroke-width="3" stroke-linecap="round"/></svg></span> Pasticceria Dummy</div>
     <a class="manage-link" id="manageLink" href="admin.html?lang=it" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span id="manageLinkText">Area Riservata</span></a>
     <div class="langwrap">
       <button type="button" class="langbtn" id="langBtn" aria-haspopup="listbox" aria-expanded="false" aria-label="Lingua">
@@ -339,8 +339,8 @@ footer{margin-top:44px;border-top:1px solid var(--line);padding:22px 0 8px}
   <div class="hero">
     <div class="hero-text">
       <p class="kicker" id="heroKicker">Ordina dal telefono</p>
-      <h1 id="heroTitle">La pizza si ordina dal tavolo, o da asporto.</h1>
-      <p id="heroText">Scegli dal menu e invia: l'ordine arriva subito in cucina, senza aspettare il cameriere.<br>Al tavolo inquadra il QR code; da asporto ordini direttamente da qui.</p>
+      <h1 id="heroTitle">Dolci e caffetteria si ordinano dal tavolo, o da asporto.</h1>
+      <p id="heroText">Scegli dal menu e invia: l'ordine arriva subito al banco, senza aspettare il cameriere.<br>Al tavolo inquadra il QR code; da asporto ordini direttamente da qui.</p>
       <div class="hero-actions">
         <button class="btn primary" id="heroOrder">Vai al menu</button>
       </div>
@@ -350,7 +350,7 @@ footer{margin-top:44px;border-top:1px solid var(--line);padding:22px 0 8px}
   <!-- ============ ORDINA ============ -->
   <section class="view" id="view-ordina" aria-label="Ordina">
     <h2 id="orderTitle">Ordina</h2>
-    <p class="sub" id="orderSub">Scegli se sei al tavolo o ordini da asporto, componi l'ordine dal menu e invialo in cucina.</p>
+    <p class="sub" id="orderSub">Scegli se sei al tavolo o ordini da asporto, componi l'ordine dal menu e invialo al banco.</p>
 
     <div class="order-grid" id="orderGrid">
       <div>
@@ -367,7 +367,7 @@ footer{margin-top:44px;border-top:1px solid var(--line);padding:22px 0 8px}
         <div class="panel" id="orderPanel">
           <div class="mode-toggle" id="modeToggle" role="group" aria-label="Tipo di ordine">
             <button class="mode-btn" id="modeTavolo" aria-pressed="true"><span id="modeTavoloLabel">🪑 Al tavolo</span><small id="modeTavoloSub">servito al tuo tavolo</small></button>
-            <button class="mode-btn" id="modeAsporto" aria-pressed="false"><span id="modeAsportoLabel">🥡 Da asporto</span><small id="modeAsportoSub">ritiri tu in pizzeria</small></button>
+            <button class="mode-btn" id="modeAsporto" aria-pressed="false"><span id="modeAsportoLabel">🥡 Da asporto</span><small id="modeAsportoSub">ritiri tu in pasticceria</small></button>
           </div>
 
           <div class="lock-note" id="lockNote" hidden>
@@ -386,7 +386,7 @@ footer{margin-top:44px;border-top:1px solid var(--line);padding:22px 0 8px}
             </div>
             <label class="f"><span id="tableNameLabel">Nome (facoltativo)</span>
               <input type="text" id="tableName" placeholder="Il tuo nome" autocomplete="name">
-              <small id="tableNameHelp">Aiuta la cucina a riconoscervi.</small>
+              <small id="tableNameHelp">Aiuta il banco a riconoscervi.</small>
             </label>
           </div>
 
@@ -416,7 +416,7 @@ footer{margin-top:44px;border-top:1px solid var(--line);padding:22px 0 8px}
         <div class="sim-note" id="simNote" role="status" hidden></div>
 
         <div class="menu-tools">
-          <input class="search" type="search" id="menuSearch" placeholder="Cerca una pizza o un ingrediente…" aria-label="Cerca nel menu">
+          <input class="search" type="search" id="menuSearch" placeholder="Cerca un dolce o un ingrediente…" aria-label="Cerca nel menu">
           <div class="chips" id="catChips" role="group" aria-label="Categorie del menu"></div>
         </div>
         <div id="menuRoot"></div>
@@ -426,12 +426,12 @@ footer{margin-top:44px;border-top:1px solid var(--line);padding:22px 0 8px}
         <h3 id="cartTitle">Il tuo ordine</h3>
         <p class="who" id="cartWho"></p>
         <div class="cart-lines" id="cartLines"></div>
-        <label class="f" style="margin-top:14px"><span id="noteLabel">Note per la cucina</span>
+        <label class="f" style="margin-top:14px"><span id="noteLabel">Note per il banco</span>
           <textarea id="orderNote" placeholder="Allergie, cottura, ingredienti da togliere…"></textarea>
         </label>
         <div class="total-row"><span id="totalLabel">Totale</span><span class="amt" id="cartTotal">0,00 €</span></div>
         <p class="hint" id="payHint"></p>
-        <button class="btn primary" id="sendOrder">Invia ordine in cucina</button>
+        <button class="btn primary" id="sendOrder">Invia ordine al banco</button>
         <div class="form-err" id="formErr" role="alert"></div>
         <div class="success" id="orderSuccess" role="status"></div>
       </aside>
@@ -467,46 +467,46 @@ footer{margin-top:44px;border-top:1px solid var(--line);padding:22px 0 8px}
 /* ---------- Lingua (italiano / English) ----------
    Meccanismo condiviso tra index, manage e qr: la lingua arriva da
    ?lang=en|it se presente nell'indirizzo, altrimenti dalla scelta
-   salvata in localStorage (chiave "pizzeria-lang"), altrimenti italiano.
+   salvata in localStorage (chiave "pasticceria-lang"), altrimenti italiano.
    Al cambio si salva la scelta e si aggiorna ?lang= nell'indirizzo senza
    ricaricare, preservando ?tavolo=N (e il vecchio ?asporto=1, se presente); il link all'area
    manageriale porta sempre ?lang= corrente, così la pagina che si apre
    eredita la lingua di partenza. */
 var STR = {
   it: {
-    title:"Pizzeria Dummy", manage:"Area Riservata", language:"Lingua",
+    title:"Pasticceria Dummy", manage:"Area Riservata", language:"Lingua",
     heroKicker:"Ordina dal telefono",
-    heroTitle:"La pizza si ordina dal tavolo, o da asporto.",
-    heroText:"Scegli dal menu e invia: l'ordine arriva subito in cucina, senza aspettare il cameriere.<br>Al tavolo inquadra il QR code; da asporto ordini direttamente da qui.",
+    heroTitle:"Dolci e caffetteria si ordinano dal tavolo, o da asporto.",
+    heroText:"Scegli dal menu e invia: l'ordine arriva subito al banco, senza aspettare il cameriere.<br>Al tavolo inquadra il QR code; da asporto ordini direttamente da qui.",
     heroBtn:"Vai al menu", order:"Ordina", menu:"Menu",
-    orderSubDefault:"Scegli se sei al tavolo o ordini da asporto, componi l'ordine dal menu e invialo in cucina.",
+    orderSubDefault:"Scegli se sei al tavolo o ordini da asporto, componi l'ordine dal menu e invialo al banco.",
     menuOnlyTitle:"Stai ordinando da asporto",
     menuOnlySub:"Se sei al tavolo, inquadra il QR code sul tavolo.",
     modeGroup:"Tipo di ordine", atTable:"🪑 Al tavolo", atTableSub:"servito al tuo tavolo",
-    takeaway:"🥡 Da asporto", takeawaySub:"ritiri tu in pizzeria",
+    takeaway:"🥡 Da asporto", takeawaySub:"ritiri tu in pasticceria",
     tableNumber:"Numero del tavolo", fromQr:"🔒 dal QR code",
     tableHelpDefault:"Con il QR sul tavolo si imposta da solo e si blocca.",
     tableHelpLocked:"Impostato dal QR code sul tavolo: non è modificabile.",
     nameOptional:"Nome (facoltativo)", yourName:"Il tuo nome",
-    nameHelp:"Aiuta la cucina a riconoscervi.",
+    nameHelp:"Aiuta il banco a riconoscervi.",
     pickupName:"Nome per il ritiro *", pickupPhone:"Telefono *", phonePlaceholder:"Numero di telefono",
     pickupTime:"Orario di ritiro",
     pickupTimeHelp:"Primo ritiro disponibile: {time} (almeno 30 minuti da ora).", nextDay:"giorno dopo", pickupTimeHelpNone:"Non ci sono più orari di ritiro disponibili prima della chiusura.", businessOpen:"Aperto ora", businessOpenSub:"Chiudiamo alle {time}.", businessClosed:"Siamo chiusi", businessClosedSub:"Prossima apertura: {when}. Puoi consultare il menu, ma non aggiungere prodotti né inviare ordini.", businessClosedNoNext:"Puoi consultare il menu, ma non aggiungere prodotti né inviare ordini.", businessClosedInfoSub:"Prossima apertura: {when}.", sendClosed:"Siamo chiusi", tableChecking:"Verifica tavolo…", errInvalidTable:"Questo tavolo non esiste: ti abbiamo portato all'asporto.", errBusinessClosed:"Siamo chiusi: gli ordini riprendono alla prossima apertura.", errPickupOutside:"L'orario di ritiro deve cadere entro l'orario di apertura.",
     hourAria:"Ora di ritiro (0-23)", minuteAria:"Minuti di ritiro", hourLabel:"Ora", minuteLabel:"Minuti",
-    searchPlaceholder:"Cerca una pizza o un ingrediente…", searchAria:"Cerca nel menu",
+    searchPlaceholder:"Cerca un dolce o un ingrediente…", searchAria:"Cerca nel menu",
     catsAria:"Categorie del menu", cartTitle:"Il tuo ordine", cartAria:"Riepilogo ordine",
-    noteLabel:"Note per la cucina", notePlaceholder:"Allergie, cottura, ingredienti da togliere…",
+    noteLabel:"Note per il banco", notePlaceholder:"Allergie, cottura, ingredienti da togliere…",
     total:"Totale", viewSummary:"Vedi riepilogo", closePhoto:"Chiudi la foto",
     table:"Tavolo",
     lockTableTitle:"Ordine al tavolo · Tavolo {n}",
     lockTableSub:"Tavolo e modalità arrivano dal QR code che hai inquadrato e non si possono cambiare. Se cambi tavolo, inquadra il QR del nuovo tavolo.",
-    orderSubTable:"Sei al Tavolo {n}: componi l'ordine dal menu e invialo in cucina.",
+    orderSubTable:"Sei al Tavolo {n}: componi l'ordine dal menu e invialo al banco.",
     lockTakeawayTitle:"Ordine da asporto",
     lockTakeawaySub:"La modalità arriva dal QR code che hai inquadrato e non si può cambiare: compila nome, telefono e orario di ritiro.",
-    orderSubTakeaway:"Ordine da asporto: componi l'ordine dal menu, scegli l'orario di ritiro e invialo in cucina.",
-    menuSub:"Puoi consultare pizze, bevande e dolci. Per ordinare serve il QR code del tavolo oppure quello da asporto.",
-    modeHintTable:"Sei seduto in pizzeria: l'ordine arriva in cucina con il numero del tavolo e le pizze ti vengono portate lì.",
-    modeHintTakeaway:"Ordini da casa o per strada: la cucina prepara e tu ritiri al banco all'orario scelto.",
+    orderSubTakeaway:"Ordine da asporto: componi l'ordine dal menu, scegli l'orario di ritiro e invialo al banco.",
+    menuSub:"Puoi consultare dolci, torte e caffetteria. Per ordinare serve il QR code del tavolo oppure quello da asporto.",
+    modeHintTable:"Sei seduto in pasticceria: l'ordine arriva al banco con il numero del tavolo e ti viene portato lì.",
+    modeHintTakeaway:"Ordini da casa o per strada: il banco prepara e tu ritiri al banco all'orario scelto.",
     payTable:"Paghi al tavolo o alla cassa, come preferisci.",
     payTakeaway:"Paghi al ritiro, in contanti o con carta.",
     all:"Tutte", itemsCount:"{n} voci",
@@ -520,7 +520,7 @@ var STR = {
     cartRestored:"Carrello ripristinato.", cartAdjusted:"Carrello aggiornato: alcune voci non sono più disponibili o hanno cambiato prezzo.",
     noItems:"Nessun articolo", oneItem:"1 articolo", manyItems:"{n} articoli",
     takeawayShort:"Asporto",
-    sendOrder:"Invia ordine in cucina", sendQrOnly:"Ordine disponibile solo con QR code",
+    sendOrder:"Invia ordine al banco", sendQrOnly:"Ordine disponibile solo con QR code",
     sending:"Invio in corso…", sendLocked:"Ordine inviato — premi «Fai un altro ordine»",
     errAddItem:"Aggiungi almeno una voce dal menu.",
     errPickupName:"Per l'asporto serve il nome per il ritiro.",
@@ -528,11 +528,11 @@ var STR = {
     errPickupTooSoon:"L'orario di ritiro deve essere almeno 30 minuti da ora: il primo disponibile è {time}.", errPickupNone:"Non ci sono più orari di ritiro disponibili prima della chiusura.",
     toastQrOnly:"Per ordinare inquadra il QR code del tavolo oppure quello da asporto.",
     toastLocked:"Ordine già inviato: premi «Fai un altro ordine» per ordinarne un altro.",
-    errNoId:"Ordine inviato, ma il database non ha restituito il numero d'ordine. Non reinviarlo: chiedi conferma in pizzeria.",
-    successTitle:"Ordine inviato in cucina ✓", successIntro:"Il tuo numero d'ordine è",
-    etaTable:"Le pizze arrivano al tavolo tra circa 15–20 minuti.",
+    errNoId:"Ordine inviato, ma il database non ha restituito il numero d'ordine. Non reinviarlo: chiedi conferma in pasticceria.",
+    successTitle:"Ordine inviato al banco ✓", successIntro:"Il tuo numero d'ordine è",
+    etaTable:"Il tuo ordine arriva al tavolo tra circa 15–20 minuti.",
     etaTakeaway:"Ti aspettiamo per il ritiro alle {time}.",
-    newOrder:"Fai un altro ordine", toastSent:"Ordine {code} inviato in cucina",
+    newOrder:"Fai un altro ordine", toastSent:"Ordine {code} inviato al banco",
     errNotSent:"Ordine NON inviato: {why}. Controlla la connessione e riprova: il carrello non è stato svuotato.",
     errNotSentPlain:"Ordine NON inviato: {why} Il carrello non è stato svuotato.",
     errDbRefused:"il database ha rifiutato l'ordine ({detail})", errUnavailable:"Ordine NON inviato: {name} non è più disponibile, per cui è stato rimosso dall'ordine", errPriceChanged:"i prezzi del menù sono cambiati: controlla il carrello e riprova",
@@ -541,39 +541,39 @@ var STR = {
     simDbOff:"Simulazione: database non raggiungibile, menu di riserva"
   },
   en: {
-    title:"Pizzeria Dummy", manage:"Reserved area", language:"Language",
+    title:"Pasticceria Dummy", manage:"Reserved area", language:"Language",
     heroKicker:"Order from your phone",
-    heroTitle:"Order your pizza from your table, or for takeaway.",
-    heroText:"Choose from the menu and send: your order reaches the kitchen right away, with no waiting for the waiter.<br>At a table scan the QR code; for takeaway you can order right from here.",
+    heroTitle:"Order pastries and coffee from your table, or for takeaway.",
+    heroText:"Choose from the menu and send: your order reaches the counter right away, with no waiting for the waiter.<br>At a table scan the QR code; for takeaway you can order right from here.",
     heroBtn:"Go to the menu", order:"Order", menu:"Menu",
-    orderSubDefault:"Choose whether you are at a table or ordering takeaway, build your order from the menu and send it to the kitchen.",
+    orderSubDefault:"Choose whether you are at a table or ordering takeaway, build your order from the menu and send it to the counter.",
     menuOnlyTitle:"You're ordering takeaway",
     menuOnlySub:"If you're at a table, scan the QR code on your table.",
     modeGroup:"Order type", atTable:"🪑 At the table", atTableSub:"served at your table",
-    takeaway:"🥡 Takeaway", takeawaySub:"you collect it at the pizzeria",
+    takeaway:"🥡 Takeaway", takeawaySub:"you collect it at the pasticceria",
     tableNumber:"Table number", fromQr:"🔒 from the QR code",
     tableHelpDefault:"With the QR code on the table it sets itself and locks.",
     tableHelpLocked:"Set by the QR code on the table: it cannot be changed.",
     nameOptional:"Name (optional)", yourName:"Your name",
-    nameHelp:"Helps the kitchen recognise you.",
+    nameHelp:"Helps the counter recognise you.",
     pickupName:"Name for pickup *", pickupPhone:"Phone *", phonePlaceholder:"Phone number",
     pickupTime:"Pickup time",
     pickupTimeHelp:"First available pickup: {time} (at least 30 minutes from now).", nextDay:"next day", pickupTimeHelpNone:"No pickup times are left before closing.", businessOpen:"Open now", businessOpenSub:"We close at {time}.", businessClosed:"We are closed", businessClosedSub:"Next opening: {when}. You can browse the menu, but cannot add items or send orders.", businessClosedNoNext:"You can browse the menu, but cannot add items or send orders.", businessClosedInfoSub:"Next opening: {when}.", sendClosed:"We are closed", tableChecking:"Checking table…", errInvalidTable:"This table does not exist: we have taken you to takeaway.", errBusinessClosed:"We are closed: ordering resumes at the next opening.", errPickupOutside:"Pickup time must fall within opening hours.",
     hourAria:"Pickup hour (0-23)", minuteAria:"Pickup minutes", hourLabel:"Hour", minuteLabel:"Minutes",
-    searchPlaceholder:"Search for a pizza or an ingredient…", searchAria:"Search the menu",
+    searchPlaceholder:"Search for a pastry or an ingredient…", searchAria:"Search the menu",
     catsAria:"Menu categories", cartTitle:"Your order", cartAria:"Order summary",
-    noteLabel:"Notes for the kitchen", notePlaceholder:"Allergies, cooking preferences, ingredients to leave out…",
+    noteLabel:"Notes for the counter", notePlaceholder:"Allergies, cooking preferences, ingredients to leave out…",
     total:"Total", viewSummary:"View summary", closePhoto:"Close the photo",
     table:"Table",
     lockTableTitle:"Table order · Table {n}",
     lockTableSub:"Table and mode come from the QR code you scanned and cannot be changed. If you move table, scan the new table's QR code.",
-    orderSubTable:"You are at Table {n}: build your order from the menu and send it to the kitchen.",
+    orderSubTable:"You are at Table {n}: build your order from the menu and send it to the counter.",
     lockTakeawayTitle:"Takeaway order",
     lockTakeawaySub:"The mode comes from the QR code you scanned and cannot be changed: fill in your name, phone number and pickup time.",
-    orderSubTakeaway:"Takeaway order: build your order from the menu, choose the pickup time and send it to the kitchen.",
-    menuSub:"You can browse pizzas, drinks and desserts. To order you need the table QR code or the takeaway one.",
-    modeHintTable:"You are sitting in the pizzeria: your order reaches the kitchen with your table number and the pizzas are brought to you there.",
-    modeHintTakeaway:"You order from home or on the go: the kitchen prepares it and you collect it at the counter at the chosen time.",
+    orderSubTakeaway:"Takeaway order: build your order from the menu, choose the pickup time and send it to the counter.",
+    menuSub:"You can browse pastries, cakes and coffee. To order you need the table QR code or the takeaway one.",
+    modeHintTable:"You are sitting in the pastry shop: your order reaches the counter with your table number and is brought to you there.",
+    modeHintTakeaway:"You order from home or on the go: the counter prepares it and you collect it at the counter at the chosen time.",
     payTable:"Pay at the table or at the till, as you prefer.",
     payTakeaway:"Pay when you collect, in cash or by card.",
     all:"All", itemsCount:"{n} items",
@@ -587,7 +587,7 @@ var STR = {
     cartRestored:"Cart restored.", cartAdjusted:"Cart updated: some items are no longer available or have changed price.",
     noItems:"No items", oneItem:"1 item", manyItems:"{n} items",
     takeawayShort:"Takeaway",
-    sendOrder:"Send order to the kitchen", sendQrOnly:"Ordering available only with a QR code",
+    sendOrder:"Send order to the counter", sendQrOnly:"Ordering available only with a QR code",
     sending:"Sending…", sendLocked:"Order sent — press “Place another order”",
     errAddItem:"Add at least one item from the menu.",
     errPickupName:"Takeaway orders need a name for pickup.",
@@ -595,11 +595,11 @@ var STR = {
     errPickupTooSoon:"Pickup must be at least 30 minutes from now: the first available time is {time}.", errPickupNone:"No pickup times are left before closing.",
     toastQrOnly:"To order, scan the table QR code or the takeaway one.",
     toastLocked:"Order already sent: press “Place another order” to order again.",
-    errNoId:"Order sent, but the database did not return an order number. Do not send it again: please ask the pizzeria to confirm.",
-    successTitle:"Order sent to the kitchen ✓", successIntro:"Your order number is",
-    etaTable:"Your pizzas will arrive at your table in about 15–20 minutes.",
+    errNoId:"Order sent, but the database did not return an order number. Do not send it again: please ask the pasticceria to confirm.",
+    successTitle:"Order sent to the counter ✓", successIntro:"Your order number is",
+    etaTable:"Your order will arrive at your table in about 15–20 minutes.",
     etaTakeaway:"We look forward to seeing you for pickup at {time}.",
-    newOrder:"Place another order", toastSent:"Order {code} sent to the kitchen",
+    newOrder:"Place another order", toastSent:"Order {code} sent to the counter",
     errNotSent:"Order NOT sent: {why}. Check your connection and try again: your cart has not been emptied.",
     errNotSentPlain:"Order NOT sent: {why} Your cart has not been emptied.",
     errDbRefused:"the database refused the order ({detail})", errUnavailable:"Order NOT sent: {name} is no longer available, so it has been removed from the order", errPriceChanged:"menu prices have changed: check your cart and try again",
@@ -613,7 +613,7 @@ var currentLang = "it";
   var q = new URLSearchParams(window.location.search).get("lang");
   if(q === "en" || q === "it"){ currentLang = q; return; }
   try{
-    var saved = window.localStorage.getItem("pizzeria-lang");
+    var saved = window.localStorage.getItem("pasticceria-lang");
     if(saved === "en" || saved === "it") currentLang = saved;
   }catch(e){}
 })();
@@ -628,7 +628,7 @@ function t(key, vars){
    ricavato dal nome della voce (es. "Tiramisù classico" ->
    tiramisu-classico.jpg). Nessuna foto nella repo GitHub: da manage
    si carica la foto di ogni voce direttamente su Supabase. */
-var MENU_PHOTO_BASE = "https://efemlxggdaakkgqmajuf.supabase.co/storage/v1/object/public/menu-images/";
+var MENU_PHOTO_BASE = "https://twxwveqesbnxetzpnsbr.supabase.co/storage/v1/object/public/menu-images/";
 
 /* ---------- Menu incorporato di riserva ----------
    Viene mostrato subito all'apertura e resta in uso se la tabella
@@ -636,26 +636,26 @@ var MENU_PHOTO_BASE = "https://efemlxggdaakkgqmajuf.supabase.co/storage/v1/objec
    creata. Quando il database restituisce delle voci valide, il menu
    qui sotto viene sostituito da quelle. */
 var FALLBACK_MENU = [
-  {cat:"Pizze classiche", catEn:"Classic pizzas", items:[
-    {id:"margherita", img:MENU_PHOTO_BASE+"margherita.jpg", name:"Margherita", ing:"Pomodoro San Marzano, fior di latte, basilico, olio EVO", ingEn:"San Marzano tomato, fior di latte mozzarella, basil, extra virgin olive oil", price:6.50, tags:["Vegetariana"]},
-    {id:"marinara", img:MENU_PHOTO_BASE+"marinara.jpg", name:"Marinara", ing:"Pomodoro, aglio, origano, olio EVO (senza mozzarella)", ingEn:"Tomato, garlic, oregano, extra virgin olive oil (no mozzarella)", price:5.50, tags:["Vegana"]},
-    {id:"diavola", img:MENU_PHOTO_BASE+"diavola.jpg", name:"Diavola", ing:"Pomodoro, fior di latte, salame piccante, miele d'acacia", ingEn:"Tomato, fior di latte mozzarella, spicy salami, acacia honey", price:9.00, tags:["Piccante"]},
-    {id:"capricciosa", img:MENU_PHOTO_BASE+"capricciosa.jpg", name:"Capricciosa", ing:"Pomodoro, fior di latte, prosciutto cotto, funghi, carciofi, olive", ingEn:"Tomato, fior di latte mozzarella, cooked ham, mushrooms, artichokes, olives", price:10.00, tags:[]},
-    {id:"quattro-formaggi", img:MENU_PHOTO_BASE+"quattro-formaggi.jpg", name:"Quattro Formaggi", ing:"Fior di latte, gorgonzola DOP, taleggio, parmigiano 24 mesi", ingEn:"Fior di latte mozzarella, Gorgonzola PDO, Taleggio, 24-month Parmesan", price:10.50, tags:["Vegetariana"]},
-    {id:"napoletana", img:MENU_PHOTO_BASE+"napoletana.jpg", name:"Napoletana", ing:"Pomodoro, fior di latte, acciughe, capperi, olive nere", ingEn:"Tomato, fior di latte mozzarella, anchovies, capers, black olives", price:9.00, tags:[]}
+  {cat:"Pasticceria classica", catEn:"Classic pastries", items:[
+    {id:"cornetto-vuoto", img:MENU_PHOTO_BASE+"cornetto-vuoto.jpg", name:"Cornetto vuoto", nameEn:"Plain croissant", ing:"Sfoglia al burro, leggermente dolce", ingEn:"Buttery, lightly sweet pastry", price:1.50, tags:[]},
+    {id:"cornetto-crema", img:MENU_PHOTO_BASE+"cornetto-alla-crema.jpg", name:"Cornetto alla crema", nameEn:"Custard croissant", ing:"Sfoglia al burro e crema pasticcera alla vaniglia", ingEn:"Buttery pastry with vanilla custard", price:1.80, tags:[]},
+    {id:"croissant-cioccolato", img:MENU_PHOTO_BASE+"croissant-al-cioccolato.jpg", name:"Croissant al cioccolato", nameEn:"Chocolate croissant", ing:"Sfoglia al burro con cuore di cioccolato fondente", ingEn:"Buttery pastry with a dark chocolate centre", price:1.90, tags:[]},
+    {id:"brioche-marmellata", img:MENU_PHOTO_BASE+"brioche-con-marmellata.jpg", name:"Brioche con marmellata", nameEn:"Brioche with jam", ing:"Brioche soffice con marmellata di albicocche", ingEn:"Soft brioche with apricot jam", price:1.80, tags:[]},
+    {id:"cannolo", img:MENU_PHOTO_BASE+"cannolo-siciliano.jpg", name:"Cannolo siciliano", nameEn:"Sicilian cannolo", ing:"Cialda croccante, ricotta dolce e scorza d’arancia", ingEn:"Crisp shell, sweet ricotta and orange zest", price:3.50, tags:[]},
+    {id:"sfogliatella", img:MENU_PHOTO_BASE+"sfogliatella-napoletana.jpg", name:"Sfogliatella napoletana", nameEn:"Neapolitan sfogliatella", ing:"Sfoglia croccante con ricotta, semolino e canditi", ingEn:"Crisp pastry with ricotta, semolina and candied fruit", price:2.80, tags:[]}
   ]},
-  {cat:"Pizze speciali", catEn:"Special pizzas", items:[
-    {id:"burrata", img:MENU_PHOTO_BASE+"burrata-e-crudo.jpg", name:"Burrata e Crudo", ing:"Pomodoro, burrata pugliese, prosciutto crudo 18 mesi, rucola", ingEn:"Tomato, Apulian burrata, 18-month cured ham, rocket", price:13.00, tags:[]},
-    {id:"salsiccia-friarielli", img:MENU_PHOTO_BASE+"salsiccia-e-friarielli.jpg", name:"Salsiccia e Friarielli", ing:"Fior di latte, salsiccia, friarielli saltati, provola affumicata", ingEn:"Fior di latte mozzarella, sausage, sautéed friarielli greens, smoked provola", price:11.50, tags:[]},
-    {id:"ortolana", img:MENU_PHOTO_BASE+"ortolana.jpg", name:"Ortolana", ing:"Pomodoro, fior di latte, zucchine, melanzane, peperoni grigliati", ingEn:"Tomato, fior di latte mozzarella, courgettes, aubergines, grilled peppers", price:9.50, tags:["Vegetariana"]},
-    {id:"tartufo", img:MENU_PHOTO_BASE+"tartufo-nero.jpg", name:"Tartufo Nero", ing:"Crema di tartufo, fior di latte, funghi porcini, scaglie di parmigiano", ingEn:"Black truffle cream, fior di latte mozzarella, porcini mushrooms, Parmesan shavings", price:14.00, tags:["Vegetariana"]}
+  {cat:"Torte e specialità", catEn:"Cakes and specialties", items:[
+    {id:"torta-cioccolato", img:MENU_PHOTO_BASE+"torta-al-cioccolato.jpg", name:"Torta al cioccolato", nameEn:"Chocolate cake", ing:"Fetta di torta fondente al cioccolato", ingEn:"Slice of rich chocolate cake", price:4.50, tags:[]},
+    {id:"cheesecake", img:MENU_PHOTO_BASE+"cheesecake-ai-frutti-di-bosco.jpg", name:"Cheesecake ai frutti di bosco", nameEn:"Berry cheesecake", ing:"Crema al formaggio, base biscotto e frutti di bosco", ingEn:"Cheesecake with biscuit base and forest berries", price:4.80, tags:[]},
+    {id:"millefoglie", img:MENU_PHOTO_BASE+"millefoglie-alla-crema.jpg", name:"Millefoglie alla crema", nameEn:"Custard millefeuille", ing:"Sfoglia caramellata e crema chantilly", ingEn:"Caramelised puff pastry and Chantilly cream", price:4.50, tags:[]},
+    {id:"torta-mandorle", img:MENU_PHOTO_BASE+"torta-alle-mandorle.jpg", name:"Torta alle mandorle", nameEn:"Almond cake", ing:"Fetta di torta morbida alle mandorle", ingEn:"Slice of soft almond cake", price:4.20, tags:["Senza glutine"]}
   ]},
-  {cat:"Bevande", catEn:"Drinks", items:[
-    {id:"acqua", img:MENU_PHOTO_BASE+"acqua-minerale-75-cl.jpg", name:"Acqua minerale 75 cl", nameEn:"Mineral water 75 cl", ing:"Naturale o frizzante", ingEn:"Still or sparkling", price:2.00, tags:[]},
-    {id:"bibita", img:MENU_PHOTO_BASE+"bibita-in-lattina-33-cl.jpg", name:"Bibita in lattina 33 cl", nameEn:"Soft drink can 33 cl", ing:"Cola, aranciata o chinotto", ingEn:"Cola, orange soda or chinotto", price:3.00, tags:[]},
-    {id:"birra", img:MENU_PHOTO_BASE+"birra-artigianale-33-cl.jpg", name:"Birra artigianale 33 cl", nameEn:"Craft beer 33 cl", ing:"Bionda non filtrata del birrificio locale", ingEn:"Unfiltered blonde ale from the local brewery", price:5.50, tags:[]}
+  {cat:"Caffetteria e bevande", catEn:"Coffee and drinks", items:[
+    {id:"caffe", img:MENU_PHOTO_BASE+"caffe-espresso.jpg", name:"Caffè espresso", nameEn:"Espresso coffee", ing:"Miscela arabica, servito al tavolo o da asporto", ingEn:"Arabica blend, served at the table or to take away", price:1.20, tags:[]},
+    {id:"cappuccino", img:MENU_PHOTO_BASE+"cappuccino.jpg", name:"Cappuccino", nameEn:"Cappuccino", ing:"Espresso e latte montato a crema", ingEn:"Espresso with steamed milk foam", price:1.80, tags:[]},
+    {id:"spremuta", img:MENU_PHOTO_BASE+"spremuta-d-arancia.jpg", name:"Spremuta d’arancia", nameEn:"Fresh orange juice", ing:"Arance spremute al momento", ingEn:"Oranges squeezed to order", price:3.50, tags:["Vegana"]}
   ]},
-  {cat:"Dolci", catEn:"Desserts", items:[
+  {cat:"Dolci al cucchiaio", catEn:"Spoon desserts", items:[
     {id:"tiramisu", img:MENU_PHOTO_BASE+"tiramisu-classico.jpg", name:"Tiramisù classico", nameEn:"Classic tiramisu", ing:"Mascarpone, savoiardi, caffè, cacao amaro", ingEn:"Mascarpone, ladyfingers, coffee, bitter cocoa", price:5.00, tags:[]},
     {id:"panna-cotta", img:MENU_PHOTO_BASE+"panna-cotta-ai-frutti-di-bosco.jpg", name:"Panna cotta ai frutti di bosco", nameEn:"Panna cotta with forest berries", ing:"Panna fresca, coulis di frutti di bosco", ingEn:"Fresh cream, forest berry coulis", price:5.00, tags:[]}
   ]}
@@ -687,17 +687,17 @@ FALLBACK_MENU.forEach(function(c){
 });
 function itemName(item){ return currentLang==="en" && item.nameEn ? item.nameEn : item.name; }
 function itemIng(item){ return currentLang==="en" && item.ingEn ? item.ingEn : item.ing; }
-var TAG_EN = {"Vegetariana":"Vegetarian", "Vegana":"Vegan", "Piccante":"Spicy"};
+var TAG_EN = {"Vegetariana":"Vegetarian", "Vegana":"Vegan", "Senza glutine":"Gluten-free"};
 function tagText(tag){ return currentLang==="en" && TAG_EN[tag] ? TAG_EN[tag] : tag; }
 function catText(cat){ if(cat==="Tutte") return t("all"); var c = MENU.filter(function(x){return x.cat===cat;})[0]; return c && currentLang==="en" ? c.catEn : cat; }
 
 /* Categorie della tabella menu_items (valori in inglese nel database)
    e loro etichette nelle due lingue della pagina. */
 var MENU_CATEGORIES = {
-  classic:  {cat:"Pizze classiche", catEn:"Classic pizzas"},
-  special:  {cat:"Pizze speciali",  catEn:"Special pizzas"},
-  drinks:   {cat:"Bevande",         catEn:"Drinks"},
-  desserts: {cat:"Dolci",           catEn:"Desserts"}
+  classic:  {cat:"Pasticceria classica", catEn:"Classic pastries"},
+  special:  {cat:"Torte e specialità",  catEn:"Cakes and specialties"},
+  drinks:   {cat:"Caffetteria e bevande", catEn:"Coffee and drinks"},
+  desserts: {cat:"Dolci al cucchiaio", catEn:"Spoon desserts"}
 };
 
 /* Trasforma le righe di menu_items nella stessa struttura del menu
@@ -744,7 +744,7 @@ function menuFromDatabaseRows(rows){
     groups[category.cat].items.push(item);
   });
   if(!order.length) return null;
-  var knownOrder = ["Pizze classiche", "Pizze speciali", "Bevande", "Dolci"];
+  var knownOrder = ["Pasticceria classica", "Torte e specialità", "Caffetteria e bevande", "Dolci al cucchiaio"];
   order.sort(function(a, b){
     var ai = knownOrder.indexOf(a), bi = knownOrder.indexOf(b);
     if(ai === -1 && bi === -1) return 0;
@@ -783,8 +783,8 @@ var simulateDbOff = new URLSearchParams(window.location.search).get("db") === "o
    database: i clienti possono leggere le voci della tabella
    menu_items, ma non accedono alla tabella orders: per inviare un ordine
    possono solo chiamare la funzione create_order. */
-var SUPABASE_URL = "https://efemlxggdaakkgqmajuf.supabase.co";
-var SUPABASE_KEY = "sb_publishable_WC4Sbeyy7NM_GvdkhQhubw_b1lV6kxH";
+var SUPABASE_URL = "https://twxwveqesbnxetzpnsbr.supabase.co";
+var SUPABASE_KEY = "sb_publishable_PLnjT7m7qXh6_jcxLDEz4A_9yACLFeO";
 
 var businessHours = null;
 function timeToMinutes(v){ var p=String(v||"").slice(0,5).split(":"); return (+p[0])*60+(+p[1]); }
@@ -983,11 +983,11 @@ function toast(msg){
   clearTimeout(toastTimer); toastTimer = setTimeout(function(){ t.classList.remove("show"); }, 3200);
 }
 
-/* Gli ordini viaggiano su Supabase, quindi cliente e cucina possono stare
+/* Gli ordini viaggiano su Supabase, quindi cliente e banco possono stare
    su telefoni diversi. Questo canale locale resta solo come avviso extra
-   per una pagina cucina aperta nello stesso browser. */
+   per una pagina ordini aperta nello stesso browser. */
 var channel = null;
-try{ channel = new BroadcastChannel("ordini-pizzeria-prototipo"); }catch(e){ channel = null; }
+try{ channel = new BroadcastChannel("ordini-pasticceria-prototipo"); }catch(e){ channel = null; }
 function broadcast(msg){ if(channel){ try{ channel.postMessage(msg); }catch(e){} } }
 if(channel){
   channel.onmessage = function(ev){
@@ -1529,7 +1529,7 @@ Array.prototype.forEach.call($("langMenu").querySelectorAll("[data-lang]"), func
   btn.addEventListener("click", function(){
     var lang = btn.getAttribute("data-lang") === "en" ? "en" : "it";
     closeLangMenu(true);
-    try{ window.localStorage.setItem("pizzeria-lang", lang); }catch(e){}
+    try{ window.localStorage.setItem("pasticceria-lang", lang); }catch(e){}
     applyLang(lang, true);
   });
 });
@@ -1567,7 +1567,7 @@ function itemCard(item){
     + item.tags.map(function(tag){
     return '<span class="tag'+(tag==="Piccante"?" hot":"")+'">'+esc(tagText(tag))+'</span>';
   }).join("");
-  var photoAlt = (item.cat.indexOf("Pizze")===0 ? "Pizza " : "") + itemName(item);
+  var photoAlt = "" + itemName(item);
   return '<article class="item'+(q>0?" in-cart":"")+(soldOut?" sold-out":"")+'" data-item="'+item.id+'">'
     + (item.img
       ? '<button class="item-photo-btn" data-photo="'+item.id+'" aria-label="'+esc(t("enlarge",{name:photoAlt}))+'">'
@@ -1630,7 +1630,7 @@ function updateItemQuantity(id){
    grande, con nome, ingredienti e prezzo. Funziona anche in sola consultazione. */
 var photoDialog = $("photoDialog");
 function fillPhotoDialog(item){
-  $("photoDialogImg").alt = (item.cat.indexOf("Pizze")===0 ? "Pizza " : "") + itemName(item);
+  $("photoDialogImg").alt = "" + itemName(item);
   $("photoDialogName").textContent = itemName(item);
   $("photoDialogIng").textContent = itemIng(item);
   $("photoDialogPrice").textContent = euro(item.price) + (item.available === false ? " · " + t("soldOut") : "");
