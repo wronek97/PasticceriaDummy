@@ -4,27 +4,27 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='11' r='6' fill='%23bd456d'/%3E%3Cpath d='M14 35 Q9 21 23 18 Q27 8 38 14 Q53 15 50 35 Z' fill='%23f6c3d2'/%3E%3Cpath d='M17 39 H47 L42 59 H22 Z' fill='%23d99a4e'/%3E%3Cpath d='M25 41 L27 57 M32 41 V57 M39 41 L37 57' stroke='%238a5638' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
-<title>Pasticceria Dummy</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M9 17 Q32 7 55 17 L32 59 Z' fill='%23f6c453'/%3E%3Cpath d='M7 18 Q32 4 57 18' fill='none' stroke='%23d98a3d' stroke-width='9' stroke-linecap='round'/%3E%3Ccircle cx='24' cy='24' r='5.5' fill='%23bf2418'/%3E%3Ccircle cx='41' cy='25' r='5.5' fill='%23bf2418'/%3E%3Ccircle cx='32' cy='38' r='5.5' fill='%23bf2418'/%3E%3C/svg%3E">
+<title>Pizzeria Dummy</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Public+Sans:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#fff8f1; --surface:#ffffff; --surface2:#fdeef2; --ink:#3b241c; --muted:#7a5a50;
-  --line:#efd3d7; --red:#bd456d; --red-dark:#a83a61; --red-soft:#fbe3ec;
-  --green:#4f7d58; --green-soft:#e7f0e3; --gold:#b96a86; --gold-soft:#fdeed3;
-  --header:#3b241c; --header-ink:#fff3e4; --header-muted:#e7c3cd;
-  --shadow:0 10px 30px rgba(122,55,75,.10);
+  --bg:#fdfcf9; --surface:#ffffff; --surface2:#faf3e7; --ink:#211712; --muted:#6f5d4f;
+  --line:#e9dcc9; --red:#bf2418; --red-dark:#9c1a10; --red-soft:#fbe3de;
+  --green:#2e6b3e; --green-soft:#e6f2e4; --gold:#b97a08; --gold-soft:#fdf0d3;
+  --header:#211712; --header-ink:#fdf3e3; --header-muted:#d8c3a5;
+  --shadow:0 10px 30px rgba(90,45,10,.10);
   --display:"Bricolage Grotesque",system-ui,sans-serif;
   --body:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
   --mono:"IBM Plex Mono",ui-monospace,monospace;
 }
 @media (prefers-color-scheme:dark){
-  :root{ --bg:#211419; --surface:#2d1b22; --surface2:#38232b; --ink:#fff1e8; --muted:#ddb8c2;
-    --line:#553641; --red:#cf5b84; --red-dark:#d95f88; --red-soft:#4a2634;
-    --green:#9ac7a4; --green-soft:#263d2c; --gold:#f0b27a; --gold-soft:#4a2c35;
-    --header:#190d13; --shadow:0 10px 30px rgba(0,0,0,.35); }
+  :root{ --bg:#171210; --surface:#231b16; --surface2:#2b211a; --ink:#f6ecdd; --muted:#c2ab93;
+    --line:#3d2f24; --red:#e04a33; --red-dark:#c93a26; --red-soft:#40201a;
+    --green:#7fc98f; --green-soft:#1e3322; --gold:#f0b64a; --gold-soft:#3a2c12;
+    --header:#100c0a; --shadow:0 10px 30px rgba(0,0,0,.35); }
 }
 *{box-sizing:border-box}
 [hidden]{display:none!important}
@@ -40,11 +40,11 @@ button{font:inherit;color:inherit;cursor:pointer}
 .topbar{position:sticky;top:0;z-index:30;background:var(--header);color:var(--header-ink);border-bottom:1px solid var(--line)}
 .topbar .wrap{display:flex;align-items:center;gap:12px;padding-top:12px;padding-bottom:12px;flex-wrap:wrap}
 .brand{font-family:var(--display);font-weight:800;font-size:1.12rem;display:flex;align-items:center;gap:10px;margin-right:auto}
-.brand svg{width:26px;height:26px;flex:none;color:#f0b27a}
+.brand svg{width:26px;height:26px;flex:none;color:#f0b64a}
 .back-link{display:inline-flex;align-items:center;min-height:42px;padding:8px 15px;border-radius:10px;border:1px solid var(--header-muted);background:transparent;color:var(--header-ink);font-weight:800;text-decoration:none;white-space:nowrap}
-.back-link:hover{border-color:#f0b27a;color:#f0b27a}
+.back-link:hover{border-color:#f0b64a;color:#f0b64a}
 .staff-badge{font-family:var(--mono);font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;
-  border:1px solid #f0b27a;color:#f0b27a;border-radius:999px;padding:4px 11px;white-space:nowrap}
+  border:1px solid #f0b64a;color:#f0b64a;border-radius:999px;padding:4px 11px;white-space:nowrap}
 /* Tendina lingua come nelle altre pagine: pillola a larghezza fissa
    (quella di "Italiano"), pannello arrotondato, selezionata in rosso tenue. */
 .langwrap{position:relative;flex:none}
@@ -54,13 +54,13 @@ button{font:inherit;color:inherit;cursor:pointer}
   padding:9px 24px 9px 18px;background:transparent;color:var(--header-ink);
   border:1px solid var(--header-muted);border-radius:999px;cursor:pointer;
   font-size:15px;font-weight:700;line-height:1.2}
-.langbtn:hover{border-color:#f0b27a;color:#f0b27a}
+.langbtn:hover{border-color:#f0b64a;color:#f0b64a}
 .langlabel{display:grid}
 .langlabel>*{grid-area:1/1}
 .langsizer{visibility:hidden}
 .langbtn .chev{color:var(--header-muted);font-size:15px;width:15px;height:15px;
   line-height:15px;text-align:center;flex:none}
-.langbtn:hover .chev{color:#f0b27a}
+.langbtn:hover .chev{color:#f0b64a}
 .langmenu{position:absolute;right:0;top:calc(100% + 6px);z-index:40;min-width:196px;
   background:var(--surface);border:1px solid var(--line);border-radius:14px;
   box-shadow:0 10px 28px rgba(0,0,0,.20);padding:6px}
@@ -104,8 +104,8 @@ h1{font-family:var(--display);font-weight:800;font-size:clamp(2rem,7vw,2.65rem);
 <header class="topbar">
   <div class="wrap">
     <div class="brand">
-      <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="11" r="6" fill="#bd456d"/><path d="M14 35 Q9 21 23 18 Q27 8 38 14 Q53 15 50 35 Z" fill="#f3b8c6"/><path d="M17 39 H47 L42 59 H22 Z" fill="#d98a3d"/><path d="M25 41 L27 57 M32 41 V57 M39 41 L37 57" stroke="#9c5a24" stroke-width="3" stroke-linecap="round"/></svg>
-      Pasticceria Dummy
+      <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M9 17 Q32 7 55 17 L32 59 Z" fill="#f6c453"/><path d="M7 18 Q32 4 57 18" fill="none" stroke="#d98a3d" stroke-width="9" stroke-linecap="round"/><circle cx="24" cy="24" r="5.5" fill="#bf2418"/><circle cx="41" cy="25" r="5.5" fill="#bf2418"/><circle cx="32" cy="38" r="5.5" fill="#bf2418"/></svg>
+      Pizzeria Dummy
     </div>
     <span class="staff-badge" id="staffBadge">Area Riservata</span>
     <a class="back-link" id="backLink" href="index.html?lang=it">← Indietro</a>
@@ -124,7 +124,7 @@ h1{font-family:var(--display);font-weight:800;font-size:clamp(2rem,7vw,2.65rem);
 <main class="admin-shell">
   <div class="admin-card">
     <div class="admin-icon" aria-hidden="true">
-      <svg viewBox="0 0 64 64"><path d="M9 17 Q32 7 55 17 L32 59 Z" fill="#f6c453"/><path d="M7 18 Q32 4 57 18" fill="none" stroke="#d98a3d" stroke-width="9" stroke-linecap="round"/><circle cx="24" cy="24" r="5.5" fill="#bd456d"/><circle cx="41" cy="25" r="5.5" fill="#bd456d"/><circle cx="32" cy="38" r="5.5" fill="#bd456d"/></svg>
+      <svg viewBox="0 0 64 64"><path d="M9 17 Q32 7 55 17 L32 59 Z" fill="#f6c453"/><path d="M7 18 Q32 4 57 18" fill="none" stroke="#d98a3d" stroke-width="9" stroke-linecap="round"/><circle cx="24" cy="24" r="5.5" fill="#bf2418"/><circle cx="41" cy="25" r="5.5" fill="#bf2418"/><circle cx="32" cy="38" r="5.5" fill="#bf2418"/></svg>
     </div>
     <h1 id="adminTitle">Area Riservata</h1>
     <nav class="area-choices" id="areaChoices" aria-label="Area Riservata">
@@ -158,10 +158,10 @@ function $(id){ return document.getElementById(id); }
 
 /* ---------- Lingua (italiano / inglese) ----------
    Meccanismo condiviso con le altre pagine: la lingua arriva da ?lang=en|it,
-   altrimenti da localStorage "pasticceria-lang", altrimenti italiano (default).
+   altrimenti da localStorage "pizzeria-lang", altrimenti italiano (default).
    Al cambio salviamo in localStorage e aggiorniamo ?lang= senza ricaricare;
    la lingua scelta viene portata anche nei link a index.html, queue.html e manage.html. */
-var LANG_STORAGE_KEY = "pasticceria-lang";
+var LANG_STORAGE_KEY = "pizzeria-lang";
 var lang = (function(){
   var param = null;
   try{ param = new URLSearchParams(window.location.search).get("lang"); }catch(e){}
