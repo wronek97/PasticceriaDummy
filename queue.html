@@ -6,14 +6,12 @@
 <meta name="color-scheme" content="light dark">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='11' r='6' fill='%23bd456d'/%3E%3Cpath d='M14 35 Q9 21 23 18 Q27 8 38 14 Q53 15 50 35 Z' fill='%23f6c3d2'/%3E%3Cpath d='M17 39 H47 L42 59 H22 Z' fill='%23d99a4e'/%3E%3Cpath d='M25 41 L27 57 M32 41 V57 M39 41 L37 57' stroke='%238a5638' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
 <title>Pasticceria Dummy</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Public+Sans:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="fonts/fonts.css">
 <style>
 :root{
   --bg:#fff8f1; --surface:#ffffff; --surface2:#fdeef2; --ink:#3b241c; --muted:#7a5a50;
-  --line:#efd3d7; --red:#bd456d; --red-dark:#a83a61; --red-soft:#fbe3ec;
-  --green:#4f7d58; --green-soft:#e7f0e3; --gold:#b96a86; --gold-soft:#fdeed3;
+  --line:#efd3d7; --red:#b53e66; --red-dark:#a83a61; --red-btn:#b53e66; --red-soft:#fbe3ec;
+  --green:#47714f; --green-soft:#e7f0e3; --gold:#9c4f6e; --gold-soft:#fdeed3;
   --header:#3b241c; --header-ink:#fff3e4; --header-muted:#e7c3cd;
   --shadow:0 10px 30px rgba(122,55,75,.10);
   --display:"Bricolage Grotesque",system-ui,sans-serif;
@@ -22,7 +20,7 @@
 }
 @media (prefers-color-scheme:dark){
   :root{ --bg:#211419; --surface:#2d1b22; --surface2:#38232b; --ink:#fff1e8; --muted:#ddb8c2;
-    --line:#553641; --red:#cf5b84; --red-dark:#d95f88; --red-soft:#4a2634;
+    --line:#553641; --red:#cf5b84; --red-dark:#d95f88; --red-btn:#ba4670; --red-soft:#4a2634;
     --green:#9ac7a4; --green-soft:#263d2c; --gold:#f0b27a; --gold-soft:#4a2c35;
     --header:#190d13; --shadow:0 10px 30px rgba(0,0,0,.35); }
 }
@@ -107,7 +105,7 @@ button{cursor:pointer}
 .login-error{background:var(--red-soft);border:1px solid var(--red);color:var(--red);border-radius:12px;
   padding:12px 14px;font-weight:700}
 .login-status{color:var(--muted);font-weight:600}
-.login-submit{min-height:56px;border:0;border-radius:13px;background:var(--red);color:#fff;
+.login-submit{min-height:56px;border:0;border-radius:13px;background:var(--red-btn);color:#fff;
   font-weight:800;font-size:1.05rem;width:100%}
 .login-submit:hover{background:var(--red-dark)}
 .login-submit:disabled{opacity:.58;cursor:wait}
@@ -226,7 +224,7 @@ a.btn{text-decoration:none}
   border-radius:8px;padding:2px 9px;white-space:nowrap}
 .o-meta{display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:.88rem;color:var(--muted)}
 .pill{font-size:.74rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:3px 10px;border-radius:999px;white-space:nowrap}
-.pill.nuovo{background:var(--red);color:#fff}
+.pill.nuovo{background:var(--red-btn);color:#fff}
 .pill.preparazione{background:var(--gold-soft);color:var(--gold);border:1px solid var(--gold)}
 .pill.pronto{background:var(--green);color:#fff}
 @media (prefers-color-scheme:dark){.pill.pronto{color:#10240f}}
@@ -241,7 +239,7 @@ a.btn{text-decoration:none}
 .urgency::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor;flex:none}
 .urgency.ok{background:var(--green-soft);border-color:var(--green);color:var(--green)}
 .urgency.soon{background:var(--gold-soft);border-color:var(--gold);color:var(--gold)}
-.urgency.late{background:var(--red);border-color:var(--red);color:#fff}
+.urgency.late{background:var(--red-btn);border-color:var(--red);color:#fff}
 .o-detail{margin:0;font-size:.92rem;color:var(--muted)}
 .o-times{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px 16px;
   background:var(--surface2);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:.86rem}
@@ -256,7 +254,7 @@ a.btn{text-decoration:none}
 .note{background:var(--gold-soft);border:1px solid var(--gold);border-radius:12px;padding:10px 13px;font-size:.94rem}
 .note b{display:block;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin-bottom:2px}
 .o-actions{margin-top:auto;display:flex;flex-direction:column;gap:8px}
-.next-btn{min-height:56px;border:0;border-radius:13px;background:var(--red);color:#fff;font-weight:800;font-size:1.05rem;width:100%}
+.next-btn{min-height:56px;border:0;border-radius:13px;background:var(--red-btn);color:#fff;font-weight:800;font-size:1.05rem;width:100%}
 .next-btn:hover{background:var(--red-dark)}
 .next-btn.to-pronto{background:var(--green)}
 @media (prefers-color-scheme:dark){.next-btn.to-pronto{color:#10240f}}
@@ -268,7 +266,7 @@ a.btn{text-decoration:none}
 .confirm-box p{margin:0 0 10px;font-weight:700;font-size:.94rem}
 .confirm-box .row{display:flex;gap:8px}
 .confirm-box button{flex:1;min-height:46px;border-radius:11px;font-weight:700;border:1px solid var(--line);background:var(--surface)}
-.confirm-box .yes{background:var(--red);border-color:var(--red);color:#fff}
+.confirm-box .yes{background:var(--red-btn);border-color:var(--red);color:#fff}
 
 .empty{flex:1 1 auto;text-align:center;color:var(--muted);border:1.5px dashed var(--line);border-radius:18px;padding:44px 20px;background:var(--surface)}
 .empty h2{font-family:var(--display);color:var(--ink);margin:0 0 6px;font-size:1.35rem}
@@ -431,7 +429,7 @@ a.btn{text-decoration:none}
 .date-picker-day:hover{background:var(--surface2)}
 .date-picker-day.is-outside{color:var(--muted);opacity:.72}
 .date-picker-day.is-today{box-shadow:inset 0 0 0 2px var(--gold)}
-.date-picker-day.is-selected{background:var(--red);color:#fff}
+.date-picker-day.is-selected{background:var(--red-btn);color:#fff}
 .date-picker-day.is-selected:hover{background:var(--red-dark)}
 .date-picker-footer{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:8px}
 .date-picker-footer button{padding:6px 2px;border:0;background:transparent;color:var(--gold);font-family:var(--body);font-size:.98rem;font-weight:800}

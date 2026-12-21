@@ -6,9 +6,7 @@
 <meta name="color-scheme" content="light dark">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='11' r='6' fill='%23bd456d'/%3E%3Cpath d='M14 35 Q9 21 23 18 Q27 8 38 14 Q53 15 50 35 Z' fill='%23f6c3d2'/%3E%3Cpath d='M17 39 H47 L42 59 H22 Z' fill='%23d99a4e'/%3E%3Cpath d='M25 41 L27 57 M32 41 V57 M39 41 L37 57' stroke='%238a5638' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
 <title>Pasticceria — QR code tavoli e asporto (area manageriale)</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="fonts/fonts.css">
 <script>
 /* qrcode-generator 1.4.4 di Kazuhiko Arase, licenza MIT: https://github.com/kazuhikoarase/qrcode-generator */
 /**
@@ -23,8 +21,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 <style>
 :root{
   --bg:#fff8f1; --surface:#ffffff; --surface2:#fdeef2; --ink:#3b241c; --muted:#7a5a50;
-  --line:#efd3d7; --red:#bd456d; --red-dark:#a83a61; --green:#4f7d58; --green-soft:#e7f0e3;
-  --gold:#d99a4e; --gold-soft:#fdeed3; --shadow:0 10px 30px rgba(122,55,75,.10);
+  --line:#efd3d7; --red:#b53e66; --red-dark:#a83a61; --red-btn:#b53e66; --green:#47714f; --green-soft:#e7f0e3;
+  --gold:#96600f; --gold-soft:#fdeed3; --shadow:0 10px 30px rgba(122,55,75,.10);
   --header:#3b241c; --header-ink:#fff3e4; --header-muted:#e7c3cd; --red-soft:#fbe3ec;
   --display:"Bricolage Grotesque",system-ui,sans-serif;
   --body:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
@@ -32,7 +30,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 }
 @media (prefers-color-scheme:dark){
   :root{ --bg:#211419; --surface:#2d1b22; --surface2:#38232b; --ink:#fff1e8; --muted:#ddb8c2;
-    --line:#553641; --red:#cf5b84; --red-dark:#d95f88; --green:#9ac7a4; --green-soft:#263d2c;
+    --line:#553641; --red:#cf5b84; --red-dark:#d95f88; --red-btn:#ba4670; --green:#9ac7a4; --green-soft:#263d2c;
     --gold:#f0b27a; --gold-soft:#4a2c35; --shadow:0 10px 30px rgba(0,0,0,.35);
       --header:#190d13; --red-soft:#4a2634; }
 }
@@ -116,7 +114,7 @@ button{cursor:pointer}
   padding:12px 14px;font-weight:700}
 @media (prefers-color-scheme:dark){.login-error{background:#4a2634;color:#f4a9bf}}
 .login-status{color:var(--muted);font-weight:600}
-.login-submit{min-height:56px;border:0;border-radius:13px;background:var(--red);color:#fff;
+.login-submit{min-height:56px;border:0;border-radius:13px;background:var(--red-btn);color:#fff;
   font-weight:800;font-size:1.05rem;width:100%}
 .login-submit:hover{background:var(--red-dark)}
 .login-submit:disabled{opacity:.58;cursor:wait}
@@ -143,7 +141,7 @@ input[aria-invalid="true"]{border-color:var(--red);box-shadow:0 0 0 1px var(--re
 .rowline .lab small{display:block;font-weight:400;color:var(--muted);font-size:.86rem}
 .stepper{display:flex;align-items:center;gap:10px;flex:none}
 .step-btn{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--surface2);font-size:1.25rem;font-weight:700;display:grid;place-items:center;line-height:1}
-.step-btn.plus{background:var(--red);border-color:var(--red);color:#fff}
+.step-btn.plus{background:var(--red-btn);border-color:var(--red);color:#fff}
 .step-btn[disabled]{opacity:.35;cursor:not-allowed}
 .qty{font-family:var(--mono);font-weight:600;font-size:1.1rem;min-width:2ch;text-align:center}
 .toggle{min-height:44px;padding:8px 18px;border-radius:999px;border:1px solid var(--line);background:var(--surface2);font-weight:700;flex:none}
@@ -151,7 +149,7 @@ input[aria-invalid="true"]{border-color:var(--red);box-shadow:0 0 0 1px var(--re
 @media (prefers-color-scheme:dark){.toggle[aria-pressed="true"]{color:#10240f}}
 .btn{min-height:48px;padding:10px 18px;border-radius:12px;border:1px solid var(--line);background:var(--surface);
   font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;color:var(--ink)}
-.btn.primary{background:var(--red);border-color:var(--red);color:#fff;width:100%}
+.btn.primary{background:var(--red-btn);border-color:var(--red);color:#fff;width:100%}
 .btn.primary:hover{background:var(--red-dark)}
 .btn.wide{width:100%}
 #tablesSaveBtn{margin-bottom:18px}
